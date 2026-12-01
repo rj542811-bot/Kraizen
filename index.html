@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KRAIZEN — Create, Innovate, Inspire. AI, Technology and Creativity.">
+  <title>KRAIZEN | Create • Innovate • Inspire</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #070b16;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1b2944;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #65c7ff;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 70px 20px;
+      background:
+        radial-gradient(ellipse at 50% 45%,
+        #123b70 0%, #101a35 35%, #070b16 75%);
+    }
+
+    .tag {
+      color: #72caff;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 10vw, 90px);
+      letter-spacing: 8px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #b6c5dc;
+      max-width: 600px;
+      margin: 22px auto;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 28px;
+      background: #1689e8;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      box-shadow: 0 0 25px #1689e866;
+    }
+
+    section {
+      padding: 65px 8%;
+      text-align: center;
+    }
+
+    .heading {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      color: #9eacc2;
+      max-width: 650px;
+      margin: 0 auto 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #14213b, #0b1223);
+      border: 1px solid #263b5e;
+      border-radius: 18px;
+      padding: 30px 20px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #45b7ff;
+    }
+
+    .card h3 {
+      color: #70caff;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aab8ce;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #8191aa;
+      border-top: 1px solid #1b2944;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      h1 {
+        letter-spacing: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">KRAIZEN</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#divisions">Divisions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="tag">INDIA TO THE WORLD</div>
+      <h1>KRAIZEN</h1>
+      <p>Create • Innovate • Inspire</p>
+      <p>
+        Building a smarter future through Artificial Intelligence,
+        Technology, Creativity and Innovation.
+      </p>
+      <a href="#divisions" class="button">Explore KRAIZEN</a>
+    </div>
+
+    <section id="about">
+      <h2 class="heading">Beyond Technology</h2>
+      <p class="description">
+        KRAIZEN is an ambitious technology and innovation brand
+        focused on exploring AI, digital creativity and future technologies.
+      </p>
+    </section>
+
+    <section id="divisions">
+      <h2 class="heading">Our Universe</h2>
+      <p class="description">
+        Discover the different divisions of KRAIZEN.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>KRAIZEN University</h3>
+          <p>AI learning, digital skills and practical education.</p>
+        </div>
+
+        <div class="card">
+          <h3>KRAIZEN AI Labs</h3>
+          <p>Exploring AI agents, automation and intelligent systems.</p>
+        </div>
+
+        <div class="card">
+          <h3>KRAIZEN Creations</h3>
+          <p>Creative content, video production and digital design.</p>
+        </div>
+
+        <div class="card">
+          <h3>KRAIZEN Technologies</h3>
+          <p>Websites, software concepts and digital solutions.</p>
+        </div>
+
+        <div class="card">
+          <h3>KRAIZEN Global</h3>
+          <p>Connecting ideas and opportunities across the world.</p>
+        </div>
+
+        <div class="card">
+          <h3>KRAIZEN Digital</h3>
+          <p>Digital products, marketing and online experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="heading">Let's Build The Future</h2>
+      <p class="description">
+        Create. Innovate. Inspire.
+      </p>
+      <a href="mailto:hello@kraizen.com" class="button">
+        Contact KRAIZEN
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 KRAIZEN. Create • Innovate • Inspire.
+  </footer>
+
+</body>
+</html>
