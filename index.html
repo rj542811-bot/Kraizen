@@ -1,245 +1,840 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KRAIZEN — Create, Innovate, Inspire. AI, Technology and Creativity.">
-  <title>KRAIZEN | Create • Innovate • Inspire</title>
+<!DOCTYPE html>  <html lang="en" data-theme="dark">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />  
+  <title>KRAIZEN — Create • Innovate • Inspire | India to the World</title>  
+  <meta name="description" content="KRAIZEN: Futuristic AI Education Platform teaching AI Agents, Automation, Generative AI, Prompt Engineering, Web Dev, Python & Design in practical Hinglish." />  
+  <meta name="theme-color" content="#07090f" />  
+  <style>  
+    :root {  
+      --bg-primary: #07090f;  
+      --bg-secondary: #0d111a;  
+      --bg-elevated: rgba(18, 24, 38, 0.72);  
+      --bg-card: rgba(20, 27, 43, 0.68);  
+      --bg-card-hover: rgba(28, 38, 60, 0.85);  
+      --border-subtle: rgba(148, 163, 184, 0.14);  
+      --border-strong: rgba(56, 189, 248, 0.35);  
+      --text-primary: #f8fafc;  
+      --text-secondary: #94a3b8;  
+      --text-muted: #64748b;  
+      --accent-cyan: #38bdf8;  
+      --accent-indigo: #818cf8;  
+      --accent-emerald: #34d399;  
+      --accent-amber: #fbbf24;  
+      --accent-rose: #fb7185;  
+      --grad-primary: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);  
+      --grad-surface: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(129, 140, 248, 0.02) 100%);  
+      --shadow-glow: 0 20px 50px -15px rgba(56, 189, 248, 0.22);  
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);  
+      --radius-sm: 10px;  
+      --radius-md: 16px;  
+      --radius-lg: 24px;  
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;  
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;  
+      --nav-height: 72px;  
+    }  [data-theme="light"] {  
+  --bg-primary: #f4f7fb;  
+  --bg-secondary: #ffffff;  
+  --bg-elevated: rgba(255, 255, 255, 0.85);  
+  --bg-card: rgba(255, 255, 255, 0.9);  
+  --bg-card-hover: #ffffff;  
+  --border-subtle: rgba(15, 23, 42, 0.1);  
+  --border-strong: rgba(2, 132, 199, 0.35);  
+  --text-primary: #0f172a;  
+  --text-secondary: #475569;  
+  --text-muted: #64748b;  
+  --accent-cyan: #0284c7;  
+  --accent-indigo: #4f46e5;  
+  --accent-emerald: #059669;  
+  --accent-amber: #d97706;  
+  --accent-rose: #e11d48;  
+  --grad-primary: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%);  
+  --grad-surface: linear-gradient(180deg, rgba(2, 132, 199, 0.06) 0%, rgba(79, 70, 229, 0.02) 100%);  
+  --shadow-glow: 0 20px 50px -15px rgba(2, 132, 199, 0.18);  
+  --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.08);  
+}  
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+*, *::before, *::after {  
+  box-sizing: border-box;  
+  margin: 0;  
+  padding: 0;  
+}  
 
-    body {
-      background: #070b16;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
+html {  
+  scroll-behavior: smooth;  
+  font-size: 16px;  
+}  
 
-    header {
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #1b2944;
-    }
+body {  
+  font-family: var(--font-sans);  
+  background-color: var(--bg-primary);  
+  color: var(--text-primary);  
+  line-height: 1.6;  
+  overflow-x: hidden;  
+  transition: background-color 0.35s ease, color 0.35s ease;  
+  min-height: 100vh;  
+}  
 
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #65c7ff;
-    }
+/* Ambient Background Mesh */  
+.ambient-canvas {  
+  position: fixed;  
+  inset: 0;  
+  pointer-events: none;  
+  z-index: 0;  
+  overflow: hidden;  
+}  
 
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 13px;
-    }
+.orb {  
+  position: absolute;  
+  border-radius: 50%;  
+  filter: blur(95px);  
+  opacity: 0.35;  
+  animation: floatOrb 18s ease-in-out infinite alternate;  
+}  
 
-    .hero {
-      min-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 70px 20px;
-      background:
-        radial-gradient(ellipse at 50% 45%,
-        #123b70 0%, #101a35 35%, #070b16 75%);
-    }
+.orb-1 {  
+  width: 440px;  
+  height: 440px;  
+  background: #38bdf8;  
+  top: -120px;  
+  left: -100px;  
+}  
 
-    .tag {
-      color: #72caff;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
+.orb-2 {  
+  width: 500px;  
+  height: 500px;  
+  background: #818cf8;  
+  bottom: -160px;  
+  right: -120px;  
+  animation-delay: -6s;  
+}  
 
-    h1 {
-      font-size: clamp(48px, 10vw, 90px);
-      letter-spacing: 8px;
-      line-height: 1.2;
-    }
+.orb-3 {  
+  width: 320px;  
+  height: 320px;  
+  background: #c084fc;  
+  top: 40%;  
+  left: 55%;  
+  opacity: 0.2;  
+  animation-delay: -11s;  
+}  
 
-    .hero p {
-      color: #b6c5dc;
-      max-width: 600px;
-      margin: 22px auto;
-      font-size: 17px;
-    }
+[data-theme="light"] .orb {  
+  opacity: 0.16;  
+}  
 
-    .button {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 13px 28px;
-      background: #1689e8;
-      color: white;
-      text-decoration: none;
-      border-radius: 30px;
-      box-shadow: 0 0 25px #1689e866;
-    }
+.grid-overlay {  
+  position: fixed;  
+  inset: 0;  
+  background-image:  
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),  
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);  
+  background-size: 56px 56px;  
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);  
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);  
+  pointer-events: none;  
+  z-index: 0;  
+}  
 
-    section {
-      padding: 65px 8%;
-      text-align: center;
-    }
+@keyframes floatOrb {  
+  0% { transform: translate(0, 0) scale(1); }  
+  100% { transform: translate(45px, 35px) scale(1.08); }  
+}  
 
-    .heading {
-      font-size: 32px;
-      margin-bottom: 15px;
-    }
+/* Layout & Containers */  
+.container {  
+  width: 100%;  
+  max-width: 1240px;  
+  margin: 0 auto;  
+  padding: 0 20px;  
+  position: relative;  
+  z-index: 1;  
+}  
 
-    .description {
-      color: #9eacc2;
-      max-width: 650px;
-      margin: 0 auto 35px;
-    }
+section {  
+  padding: 88px 0;  
+  position: relative;  
+  z-index: 1;  
+}  
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+/* Header / Navbar */  
+.navbar {  
+  position: sticky;  
+  top: 0;  
+  z-index: 100;  
+  height: var(--nav-height);  
+  background: var(--bg-elevated);  
+  backdrop-filter: blur(18px);  
+  -webkit-backdrop-filter: blur(18px);  
+  border-bottom: 1px solid var(--border-subtle);  
+  transition: background-color 0.3s ease, border-color 0.3s ease;  
+}  
 
-    .card {
-      background: linear-gradient(145deg, #14213b, #0b1223);
-      border: 1px solid #263b5e;
-      border-radius: 18px;
-      padding: 30px 20px;
-      text-align: left;
-      transition: 0.3s;
-    }
+.nav-inner {  
+  height: 100%;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  gap: 16px;  
+}  
 
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #45b7ff;
-    }
+.brand {  
+  display: flex;  
+  align-items: center;  
+  gap: 12px;  
+  text-decoration: none;  
+  color: var(--text-primary);  
+}  
 
-    .card h3 {
-      color: #70caff;
-      margin-bottom: 12px;
-    }
+.brand-mark {  
+  width: 40px;  
+  height: 40px;  
+  border-radius: 12px;  
+  background: var(--grad-primary);  
+  display: grid;  
+  place-items: center;  
+  font-weight: 900;  
+  font-size: 1.15rem;  
+  color: #ffffff;  
+  letter-spacing: -0.04em;  
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);  
+}  
 
-    .card p {
-      color: #aab8ce;
-      font-size: 14px;
-    }
+.brand-text {  
+  display: flex;  
+  flex-direction: column;  
+}  
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #8191aa;
-      border-top: 1px solid #1b2944;
-    }
+.brand-title {  
+  font-weight: 800;  
+  font-size: 1.2rem;  
+  letter-spacing: 0.08em;  
+  line-height: 1.1;  
+}  
 
-    @media(max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
+.brand-sub {  
+  font-size: 0.68rem;  
+  color: var(--text-secondary);  
+  letter-spacing: 0.06em;  
+  text-transform: uppercase;  
+}  
 
-      nav a {
-        margin: 0 7px;
-      }
+.nav-links {  
+  display: flex;  
+  align-items: center;  
+  gap: 6px;  
+  list-style: none;  
+}  
 
-      h1 {
-        letter-spacing: 4px;
-      }
-    }
-  </style>
-</head>
+.nav-links a {  
+  text-decoration: none;  
+  color: var(--text-secondary);  
+  font-size: 0.88rem;  
+  font-weight: 500;  
+  padding: 8px 12px;  
+  border-radius: 8px;  
+  transition: all 0.2s ease;  
+}  
 
-<body>
+.nav-links a:hover,  
+.nav-links a.active {  
+  color: var(--text-primary);  
+  background: rgba(56, 189, 248, 0.1);  
+}  
 
-  <header>
-    <div class="logo">KRAIZEN</div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#divisions">Divisions</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+.nav-actions {  
+  display: flex;  
+  align-items: center;  
+  gap: 10px;  
+}  
 
-  <main>
-    <div class="hero">
-      <div class="tag">INDIA TO THE WORLD</div>
-      <h1>KRAIZEN</h1>
-      <p>Create • Innovate • Inspire</p>
-      <p>
-        Building a smarter future through Artificial Intelligence,
-        Technology, Creativity and Innovation.
-      </p>
-      <a href="#divisions" class="button">Explore KRAIZEN</a>
-    </div>
+.icon-btn {  
+  width: 40px;  
+  height: 40px;  
+  border-radius: 10px;  
+  border: 1px solid var(--border-subtle);  
+  background: var(--bg-card);  
+  color: var(--text-primary);  
+  display: grid;  
+  place-items: center;  
+  cursor: pointer;  
+  transition: all 0.2s ease;  
+}  
 
-    <section id="about">
-      <h2 class="heading">Beyond Technology</h2>
-      <p class="description">
-        KRAIZEN is an ambitious technology and innovation brand
-        focused on exploring AI, digital creativity and future technologies.
-      </p>
-    </section>
+.icon-btn:hover {  
+  border-color: var(--border-strong);  
+  transform: translateY(-1px);  
+}  
 
-    <section id="divisions">
-      <h2 class="heading">Our Universe</h2>
-      <p class="description">
-        Discover the different divisions of KRAIZEN.
-      </p>
+.mobile-menu-btn {  
+  display: none;  
+}  
 
-      <div class="cards">
-        <div class="card">
-          <h3>KRAIZEN University</h3>
-          <p>AI learning, digital skills and practical education.</p>
-        </div>
+/* Buttons */  
+.btn {  
+  display: inline-flex;  
+  align-items: center;  
+  justify-content: center;  
+  gap: 8px;  
+  padding: 12px 22px;  
+  border-radius: 12px;  
+  font-size: 0.92rem;  
+  font-weight: 600;  
+  text-decoration: none;  
+  cursor: pointer;  
+  border: 1px solid transparent;  
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);  
+  font-family: inherit;  
+}  
 
-        <div class="card">
-          <h3>KRAIZEN AI Labs</h3>
-          <p>Exploring AI agents, automation and intelligent systems.</p>
-        </div>
+.btn-primary {  
+  background: var(--grad-primary);  
+  color: #ffffff;  
+  box-shadow: 0 10px 25px -6px rgba(56, 189, 248, 0.45);  
+}  
 
-        <div class="card">
-          <h3>KRAIZEN Creations</h3>
-          <p>Creative content, video production and digital design.</p>
-        </div>
+.btn-primary:hover {  
+  transform: translateY(-2px);  
+  box-shadow: 0 14px 30px -6px rgba(56, 189, 248, 0.6);  
+}  
 
-        <div class="card">
-          <h3>KRAIZEN Technologies</h3>
-          <p>Websites, software concepts and digital solutions.</p>
-        </div>
+.btn-secondary {  
+  background: var(--bg-card);  
+  color: var(--text-primary);  
+  border-color: var(--border-subtle);  
+  backdrop-filter: blur(12px);  
+}  
 
-        <div class="card">
-          <h3>KRAIZEN Global</h3>
-          <p>Connecting ideas and opportunities across the world.</p>
-        </div>
+.btn-secondary:hover {  
+  border-color: var(--border-strong);  
+  background: var(--bg-card-hover);  
+  transform: translateY(-2px);  
+}  
 
-        <div class="card">
-          <h3>KRAIZEN Digital</h3>
-          <p>Digital products, marketing and online experiences.</p>
-        </div>
-      </div>
-    </section>
+.btn-sm {  
+  padding: 8px 14px;  
+  font-size: 0.82rem;  
+  border-radius: 9px;  
+}  
 
-    <section id="contact">
-      <h2 class="heading">Let's Build The Future</h2>
-      <p class="description">
-        Create. Innovate. Inspire.
-      </p>
-      <a href="mailto:hello@kraizen.com" class="button">
-        Contact KRAIZEN
-      </a>
-    </section>
-  </main>
+.btn:disabled {  
+  opacity: 0.45;  
+  cursor: not-allowed;  
+  transform: none !important;  
+}  
 
-  <footer>
-    © 2026 KRAIZEN. Create • Innovate • Inspire.
-  </footer>
+/* Typography & Section Headers */  
+.eyebrow {  
+  display: inline-flex;  
+  align-items: center;  
+  gap: 8px;  
+  padding: 6px 14px;  
+  border-radius: 999px;  
+  background: rgba(56, 189, 248, 0.1);  
+  border: 1px solid var(--border-strong);  
+  color: var(--accent-cyan);  
+  font-size: 0.78rem;  
+  font-weight: 700;  
+  letter-spacing: 0.08em;  
+  text-transform: uppercase;  
+  margin-bottom: 16px;  
+}  
 
-</body>
-</html>
+.section-header {  
+  max-width: 720px;  
+  margin-bottom: 48px;  
+}  
+
+.section-header.center {  
+  margin-left: auto;  
+  margin-right: auto;  
+  text-align: center;  
+}  
+
+.section-title {  
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);  
+  font-weight: 800;  
+  letter-spacing: -0.03em;  
+  line-height: 1.15;  
+  margin-bottom: 14px;  
+}  
+
+.gradient-text {  
+  background: var(--grad-primary);  
+  -webkit-background-clip: text;  
+  -webkit-text-fill-color: transparent;  
+  background-clip: text;  
+}  
+
+.section-desc {  
+  color: var(--text-secondary);  
+  font-size: 1.02rem;  
+}  
+
+/* Hero Section */  
+.hero {  
+  padding: 72px 0 96px;  
+  min-height: calc(100vh - var(--nav-height));  
+  display: flex;  
+  align-items: center;  
+}  
+
+.hero-grid {  
+  display: grid;  
+  grid-template-columns: 1.15fr 0.85fr;  
+  gap: 48px;  
+  align-items: center;  
+}  
+
+.hero-badge-row {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 10px;  
+  margin-bottom: 20px;  
+}  
+
+.india-pill {  
+  display: inline-flex;  
+  align-items: center;  
+  gap: 8px;  
+  padding: 6px 14px;  
+  border-radius: 999px;  
+  background: rgba(52, 211, 153, 0.12);  
+  border: 1px solid rgba(52, 211, 153, 0.32);  
+  color: var(--accent-emerald);  
+  font-size: 0.78rem;  
+  font-weight: 700;  
+  letter-spacing: 0.05em;  
+}  
+
+.hero-title {  
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);  
+  font-weight: 900;  
+  letter-spacing: -0.04em;  
+  line-height: 1.05;  
+  margin-bottom: 18px;  
+}  
+
+.hero-tagline {  
+  font-size: 1.15rem;  
+  font-weight: 700;  
+  letter-spacing: 0.16em;  
+  text-transform: uppercase;  
+  color: var(--accent-cyan);  
+  margin-bottom: 18px;  
+}  
+
+.hero-subtitle {  
+  font-size: 1.08rem;  
+  color: var(--text-secondary);  
+  max-width: 600px;  
+  margin-bottom: 32px;  
+}  
+
+.hero-cta-group {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 14px;  
+  margin-bottom: 40px;  
+}  
+
+.hero-metrics {  
+  display: grid;  
+  grid-template-columns: repeat(3, 1fr);  
+  gap: 16px;  
+  padding-top: 28px;  
+  border-top: 1px solid var(--border-subtle);  
+}  
+
+.metric-item h4 {  
+  font-size: 1.55rem;  
+  font-weight: 800;  
+  letter-spacing: -0.02em;  
+}  
+
+.metric-item p {  
+  font-size: 0.82rem;  
+  color: var(--text-secondary);  
+}  
+
+/* Hero Cinematic Console */  
+.hero-console {  
+  background: var(--bg-card);  
+  border: 1px solid var(--border-strong);  
+  border-radius: var(--radius-lg);  
+  padding: 24px;  
+  backdrop-filter: blur(20px);  
+  box-shadow: var(--shadow-glow);  
+  position: relative;  
+  overflow: hidden;  
+}  
+
+.console-header {  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  padding-bottom: 16px;  
+  margin-bottom: 18px;  
+  border-bottom: 1px solid var(--border-subtle);  
+}  
+
+.console-dots {  
+  display: flex;  
+  gap: 7px;  
+}  
+
+.console-dots span {  
+  width: 10px;  
+  height: 10px;  
+  border-radius: 50%;  
+}  
+
+.console-dots span:nth-child(1) { background: #fb7185; }  
+.console-dots span:nth-child(2) { background: #fbbf24; }  
+.console-dots span:nth-child(3) { background: #34d399; }  
+
+.console-status {  
+  font-family: var(--font-mono);  
+  font-size: 0.74rem;  
+  color: var(--accent-emerald);  
+  display: flex;  
+  align-items: center;  
+  gap: 6px;  
+}  
+
+.pulse-dot {  
+  width: 8px;  
+  height: 8px;  
+  border-radius: 50%;  
+  background: var(--accent-emerald);  
+  animation: pulse 1.8s infinite;  
+}  
+
+@keyframes pulse {  
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }  
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }  
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }  
+}  
+
+.track-preview-list {  
+  display: flex;  
+  flex-direction: column;  
+  gap: 12px;  
+}  
+
+.track-preview-item {  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  padding: 13px 15px;  
+  border-radius: 12px;  
+  background: var(--grad-surface);  
+  border: 1px solid var(--border-subtle);  
+  cursor: pointer;  
+  transition: all 0.2s ease;  
+}  
+
+.track-preview-item:hover {  
+  border-color: var(--border-strong);  
+  transform: translateX(4px);  
+}  
+
+.track-preview-left {  
+  display: flex;  
+  align-items: center;  
+  gap: 12px;  
+}  
+
+.track-icon-box {  
+  width: 36px;  
+  height: 36px;  
+  border-radius: 10px;  
+  background: rgba(56, 189, 248, 0.14);  
+  color: var(--accent-cyan);  
+  display: grid;  
+  place-items: center;  
+  font-weight: 700;  
+  font-size: 0.85rem;  
+}  
+
+.track-preview-title {  
+  font-size: 0.9rem;  
+  font-weight: 700;  
+}  
+
+.track-preview-meta {  
+  font-size: 0.75rem;  
+  color: var(--text-secondary);  
+}  
+
+.track-pill {  
+  font-family: var(--font-mono);  
+  font-size: 0.72rem;  
+  padding: 4px 9px;  
+  border-radius: 6px;  
+  background: rgba(129, 140, 248, 0.14);  
+  color: var(--accent-indigo);  
+  font-weight: 600;  
+}  
+
+/* Student Dashboard & Progress Tracker */  
+.dashboard-grid {  
+  display: grid;  
+  grid-template-columns: repeat(4, 1fr);  
+  gap: 18px;  
+  margin-bottom: 28px;  
+}  
+
+.stat-card {  
+  background: var(--bg-card);  
+  border: 1px solid var(--border-subtle);  
+  border-radius: var(--radius-md);  
+  padding: 22px;  
+  backdrop-filter: blur(14px);  
+  box-shadow: var(--shadow-card);  
+}  
+
+.stat-label {  
+  font-size: 0.82rem;  
+  color: var(--text-secondary);  
+  margin-bottom: 8px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+}  
+
+.stat-value {  
+  font-size: 2rem;  
+  font-weight: 800;  
+  letter-spacing: -0.03em;  
+  line-height: 1.1;  
+  margin-bottom: 8px;  
+}  
+
+.stat-sub {  
+  font-size: 0.78rem;  
+  color: var(--accent-cyan);  
+}  
+
+.progress-bar-wrap {  
+  width: 100%;  
+  height: 8px;  
+  background: rgba(148, 163, 184, 0.18);  
+  border-radius: 999px;  
+  overflow: hidden;  
+  margin-top: 10px;  
+}  
+
+.progress-bar-fill {  
+  height: 100%;  
+  background: var(--grad-primary);  
+  border-radius: 999px;  
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);  
+  width: 0%;  
+}  
+
+.dashboard-panel {  
+  background: var(--bg-card);  
+  border: 1px solid var(--border-subtle);  
+  border-radius: var(--radius-lg);  
+  padding: 28px;  
+  backdrop-filter: blur(16px);  
+}  
+
+.panel-top {  
+  display: flex;  
+  flex-wrap: wrap;  
+  align-items: center;  
+  justify-content: space-between;  
+  gap: 16px;  
+  margin-bottom: 22px;  
+}  
+
+.student-name-form {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 10px;  
+  align-items: center;  
+}  
+
+.input-field {  
+  background: var(--bg-secondary);  
+  border: 1px solid var(--border-subtle);  
+  color: var(--text-primary);  
+  padding: 10px 14px;  
+  border-radius: 10px;  
+  font-size: 0.9rem;  
+  font-family: inherit;  
+  outline: none;  
+  transition: border-color 0.2s ease;  
+}  
+
+.input-field:focus {  
+  border-color: var(--accent-cyan);  
+}  
+
+.course-progress-rows {  
+  display: grid;  
+  grid-template-columns: repeat(2, 1fr);  
+  gap: 16px;  
+}  
+
+.cp-row {  
+  padding: 16px;  
+  border-radius: 14px;  
+  background: var(--grad-surface);  
+  border: 1px solid var(--border-subtle);  
+}  
+
+.cp-row-top {  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  margin-bottom: 8px;  
+  gap: 10px;  
+}  
+
+.cp-title {  
+  font-weight: 700;  
+  font-size: 0.92rem;  
+}  
+
+.cp-percent {  
+  font-family: var(--font-mono);  
+  font-size: 0.8rem;  
+  color: var(--accent-cyan);  
+  font-weight: 700;  
+}  
+
+/* Filter Tabs & Course Grid */  
+.filter-bar {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 10px;  
+  margin-bottom: 32px;  
+}  
+
+.filter-btn {  
+  padding: 9px 16px;  
+  border-radius: 999px;  
+  border: 1px solid var(--border-subtle);  
+  background: var(--bg-card);  
+  color: var(--text-secondary);  
+  font-size: 0.84rem;  
+  font-weight: 600;  
+  cursor: pointer;  
+  transition: all 0.2s ease;  
+}  
+
+.filter-btn:hover,  
+.filter-btn.active {  
+  background: var(--grad-primary);  
+  color: #ffffff;  
+  border-color: transparent;  
+}  
+
+.courses-grid {  
+  display: grid;  
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));  
+  gap: 22px;  
+}  
+
+.course-card {  
+  background: var(--bg-card);  
+  border: 1px solid var(--border-subtle);  
+  border-radius: var(--radius-lg);  
+  padding: 26px;  
+  display: flex;  
+  flex-direction: column;  
+  justify-content: space-between;  
+  backdrop-filter: blur(16px);  
+  box-shadow: var(--shadow-card);  
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;  
+}  
+
+.course-card:hover {  
+  transform: translateY(-5px);  
+  border-color: var(--border-strong);  
+  box-shadow: var(--shadow-glow);  
+}  
+
+.course-card-top {  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  margin-bottom: 16px;  
+}  
+
+.course-tag {  
+  font-size: 0.72rem;  
+  font-weight: 700;  
+  text-transform: uppercase;  
+  letter-spacing: 0.08em;  
+  padding: 5px 11px;  
+  border-radius: 8px;  
+  background: rgba(56, 189, 248, 0.12);  
+  color: var(--accent-cyan);  
+}  
+
+.course-duration {  
+  font-family: var(--font-mono);  
+  font-size: 0.76rem;  
+  color: var(--text-secondary);  
+}  
+
+.course-title {  
+  font-size: 1.25rem;  
+  font-weight: 800;  
+  letter-spacing: -0.02em;  
+  margin-bottom: 10px;  
+}  
+
+.course-desc {  
+  font-size: 0.9rem;  
+  color: var(--text-secondary);  
+  margin-bottom: 18px;  
+}  
+
+.course-meta-list {  
+  list-style: none;  
+  display: flex;  
+  flex-direction: column;  
+  gap: 7px;  
+  margin-bottom: 22px;  
+  padding-top: 14px;  
+  border-top: 1px solid var(--border-subtle);  
+  font-size: 0.82rem;  
+  color: var(--text-secondary);  
+}  
+
+.course-meta-list li {  
+  display: flex;  
+  align-items: center;  
+  gap: 8px;  
+}  
+
+.course-card-footer {  
+  display: flex;  
+  flex-direction: column;  
+  gap: 12px;  
+}  
+
+/* Interactive Course Classroom Workspace */  
+.classroom-shell {  
+  background: var(--bg-card);  
+  border: 1px solid var(--border-strong);  
+  border-radius: var(--radius-lg);  
+  overflow: hidden;  
+  box-shadow: var(--shadow-glow);  
+  backdrop-filter: blur(20px);  
+}  
+
+.classroom-topbar {  
+  padding: 20px 26px;  
+  background: var(--grad-surface);  
+  border-bottom: 1px solid var(--border-subtle);  
+  display: flex;  
+  flex-wrap: wrap;  
+  align-items: center;  
+  justify-content: space-between;  
+Ye h code
