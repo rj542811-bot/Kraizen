@@ -23,14 +23,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradi
 footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:60px}.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-links{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:11px}.copyright{color:#77728b;font-size:10px;margin-top:25px}
 .modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);z-index:50}.modal.open{display:grid}.modal-box{width:min(460px,100%);padding:25px;border:1px solid var(--line);border-radius:22px;background:#151329;box-shadow:var(--shadow)}.modal-box h3{margin:0 0 8px}.modal-box p{color:var(--muted);font-size:13px}.close{float:right;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;background:transparent;color:white}
 @media(max-width:850px){.nav-links{display:none}.menu{display:inline-flex}.grid,.course-grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.feature-visual{min-height:220px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{padding:10px 12px}.brand{font-size:17px}.nav-actions .btn-primary{padding:9px 12px;font-size:11px}.hero{min-height:590px;padding:75px 0 55px}.orb{width:270px;height:270px;top:19%}.hero h1{font-size:52px}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}.grid,.course-grid{grid-template-columns:1fr}.card{padding:20px}.feature{padding:22px}.feature-visual{min-height:200px}.core{width:145px;height:145px}.core:before{width:220px}.core:after{width:240px}.callout{padding:30px 20px}.footer-row{display:block}.footer-links{margin-top:18px}}
+@media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{padding:10px 12px}.brand{font-size:17px}.nav-actions .btn:not(.menu){display:none}.menu{display:inline-flex;padding:9px 12px}.hero{min-height:590px;padding:75px 0 55px}.orb{width:270px;height:270px;top:19%}.hero h1{font-size:52px}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}.grid,.course-grid{grid-template-columns:1fr}.card{padding:20px}.feature{padding:22px}.feature-visual{min-height:200px}.core{width:145px;height:145px}.core:before{width:220px}.core:after{width:240px}.callout{padding:30px 20px}.footer-row{display:block}.footer-links{margin-top:18px}}
+.anthem-wrap{position:relative;overflow:hidden;border:1px solid rgba(183,154,255,.28);border-radius:28px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 85% 10%,rgba(255,121,198,.16),transparent 35%),radial-gradient(ellipse at 5% 95%,rgba(97,230,237,.13),transparent 38%),linear-gradient(135deg,#17132d,#10172b 65%,#171126);box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.anthem-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.anthem-title{font-size:clamp(30px,5vw,54px);line-height:1.02;letter-spacing:-.05em;margin:8px 0}.anthem-title span{background:linear-gradient(90deg,#d5b8ff,#78dcff,#f6cc82,#ff8ecb);-webkit-background-clip:text;background-clip:text;color:transparent}.anthem-sub{color:var(--muted);font-size:13px;max-width:580px}.music-panel{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:24px 0;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055)}.music-disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 20deg,#a879ff,#61e6ed,#f5c879,#ff79c6,#a879ff);box-shadow:0 0 24px rgba(168,121,255,.25);flex:0 0 auto}.music-disc span{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#17132b}.music-meta{flex:1;min-width:150px}.music-meta b{display:block;font-size:13px}.music-meta small{color:var(--muted);font-size:10px}.music-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.music-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:750}.music-btn.primary{background:linear-gradient(105deg,#8555ed,#397de8 58%,#29b6c9);border:0}.file-label{display:inline-flex;align-items:center;gap:7px;border:1px dashed rgba(197,173,255,.5);border-radius:999px;padding:9px 13px;color:#e6dcff;font-size:11px;cursor:pointer}.file-label input{display:none}.anthem-lyrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.lyric{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}.lyric h3{font-size:13px;color:#cdb8ff;margin:0 0 9px}.lyric p{margin:0;color:#d7d2e5;font-size:13px;line-height:1.9}.anthem-note{font-size:10px;color:#9992b0;margin-top:14px}.mini-player{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(195,169,255,.28);border-radius:999px;background:rgba(17,16,32,.9);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0008}.mini-player button{border:0;background:linear-gradient(110deg,#8555ed,#397de8);color:white;border-radius:50%;width:34px;height:34px;font-size:14px}.mini-player span{font-size:11px;color:#e9e2ff;font-weight:750}.mini-player[hidden]{display:none}
+@media(max-width:560px){.anthem-lyrics{grid-template-columns:1fr}.music-panel{align-items:flex-start}.music-controls{width:100%}.music-controls .music-btn,.music-controls .file-label{flex:1;justify-content:center}.mini-player{right:10px;bottom:10px}.anthem-wrap{padding:22px}}
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <div class="nav-wrap"><nav class="nav container">
   <a class="brand" href="#home"><span>KRAIZEN</span><small>CREATE • INNOVATE • INSPIRE</small></a>
-  <div class="nav-links"><a href="#universe">Universe</a><a href="#courses">Courses</a><a href="#ai">AI Labs</a><a href="#about">About</a></div>
+  <div class="nav-links"><a href="#universe">Universe</a><a href="#anthem">Anthem</a><a href="#courses">Courses</a><a href="#ai">AI Labs</a><a href="#about">About</a></div>
   <div class="nav-actions"><a class="btn" href="#courses">Explore</a><a class="btn btn-primary" href="#universe">Get Started ↗</a><button class="btn menu" onclick="document.getElementById('universe').scrollIntoView({behavior:'smooth'})" aria-label="Open sections">☰</button></div>
 </nav></div>
 
@@ -44,6 +47,32 @@ footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:60px}.foo
     <div class="hero-actions"><a class="btn btn-primary" href="#universe">Explore the Universe ✦</a><a class="btn" href="#courses">Discover Courses →</a></div>
     <div class="hero-note">CREATE • INNOVATE • INSPIRE &nbsp; | &nbsp; INDIA TO THE WORLD</div>
     <div class="scroll-cue"></div>
+  </div>
+</section>
+
+<section class="section container" id="anthem">
+  <div class="anthem-wrap">
+    <div class="anthem-top">
+      <div><div class="kicker">The KRAIZEN sound</div><h2 class="anthem-title">Learn. Dream. <span>Rise.</span></h2><p class="anthem-sub">A welcome anthem for curious minds — celebrating free-first learning, AI, creativity and future skills.</p></div>
+      <div class="eyebrow"><span class="dot"></span> ORIGINAL KRAIZEN ANTHEM</div>
+    </div>
+    <div class="music-panel">
+      <div class="music-disc"><span>♫</span></div>
+      <div class="music-meta"><b id="trackName">KRAIZEN — Learning Revolution</b><small id="trackStatus">Choose an audio file to play your anthem</small></div>
+      <div class="music-controls">
+        <button class="music-btn primary" id="playAnthem" type="button">▶ Play</button>
+        <label class="file-label">＋ Add MP3 <input id="anthemFile" type="file" accept="audio/*"></label>
+        <button class="music-btn" id="stopAnthem" type="button">■ Stop</button>
+      </div>
+      <audio id="anthemAudio" preload="none"></audio>
+    </div>
+    <div class="anthem-lyrics">
+      <div class="lyric"><h3>VERSE 01 · A NEW BEGINNING</h3><p>चलो चलें एक नई उड़ान,<br>हर सपने को मिले पहचान।<br>सीखने का नया ज़माना,<br>KRAIZEN ने कदम बढ़ाना!</p></div>
+      <div class="lyric"><h3>CHORUS · THE KRAIZEN SPIRIT</h3><p>पढ़ो, सीखो, आगे बढ़ो,<br>नई skills से रिश्ता जोड़ो।<br>AI हो या Business का ज्ञान,<br>KRAIZEN बने नई पहचान!</p></div>
+      <div class="lyric"><h3>VERSE 02 · FUTURE SKILLS</h3><p>Coding सीखो, website बनाओ,<br>AI से नए ideas सजाओ।<br>अपने सपनों को पंख लगाओ,<br>अपनी मंज़िल खुद बनाओ!</p></div>
+      <div class="lyric"><h3>FINAL HOOK · CREATE MORE</h3><p>Create करो, Innovate करो,<br>हर दिन कुछ नया Inspire करो।<br>Learn beyond limits, reach higher,<br>KRAIZEN — fuel your fire!</p></div>
+    </div>
+    <p class="anthem-note">Audio is not bundled yet. Add an MP3 from your device to preview it on this device. To make the same track play for every visitor, the finished licensed/original audio file must later be uploaded to the website and connected here.</p>
   </div>
 </section>
 
@@ -61,55 +90,4 @@ footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:60px}.foo
     <article class="card c-purple"><div class="iconbox">✦</div><h3>KRAIZEN AI Labs</h3><p>Discover generative AI, prompt skills, AI agents and responsible automation.</p><a href="#ai">Explore AI Labs</a></article>
     <article class="card c-cyan"><div class="iconbox">⌘</div><h3>KRAIZEN Technologies</h3><p>Build digital foundations with coding, websites, data and practical projects.</p><a href="#courses">Explore technology</a></article>
     <article class="card c-gold"><div class="iconbox">◈</div><h3>KRAIZEN Business</h3><p>Learn commerce, accounting, entrepreneurship and business fundamentals.</p><a href="#courses">Explore business</a></article>
-    <article class="card c-pink"><div class="iconbox">✧</div><h3>KRAIZEN Creations</h3><p>Develop creative skills in design, video editing, storytelling and content.</p><a href="#courses">Explore creativity</a></article>
-    <article class="card c-green"><div class="iconbox">◎</div><h3>KRAIZEN Career</h3><p>Explore career awareness, portfolios, communication and practical skill paths.</p><a href="#courses">Explore career skills</a></article>
-  </div>
-</section>
-
-<section class="section container" id="ai">
-  <div class="feature">
-    <div><div class="kicker">The intelligence layer</div><h2>Meet your future<br><span style="background:linear-gradient(90deg,#c6a2ff,#6dd9ee);-webkit-background-clip:text;background-clip:text;color:transparent">AI Learning Companion.</span></h2><p>A planned AI-assisted learning experience to help explain concepts, suggest practice and support your learning journey. AI connection and personal progress features are not active in this static preview yet.</p><a class="btn btn-primary" href="#courses">Explore learning paths ↗</a></div>
-    <div class="feature-visual"><div class="core">✦</div></div>
-  </div>
-</section>
-
-<section class="section container" id="courses">
-  <div class="section-head"><div><div class="kicker">Start exploring</div><h2>Find your learning path.</h2></div><p>These are sample learning categories for the KRAIZEN concept. Full lessons will be added as they are developed.</p></div>
-  <div class="searchbar"><input id="search" type="search" placeholder="Search courses or skills..." aria-label="Search courses"><button class="btn btn-primary" onclick="renderCourses()">Search</button></div>
-  <div class="filters" id="filters">
-    <button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Commerce">Commerce</button><button class="filter" data-filter="AI">AI</button><button class="filter" data-filter="Technology">Technology</button><button class="filter" data-filter="Creative">Creative</button><button class="filter" data-filter="Career">Career</button>
-  </div>
-  <div class="course-grid" id="courseGrid"></div>
-</section>
-
-<section class="section container" id="about">
-  <div class="callout"><div class="kicker">Create • Innovate • Inspire</div><h2>Your next chapter starts here.</h2><p>KRAIZEN is being built as a learning and innovation platform. This website is the visual front end; real accounts, course delivery, AI services, payments and saved progress require secure backend integrations.</p><a class="btn btn-primary" href="#home">Back to the top ↑</a></div>
-</section>
-</main>
-
-<footer><div class="container"><div class="footer-row"><a class="brand" href="#home"><span>KRAIZEN</span><small>CREATE • INNOVATE • INSPIRE</small></a><div class="footer-links"><a href="#universe">Universe</a><a href="#courses">Courses</a><a href="#ai">AI Labs</a><a href="#about">About</a></div></div><div class="copyright">© 2026 KRAIZEN. A growing learning and innovation concept. All rights reserved.</div></div></footer>
-
-<div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div class="kicker">Learning path preview</div><h3 id="modalTitle">Course title</h3><p id="modalText">This learning path is planned for future course development.</p><p><strong>Status:</strong> Preview concept — lessons are not yet available.</p><button class="btn btn-primary" onclick="closeModal()">Got it</button></div></div>
-
-<script>
-const courses=[
- {name:"Class 11 Commerce — Accountancy",cat:"Commerce",desc:"Accounting concepts, journal, ledger and financial statements.",level:"Academic learning"},
- {name:"Business Studies Foundations",cat:"Commerce",desc:"Business organisation, services, finance and management basics.",level:"Academic learning"},
- {name:"AI & Prompt Engineering",cat:"AI",desc:"Understand generative AI and learn to write effective prompts.",level:"Skill foundation"},
- {name:"AI Agent Builder",cat:"AI",desc:"Explore how AI agents are planned, designed and tested.",level:"Coming soon"},
- {name:"Website Building Essentials",cat:"Technology",desc:"Learn HTML, CSS and JavaScript through small projects.",level:"Project pathway"},
- {name:"Python Programming",cat:"Technology",desc:"Start programming with beginner-friendly Python concepts.",level:"Skill foundation"},
- {name:"Graphic Design Basics",cat:"Creative",desc:"Learn layout, typography, colour and visual communication.",level:"Creative skill"},
- {name:"Video Editing & Storytelling",cat:"Creative",desc:"Explore editing workflow, pacing and visual storytelling.",level:"Creative skill"},
- {name:"Career & Portfolio Starter",cat:"Career",desc:"Explore interests, document projects and build a learning portfolio.",level:"Career preparation"}
-];
-let activeFilter="All";
-function renderCourses(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const list=courses.filter(c=>(activeFilter==="All"||c.cat===activeFilter)&&(`${c.name} ${c.desc} ${c.cat}`).toLowerCase().includes(q));
- const grid=document.getElementById("courseGrid");
- grid.innerHTML="";
- if(!list.length){grid.innerHTML='<div class="empty">No matching learning paths. Try another search.</div>';return;}
- list.forEach(c=>{
-  const el=document.createElement("article");el.className="course";
-  const tag=document.createElement("div");tag.className="
+    <article class="card c-pink"><div class="iconbox">✧</div><h3>KRAIZEN Creations</h3><p>Develop creative skills in design, video editing, storytelling
