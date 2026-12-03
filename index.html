@@ -27,6 +27,23 @@ footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:60px}.foo
 .anthem-wrap{position:relative;overflow:hidden;border:1px solid rgba(183,154,255,.28);border-radius:28px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 85% 10%,rgba(255,121,198,.16),transparent 35%),radial-gradient(ellipse at 5% 95%,rgba(97,230,237,.13),transparent 38%),linear-gradient(135deg,#17132d,#10172b 65%,#171126);box-shadow:0 22px 70px rgba(0,0,0,.22)}
 .anthem-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.anthem-title{font-size:clamp(30px,5vw,54px);line-height:1.02;letter-spacing:-.05em;margin:8px 0}.anthem-title span{background:linear-gradient(90deg,#d5b8ff,#78dcff,#f6cc82,#ff8ecb);-webkit-background-clip:text;background-clip:text;color:transparent}.anthem-sub{color:var(--muted);font-size:13px;max-width:580px}.music-panel{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:24px 0;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055)}.music-disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 20deg,#a879ff,#61e6ed,#f5c879,#ff79c6,#a879ff);box-shadow:0 0 24px rgba(168,121,255,.25);flex:0 0 auto}.music-disc span{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#17132b}.music-meta{flex:1;min-width:150px}.music-meta b{display:block;font-size:13px}.music-meta small{color:var(--muted);font-size:10px}.music-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.music-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:750}.music-btn.primary{background:linear-gradient(105deg,#8555ed,#397de8 58%,#29b6c9);border:0}.file-label{display:inline-flex;align-items:center;gap:7px;border:1px dashed rgba(197,173,255,.5);border-radius:999px;padding:9px 13px;color:#e6dcff;font-size:11px;cursor:pointer}.file-label input{display:none}.anthem-lyrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.lyric{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}.lyric h3{font-size:13px;color:#cdb8ff;margin:0 0 9px}.lyric p{margin:0;color:#d7d2e5;font-size:13px;line-height:1.9}.anthem-note{font-size:10px;color:#9992b0;margin-top:14px}.mini-player{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(195,169,255,.28);border-radius:999px;background:rgba(17,16,32,.9);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0008}.mini-player button{border:0;background:linear-gradient(110deg,#8555ed,#397de8);color:white;border-radius:50%;width:34px;height:34px;font-size:14px}.mini-player span{font-size:11px;color:#e9e2ff;font-weight:750}.mini-player[hidden]{display:none}
 @media(max-width:560px){.anthem-lyrics{grid-template-columns:1fr}.music-panel{align-items:flex-start}.music-controls{width:100%}.music-controls .music-btn,.music-controls .file-label{flex:1;justify-content:center}.mini-player{right:10px;bottom:10px}.anthem-wrap{padding:22px}}
+
+.catalog-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.catalog-summary>div{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.catalog-summary b{display:block;font-size:25px;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,#bda4ff,#70dfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.catalog-summary span{font-size:11px;color:var(--muted)}
+.catalog-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 18px}
+.catalog-tools select{min-width:0;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#17152a;color:var(--text);font-size:12px}
+.course-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.course-meta span{font-size:9px;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:#d5c8f5}
+.course .status{display:block;color:#9e96b8;font-size:10px;margin:0 0 12px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px 0 8px}
+.pagination span{font-size:12px;color:var(--muted);min-width:100px;text-align:center}
+.pagination button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.catalog-disclaimer{font-size:10px;line-height:1.7;color:#9992b0;margin-top:16px}
+@media(max-width:700px){.catalog-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-summary b{font-size:21px}}
+@media(max-width:420px){.catalog-summary{gap:7px}.catalog-summary>div{padding:12px 9px}.catalog-summary span{font-size:9px}.pagination{gap:8px}.pagination .btn{padding:9px 11px}}
+
 </style>
 </head>
 <body>
@@ -78,16 +95,4 @@ footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:60px}.foo
 
 <div class="container stats">
   <div class="stat"><b>01 <span style="color:#a98aff">/</span> Universe</b><span>One connected learning destination</span></div>
-  <div class="stat"><b>06 <span style="color:#68dce8">/</span> Divisions</b><span>Education, AI, tech, business & more</span></div>
-  <div class="stat"><b>∞ <span style="color:#f3c879">/</span> Ideas</b><span>Room to create and experiment</span></div>
-  <div class="stat"><b>24/7 <span style="color:#ff82c8">/</span> Access</b><span>Explore at your own pace</span></div>
-</div>
-
-<section class="section container" id="universe">
-  <div class="section-head"><div><div class="kicker">Explore the ecosystem</div><h2>One universe.<br>Many possibilities.</h2></div><p>Explore the KRAIZEN divisions. Course content and services will be introduced progressively.</p></div>
-  <div class="grid">
-    <article class="card c-blue"><div class="iconbox">🎓</div><h3>KRAIZEN University</h3><p>School learning, commerce, academic foundations and structured study paths.</p><a href="#courses">Explore learning</a></article>
-    <article class="card c-purple"><div class="iconbox">✦</div><h3>KRAIZEN AI Labs</h3><p>Discover generative AI, prompt skills, AI agents and responsible automation.</p><a href="#ai">Explore AI Labs</a></article>
-    <article class="card c-cyan"><div class="iconbox">⌘</div><h3>KRAIZEN Technologies</h3><p>Build digital foundations with coding, websites, data and practical projects.</p><a href="#courses">Explore technology</a></article>
-    <article class="card c-gold"><div class="iconbox">◈</div><h3>KRAIZEN Business</h3><p>Learn commerce, accounting, entrepreneurship and business fundamentals.</p><a href="#courses">Explore business</a></article>
-    <article class="card c-pink"><div class="iconbox">✧</div><h3>KRAIZEN Creations</h3><p>Develop creative skills in design, video editing, storytelling
+  <div class="stat"><b>10 <span style="color:#68dce8">/</span> D
