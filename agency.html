@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRAIZEN AI Agency</title>
+<style>
+:root{--bg:#080b16;--panel:#11182b;--line:#26314c;--text:#f4f6ff;--muted:#9ba8c3;--gold:#e7c77b;--blue:#668dff;--green:#5bd6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#111;font-weight:bold}
+button.secondary{background:#202c48;color:white;border:1px solid var(--line)}
+main{max-width:1200px;margin:auto;padding:25px 5% 60px}
+.hero{padding:30px 0}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0}
+.gold{color:var(--gold)}
+p{color:var(--muted);line-height:1.6}
+.section{margin-top:35px}
+.section h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
+.card h3{margin:10px 0 5px}
+.card p{font-size:13px}
+.icon{font-size:27px}
+.tag{display:inline-block;background:#202c48;color:var(--gold);padding:6px 9px;border-radius:20px;font-size:11px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#0b1120;color:white;border:1px solid var(--line);border-radius:8px}
+label{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.status{font-size:12px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+.tablewrap{overflow-x:auto}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+#notice{color:var(--green);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">KRAIZEN<small>CREATE • INNOVATE • INSPIRE</small></div>
+ <div class="actions">
+  <button class="secondary" onclick="location.href='index.html'">Home</button>
+  <button onclick="document.getElementById('projects').scrollIntoView()">Projects</button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <span class="tag">AI-POWERED GLOBAL AGENCY</span>
+ <h1>Welcome to <span class="gold">KRAIZEN</span></h1>
+ <p>One platform. Multiple services. AI-assisted workflows. You remain the Owner and approve important actions.</p>
+ <div class="actions">
+  <button onclick="document.getElementById('agents').scrollIntoView()">Explore AI Team</button>
+  <button class="secondary" onclick="document.getElementById('newproject').scrollIntoView()">Create Project</button>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Agency Overview</h2>
+ <div class="grid">
+  <div class="card"><span class="icon">🤖</span><h3>10</h3><p>Planned AI Departments</p></div>
+  <div class="card"><span class="icon">📁</span><h3 id="projectCount">0</h3><p>Saved Projects on this device</p></div>
+  <div class="card"><span class="icon">👥</span><h3 id="clientCount">0</h3><p>Saved Client Records</p></div>
+  <div class="card"><span class="icon">🛡️</span><h3 id="approvalCount">0</h3><p>Pending Approvals</p></div>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <h2>Our Services</h2>
+ <div class="grid" id="serviceGrid"></div>
+</section>
+
+<section class="section" id="agents">
+ <h2>KRAIZEN AI Team</h2>
+ <p>These are planned agent roles. They are not connected to live AI services yet.</p>
+ <div class="grid" id="agentGrid"></div>
+</section>
+
+<section class="section" id="newproject">
+ <h2>Create New Project</h2>
+ <div class="card">
+  <label>Project Name</label>
+  <input id="projectName" placeholder="Example: Business Website">
+  <label>Service</label>
+  <select id="projectService">
+   <option>Website Development</option>
+   <option>AI Automation</option>
+   <option>Graphic Design</option>
+   <option>Video Editing</option>
+   <option>Digital Marketing</option>
+   <option>E-commerce</option>
+  </select>
+  <label>Project Details</label>
+  <textarea id="projectDetails" rows="3" placeholder="Describe the project..."></textarea>
+  <button onclick="addProject()">Save Project</button>
+  <p id="notice"></p>
+ </div>
+</section>
+
+<section class="section" id="projects">
+ <h2>Project Manager</h2>
+ <div class="card tablewrap">
+  <table>
+   <thead><tr><th>Project</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
+   <tbody id="projectRows"><tr><td colspan="4">No projects yet.</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="section" id="clients">
+ <h2>Client Records</h2>
+ <div class="card">
+  <label>Client / Business Name</label>
+  <input id="clientName" placeholder="Business name">
+  <label>Contact details (optional)</label>
+  <input id="clientContact" placeholder="Business email or public contact">
+  <button onclick="addClient()">Save Client</button>
+  <div id="clientRows"></div>
+ </div>
+</section>
+
+<section class="section" id="approvals">
+ <h2>Owner Approval Center</h2>
+ <p>Review project actions here. This demo does not send messages, accept contracts or make payments.</p>
+ <div class="card" id="approvalRows">No pending approvals.</div>
+</section>
+
+<section class="section">
+ <h2>Owner Control</h2>
+ <div class="card">
+  <p>Owner: KRAIZEN Administrator</p>
+  <p class="status">Approval mode: ON</p>
+  <p>Important external actions require your review and permission.</p>
+  <button class="secondary" onclick="exportData()">Export Dashboard Data</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ KRAIZEN • CREATE • INNOVATE • INSPIRE<br>
+ <small>India to the World</small>
+</footer>
+
+<script>
+const services=[
+ ["🌐","Website Development","Business websites and landing pages."],
+ ["🤖","AI Automation","Chatbots and business workflows."],
+ ["🎨","Graphic Design","Logos, posters and brand visuals."],
+ ["🎬","Video Editing","Short videos and promotional edits."],
+ ["📢","Digital Marketing","Content and campaign planning."],
+ ["🛒","E-commerce","Online store planning and setup."]
+];
+const agents=[
+ ["🔎","Research Agent","Research public business information."],
+ ["💬","Sales Assistant","Prepare client communication drafts."],
+ ["💻","Website Agent","Assist with website creation."],
+ ["🎨","Design Agent","Prepare design concepts."],
+ ["🎬","Video Agent","Help plan and edit video content."],
+ ["📣","Marketing Agent","Create marketing strategies."],
+ ["⚙️","Automation Agent","Plan repetitive workflows."],
+ ["🛍️","E-commerce Agent","Research products and store ideas."],
+ ["🔍","Quality Agent","Review project quality."],
+ ["🧠","Manager Agent","Organise tasks and reports."]
+];
+
+const KEY="kraizen_agency_v1";
+let data={projects:[],clients:[],approvals:[]};
+try{
+ const saved=localStorage.getItem(KEY);
+ if(saved)data={...data,...JSON.parse(saved)};
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));}
+ catch(e){alert("Browser storage unavailable. Export your data regularly.");}
+ render();
+}
+function render(){
+ document.getElementById("serviceGrid").innerHTML=services.map(s=>
+ `<div class="card"><div class="icon">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+ document.getElementById("agentGrid").innerHTML=agents.map(a=>
+ `<div class="card"><div class="icon">${a[0]}</div><h3>${a[1]}</h3><p>${a[2]}</p><span class="tag">Planned</span></div>`).join("");
+ document.getElementById("projectCount").textContent=data.projects.length;
+ document.getElementById("clientCount").textContent=data.clients.length;
+ document.getElementById("approvalCount").textContent=data.approvals.length;
+ document.getElementById("projectRows").innerHTML=data.projects.length?
+ data.projects.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${esc(p.service)}</td><td>${esc(p.status)}</td><td><button class="secondary" onclick="requestApproval(${i})">Request approval</button></td></tr>`).join("") :
+ `<tr><td colspan="4">No projects yet.</td></tr>`;
+ document.getElementById("clientRows").innerHTML=data.clients.map(c=>
+ `<p>👤 ${esc(c.name)} — ${esc(c.contact||"No contact added")}</p>`).join("");
+ document.getElementById("approvalRows").innerHTML=data.approvals.length?
+ data.approvals.map((a,i)=>`<div class="card"><p>${esc(a.title)}</p><span class="tag">${esc(a.status)}</span> <button onclick="approve(${i})">Approve demo</button> <button class="secondary" onclick="reject(${i})">Reject</button></div>`).join(""):"No pending approvals.";
+}
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addProject(){
+ const name=document.getElementById("projectName").value.trim();
+ if(!name){alert("Enter a project name.");return;}
+ data.projects.push({
+ name,service:document.getElementById("projectService").value,
+ details:document.getElementById("projectDetails").value.trim(),
+ status:"Planning"
+ });
+ document.getElementById("projectName").value="";
+ document.getElementById("projectDetails").value="";
+ document.getElementById("notice").textContent="Project saved on this device.";
+ save();
+}
+function addClient(){
+ const name=document.getElementById("clientName").value.trim();
+ if(!name){alert("Enter a client name.");return;}
+ data.clients.push({name,contact:document.getElementById("clientContact").value.trim()});
+ document.getElementById("clientName").value="";
+ document.getElementById("clientContact").value="";
+ save();
+}
+function requestApproval(i){
+ data.approvals.push({title:"Review project: "+data.projects[i].name,status:"Pending"});
+ save();
+}
+function approve(i){
+ data.approvals[i].status="Approved in demo";
+ save();
+}
+function reject(i){
+ data.approvals[i].status="Rejected in demo";
+ save();
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="kraizen-agency-data.json";a.click();
+ URL.revokeObjectURL(url);
+}
+render();
+</script>
+</body>
+</html>
