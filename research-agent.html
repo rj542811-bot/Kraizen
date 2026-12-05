@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRAIZEN AI Research Agent</title>
+<style>
+:root{--bg:#080b16;--panel:#121a2e;--line:#293653;--gold:#e8ca82;--text:#f5f6ff;--muted:#a5b0c8;--green:#59d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+.logo small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+main{max-width:950px;margin:auto;padding:25px 5% 60px}
+h1{font-size:clamp(29px,6vw,43px)}
+h2{font-size:21px}
+p{color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
+label{display:block;color:var(--muted);font-size:13px;margin-top:12px}
+input,select,textarea{width:100%;padding:13px;margin-top:7px;background:#090f20;border:1px solid var(--line);border-radius:8px;color:white;font-size:15px}
+textarea{resize:vertical}
+button{padding:12px 16px;border:0;border-radius:9px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
+.secondary{background:#263451;color:white}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#090f20;padding:14px;border-radius:9px;color:#e9edff;line-height:1.6;font-size:13px}
+.tag{display:inline-block;background:#263451;color:var(--gold);padding:7px 11px;border-radius:20px;font-size:12px}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">KRAIZEN<small>AI RESEARCH LABS</small></div>
+ <button class="secondary" onclick="location.href='agency.html'">Agency Dashboard</button>
+</header>
+
+<main>
+ <span class="tag">RESEARCH AGENT • VERSION 1</span>
+ <h1>Business <span style="color:var(--gold)">Research Agent</span></h1>
+ <p>Prepare business research briefs, identify potential opportunities and create professional proposal drafts.</p>
+
+ <section class="card">
+  <h2>01 — Business Information</h2>
+
+  <label>Business / Company Name</label>
+  <input id="business" placeholder="Example: ABC Fashion">
+
+  <label>Business Website (optional)</label>
+  <input id="website" placeholder="https://example.com">
+
+  <label>Business Type</label>
+  <select id="type">
+   <option>Retail / Shopping</option>
+   <option>Restaurant / Food</option>
+   <option>Education / Coaching</option>
+   <option>Healthcare</option>
+   <option>Real Estate</option>
+   <option>E-commerce</option>
+   <option>Technology</option>
+   <option>Other</option>
+  </select>
+
+  <label>Country / Target Market</label>
+  <input id="country" placeholder="Example: India, USA, UK">
+
+  <label>What do you want to research?</label>
+  <select id="goal">
+   <option>Website improvement opportunities</option>
+   <option>AI automation opportunities</option>
+   <option>Graphic design and branding needs</option>
+   <option>Video and social media opportunities</option>
+   <option>Digital marketing opportunities</option>
+   <option>Complete business analysis</option>
+  </select>
+
+  <label>Additional Information (optional)</label>
+  <textarea id="notes" rows="3" placeholder="Any information about this business..."></textarea>
+
+  <button onclick="generate()">Generate Research Brief</button>
+  <button class="secondary" onclick="resetForm()">Clear Form</button>
+ </section>
+
+ <section class="card" id="result" style="display:none">
+  <h2>02 — Research Brief</h2>
+  <p>This is a preliminary brief based on the information you entered, not verified research about the business.</p>
+  <div id="brief" class="output"></div>
+  <button onclick="copyText('brief')">Copy Brief</button>
+ </section>
+
+ <section class="card" id="aiSection" style="display:none">
+  <h2>03 — AI Research Prompt</h2>
+  <p>Copy this prompt into ChatGPT to request deeper research. Verify facts and sources before contacting a business.</p>
+  <div id="prompt" class="output"></div>
+  <button onclick="copyText('prompt')">Copy AI Prompt</button>
+  <button class="secondary" onclick="window.open('https://chatgpt.com/','_blank')">Open ChatGPT</button>
+ </section>
+
+ <section class="card" id="proposalSection" style="display:none">
+  <h2>04 — Proposal Draft</h2>
+  <p>Editable starting draft. Review and customise before using.</p>
+  <div id="proposal" class="output"></div>
+  <button onclick="copyText('proposal')">Copy Proposal</button>
+ </section>
+
+ <section class="card">
+  <h2>Agent Status</h2>
+  <p style="color:var(--green)">● Prototype Ready</p>
+  <p>Form processing: Available</p>
+  <p>Prompt generation: Available</p>
+  <p>Live web research: Not connected</p>
+  <p>Live AI API: Not connected</p>
+  <p>Automatic client contact: Disabled</p>
+ </section>
+</main>
+
+<footer>KRAIZEN • CREATE • INNOVATE • INSPIRE<br>India to the World</footer>
+
+<script>
+let last={};
+
+function val(id){
+ return document.getElementById(id).value.trim();
+}
+
+function generate(){
+ const business=val("business");
+ if(!business){
+  alert("Please enter a business name.");
+  return;
+ }
+
+ last={
+  business,
+  website:val("website")||"Not provided",
+  type:val("type"),
+  country:val("country")||"Not specified",
+  goal:val("goal"),
+  notes:val("notes")||"No additional information"
+ };
+
+ const brief=
+ "KRAIZEN BUSINESS RESEARCH BRIEF\n\n"+
+ "Business: "+last.business+"\n"+
+ "Website: "+last.website+"\n"+
+ "Business Type: "+last.type+"\n"+
+ "Market: "+last.country+"\n"+
+ "Research Goal: "+last.goal+"\n"+
+ "Additional Information: "+last.notes+"\n\n"+
+ "RESEARCH CHECKLIST\n"+
+ "1. Verify the business identity and official website.\n"+
+ "2. Review its publicly available products and services.\n"+
+ "3. Identify possible website or service improvements.\n"+
+ "4. Explore relevant AI automation opportunities.\n"+
+ "5. Identify possible design and marketing improvements.\n"+
+ "6. Verify every finding using reliable public sources.\n"+
+ "7. Do not assume an opportunity is a confirmed customer need.";
+
+ const prompt=
+ "Act as a careful business research assistant for KRAIZEN AI Agency.\n\n"+
+ "Research the following business using publicly available information:\n"+
+ "Business: "+last.business+"\n"+
+ "Website: "+last.website+"\n"+
+ "Industry: "+last.type+"\n"+
+ "Market: "+last.country+"\n"+
+ "Research objective: "+last.goal+"\n"+
+ "Additional context: "+last.notes+"\n\n"+
+ "Please provide:\n"+
+ "1. Verified business overview.\n"+
+ "2. Official website and public sources checked.\n"+
+ "3. Products and services.\n"+
+ "4. Possible website improvement opportunities.\n"+
+ "5. Relevant AI automation ideas.\n"+
+ "6. Branding, design and video opportunities.\n"+
+ "7. Digital marketing opportunities.\n"+
+ "8. Three realistic service recommendations.\n"+
+ "9. A professional, honest proposal draft.\n"+
+ "10. Unknown details and facts that still need verification.\n\n"+
+ "Important: Never invent facts, contact details, budgets, problems or customer needs. Clearly separate verified facts from suggestions. Do not send messages or take actions.";
+
+ const proposal=
+ "KRAIZEN AI AGENCY — PROPOSAL DRAFT\n\n"+
+ "Prepared for: "+last.business+"\n"+
+ "Market: "+last.country+"\n\n"+
+ "Hello,\n\n"+
+ "We are KRAIZEN, an AI-assisted digital services agency.\n\n"+
+ "Based on our initial research objective, we would like to explore how we could support your business with:\n\n"+
+ "• "+last.goal+"\n"+
+ "• Suitable digital solutions\n"+
+ "• A customised project plan\n\n"+
+ "We would first like to understand your requirements and priorities before recommending a solution.\n\n"+
+ "Regards,\nKRAIZEN AI Agency\nCreate • Innovate • Inspire\n\n"+
+ "Note: This is a draft, not a sent message. Confirm all details before use.";
+
+ document.getElementById("brief").textContent=brief;
+ document.getElementById("prompt").textContent=prompt;
+ document.getElementById("proposal").textContent=proposal;
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("aiSection").style.display="block";
+ document.getElementById("proposalSection").style.display="block";
+
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(
+   ()=>alert("Copied successfully!"),
+   ()=>fallbackCopy(text)
+  );
+ }else fallbackCopy(text);
+}
+
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand("copy");
+  alert("Copied successfully!");
+ }catch(e){
+  alert("Copy failed. Please select and copy the text manually.");
+ }
+ area.remove();
+}
+
+function resetForm(){
+ ["business","website","country","notes"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("result").style.display="none";
+ document.getElementById("aiSection").style.display="none";
+ document.getElementById("proposalSection").style.display="none";
+}
+</script>
+</body>
+</html>
