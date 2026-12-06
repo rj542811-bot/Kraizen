@@ -1,191 +1,193 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
 <title>KRAIZEN | Student Dashboard</title>
 <style>
-:root{
- --bg:#080d1c;--panel:#111a30;--text:#f4f6ff;
- --muted:#9ba8c5;--accent:#8b5cf6;--blue:#20bfff;
- --border:#26334e;
-}
-body.light{
- --bg:#f2f5ff;--panel:#fff;--text:#17213b;
- --muted:#65718a;--border:#dce3f2;
-}
+:root{--bg:#080d1b;--panel:#111b32;--panel2:#142440;--text:#f4f7ff;--muted:#a6b3cc;--border:#283a59;--blue:#38a8ff;--cyan:#62e4ff;--violet:#9874ff;--shadow:0 18px 45px #0005}
+body.light{--bg:#f3f6ff;--panel:#fff;--panel2:#edf2ff;--text:#17213b;--muted:#63718b;--border:#dce4f3;--shadow:0 15px 35px #24365b12}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.3s;
-}
-header{
- padding:18px 5%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid var(--border);
- background:var(--panel);position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--blue)}
-button{
- border:0;border-radius:10px;padding:11px 15px;
- background:linear-gradient(120deg,#7651ef,#16a9ee);
- color:white;font-weight:bold;cursor:pointer;
-}
-.container{max-width:1150px;margin:auto;padding:25px 5%}
-.welcome{
- padding:28px;border-radius:20px;
- background:linear-gradient(120deg,#30206d,#123e69,#14203b);
-}
-.welcome h1{margin:0 0 10px;font-size:29px}
-.welcome p{color:#d9e6ff}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:16px;margin-top:22px;
-}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:20px;
-}
-.card h3{margin-top:5px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 90% 0%,#1a3260 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{max-width:1160px;margin:auto;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--cyan)}
+.brandline{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.theme{padding:11px 15px;border-radius:11px;color:white;font-weight:700;background:linear-gradient(110deg,#7054ef,#219fe8);box-shadow:0 8px 25px #367ce544}
+.wrap{width:min(1120px,92%);margin:auto}
+.welcome{margin:42px 0 24px;padding:clamp(26px,5vw,54px);border:1px solid #42618e;border-radius:28px;background:radial-gradient(circle at 95% 10%,#3b8be855,transparent 35%),linear-gradient(120deg,#282064,#123e69 58%,#111e3a);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#83eaff;font-weight:700}
+.welcome h1{font-size:clamp(30px,5vw,48px);line-height:1.13;margin:13px 0}
+.welcome p{color:#d7e6ff;max-width:600px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:11px;color:white;font-weight:700;background:linear-gradient(110deg,#7651ef,#16a9ee);box-shadow:0 9px 25px #337de544}
+.btn.outline{background:#0c1c36a8;border:1px solid #6684b5;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:20px 0 34px}
+.card{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel2) 65%,var(--panel)));border:1px solid var(--border);border-radius:19px;padding:23px;box-shadow:var(--shadow)}
+.label{font-size:12px;letter-spacing:1.5px;color:var(--muted)}
+.number{font-size:39px;line-height:1.3;font-weight:800;margin:9px 0}
 .muted{color:var(--muted)}
-.number{font-size:27px;font-weight:bold}
-.section{margin-top:32px}
-.section h2{font-size:21px}
-.course{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:18px;
-}
-.course-icon{font-size:30px}
-.progress{
- height:8px;background:var(--border);
- border-radius:20px;margin:15px 0;overflow:hidden;
-}
-.progress div{
- height:100%;background:linear-gradient(90deg,#8054f5,#16c5ee);
-}
-.course button{width:100%}
-.ai{
- background:linear-gradient(120deg,#211b4b,#102c49);
- border:1px solid #5744a5;border-radius:18px;padding:23px;
-}
-.ai h2{color:#a9dfff}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-footer{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:700px){
- .grid{grid-template-columns:1fr}
- .welcome h1{font-size:23px}
- header{padding:15px}
+.section{margin:35px 0}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.section-title h2{font-size:23px;margin:0}
+.section-title p{font-size:12px;color:var(--muted);margin:0}
+.course-grid,.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px}
+.course-icon{font-size:29px}
+.course h3{margin:8px 0 4px}
+.progress{height:8px;background:var(--border);border-radius:20px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#8054f5,#16c5ee);border-radius:20px}
+.course .btn{width:100%;padding:11px;font-size:13px}
+.ai{padding:26px;border:1px solid #5744a5;border-radius:20px;background:radial-gradient(circle at 95% 0,#4165a955,transparent 40%),linear-gradient(120deg,#211b4b,#102c49)}
+.ai h2{color:#a9dfff;margin:0 0 5px}
+.ai p{color:#d0dcf4}
+.tool{min-height:140px}
+.tool .symbol{font-size:25px}
+.tool h3{margin:8px 0 3px}
+.tool p{margin:0;color:var(--muted);font-size:14px}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:50px}
+@media(max-width:720px){
+.stats,.course-grid,.tools-grid{grid-template-columns:1fr}
+.welcome{margin-top:25px}
+.stats .card{padding:22px 20px}
+.number{font-size:35px}
+.section-title{align-items:start;flex-direction:column}
+.nav{padding:14px 4%}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">KRAI<span>ZEN</span></div>
- <button onclick="toggleTheme()">☀ / 🌙 Theme</button>
+<div class="nav">
+<a href="index.html">
+<div class="logo">KRAI<span>ZEN</span></div>
+<div class="brandline">CREATE • INNOVATE • INSPIRE</div>
+</a>
+<button class="theme" onclick="toggleTheme()">☀ / 🌙 Theme</button>
+</div>
 </header>
 
-<main class="container">
+<main class="wrap">
 
- <section class="welcome">
-  <p>STUDENT LEARNING PORTAL</p>
-  <h1>Welcome to KRAIZEN!</h1>
-  <p>Your journey to Learn • Create • Innovate starts here.</p>
-  <div class="actions">
-   <button onclick="go('classroom')">Enter AI Classroom</button>
-   <button onclick="go('courses')">Explore Courses</button>
-  </div>
- </section>
+<section class="welcome">
+<div class="eyebrow">STUDENT LEARNING PORTAL</div>
+<h1>Welcome to KRAIZEN!</h1>
+<p>Your journey to Learn • Create • Innovate starts here. Discover your courses, learning tools and AI classroom.</p>
+<div class="actions">
+<button class="btn" onclick="go('classroom')">Enter AI Classroom ↗</button>
+<button class="btn outline" onclick="go('courses')">Explore Courses</button>
+</div>
+</section>
 
- <section class="grid">
-  <div class="card">
-   <p class="muted">MY COURSES</p>
-   <div class="number">02</div>
-   <p class="muted">Sample enrolled courses</p>
-  </div>
-  <div class="card">
-   <p class="muted">LEARNING PROGRESS</p>
-   <div class="number">25%</div>
-   <p class="muted">Demo progress</p>
-  </div>
-  <div class="card">
-   <p class="muted">MY TESTS</p>
-   <div class="number">00</div>
-   <p class="muted">Tests completed</p>
-  </div>
- </section>
+<section class="stats">
+<div class="card">
+<div class="label">MY COURSES</div>
+<div class="number">02</div>
+<div class="muted">Sample enrolled courses</div>
+</div>
+<div class="card">
+<div class="label">LEARNING PROGRESS</div>
+<div class="number">25%</div>
+<div class="muted">Demo progress</div>
+<div class="progress"><div style="width:25%"></div></div>
+</div>
+<div class="card">
+<div class="label">MY TESTS</div>
+<div class="number">00</div>
+<div class="muted">Tests completed</div>
+</div>
+</section>
 
- <section class="section" id="courses">
-  <h2>📚 My Courses</h2>
-  <div class="grid">
-   <div class="course">
-    <div class="course-icon">📊</div>
-    <h3>Class 11 Commerce</h3>
-    <p class="muted">RBSE • Accountancy • BST • Economics</p>
-    <div class="progress"><div style="width:25%"></div></div>
-    <button onclick="alert('Commerce course module will be added soon!')">Continue Learning</button>
-   </div>
-   <div class="course">
-    <div class="course-icon">🤖</div>
-    <h3>Artificial Intelligence</h3>
-    <p class="muted">AI Basics • Prompt Engineering • AI Tools</p>
-    <div class="progress"><div style="width:10%"></div></div>
-    <button onclick="alert('AI course module will be added soon!')">Start Learning</button>
-   </div>
-   <div class="course">
-    <div class="course-icon">💻</div>
-    <h3>Web Development</h3>
-    <p class="muted">HTML • CSS • JavaScript</p>
-    <div class="progress"><div style="width:0%"></div></div>
-    <button onclick="alert('Web Development course coming soon!')">Explore Course</button>
-   </div>
-  </div>
- </section>
+<section class="section" id="courses">
+<div class="section-title">
+<h2>📚 My Courses</h2>
+<p>Your learning space</p>
+</div>
+<div class="course-grid">
 
- <section class="section" id="classroom">
-  <div class="ai">
-   <h2>🤖 KRAIZEN AI Classroom</h2>
-   <h3>Your Personal AI Learning Space</h3>
-   <p>Learn concepts, practice questions and improve your knowledge with AI assistance.</p>
-   <button onclick="alert('AI Teacher connection will be added in the next development step.')">
-    Meet Your AI Teacher
-   </button>
-   <p class="muted">AI Teacher connection is not active yet.</p>
-  </div>
- </section>
+<article class="course">
+<div class="course-icon">📊</div>
+<h3>Class 11 Commerce</h3>
+<p class="muted">RBSE • Accountancy • BST • Economics</p>
+<div class="progress"><div style="width:25%"></div></div>
+<button class="btn" onclick="alert('Commerce course module will be added soon!')">Continue Learning</button>
+</article>
 
- <section class="section">
-  <h2>🎯 My Learning Tools</h2>
-  <div class="grid">
-   <div class="card">
-    <h3>📝 My Tests</h3>
-    <p class="muted">Quizzes and mock tests</p>
-   </div>
-   <div class="card">
-    <h3>📈 My Progress</h3>
-    <p class="muted">Track your learning journey</p>
-   </div>
-   <div class="card">
-    <h3>📖 My Notes</h3>
-    <p class="muted">Study notes and revision</p>
-   </div>
-  </div>
- </section>
+<article class="course">
+<div class="course-icon">🤖</div>
+<h3>Artificial Intelligence</h3>
+<p class="muted">AI Basics • Prompt Engineering • AI Tools</p>
+<div class="progress"><div style="width:10%"></div></div>
+<button class="btn" onclick="alert('AI course module will be added soon!')">Start Learning</button>
+</article>
 
+<article class="course">
+<div class="course-icon">💻</div>
+<h3>Web Development</h3>
+<p class="muted">HTML • CSS • JavaScript</p>
+<div class="progress"><div style="width:0%"></div></div>
+<button class="btn" onclick="alert('Web Development course coming soon!')">Explore Course</button>
+</article>
+
+</div>
+</section>
+
+<section class="section" id="classroom">
+<div class="ai">
+<div class="eyebrow">YOUR DIGITAL LEARNING SPACE</div>
+<h2>🤖 KRAIZEN AI Classroom</h2>
+<h3>Your Personal AI Learning Space</h3>
+<p>Learn concepts, practice questions and improve your knowledge with AI assistance.</p>
+<button class="btn" onclick="alert('AI Teacher connection will be added in the next development step.')">Meet Your AI Teacher</button>
+<p class="muted">AI Teacher connection is not active yet.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-title">
+<h2>🎯 My Learning Tools</h2>
+<p>Tools for your study journey</p>
+</div>
+<div class="tools-grid">
+
+<article class="card tool">
+<div class="symbol">📝</div>
+<h3>My Tests</h3>
+<p>Quizzes and mock tests</p>
+</article>
+
+<article class="card tool">
+<div class="symbol">📈</div>
+<h3>My Progress</h3>
+<p>Track your learning journey</p>
+</article>
+
+<article class="card tool">
+<div class="symbol">📖</div>
+<h3>My Notes</h3>
+<p>Study notes and revision</p>
+</article>
+
+</div>
+</section>
 </main>
 
-<footer>
- KRAIZEN © 2026 | Create • Innovate • Inspire
-</footer>
+<footer>KRAIZEN © 2026 | Create • Innovate • Inspire</footer>
 
 <script>
 function toggleTheme(){
- document.body.classList.toggle('light');
+document.body.classList.toggle('light');
 }
 function go(id){
- document.getElementById(id).scrollIntoView({behavior:'smooth'});
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 </script>
+
 </body>
 </html>
