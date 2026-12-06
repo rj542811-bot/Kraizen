@@ -4,357 +4,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08091b">
-<title>KRAIZEN — Create • Innovate • Inspire</title>
-
+<title>KRAIZEN | Create • Innovate • Inspire</title>
+<meta name="description" content="KRAIZEN — Education, AI, technology and creativity. India to the World.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080d1b;--panel:#101a31;--panel2:#14213d;
+  --blue:#42a5ff;--cyan:#5ee7ff;--violet:#9a7bff;
+  --white:#f4f7ff;--muted:#a4b1ca;--line:#263653;
+}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:Arial,sans-serif;
-  color:#f5f5ff;
-  background:
-  radial-gradient(ellipse at 10% 5%,#28205c 0,transparent 35%),
-  radial-gradient(ellipse at 90% 25%,#123c59 0,transparent 35%),
-  #08091b;
-  min-height:100vh;
+  background:radial-gradient(ellipse at 80% 0%,#192a54 0%,transparent 38%),var(--bg);
+  color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6;
 }
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
 header{
-  position:sticky;top:0;z-index:20;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  padding:15px 5%;
-  background:#090b1bed;
-  border-bottom:1px solid #ffffff20;
-  backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,13,27,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
-.brand{display:flex;flex-direction:column;gap:4px}
-.logo{
-  font-size:26px;font-weight:900;letter-spacing:3px;
-  background:linear-gradient(90deg,#67e8ff,#b69aff,#ffd58a);
-  color:transparent;background-clip:text;
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--cyan)}
+.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:13px;color:#c4cee0}
+nav a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 19px;border-radius:10px;font-weight:700;font-size:13px;
+  border:1px solid #438cff;background:linear-gradient(110deg,#2678ed,#7559ef);
+  color:white;cursor:pointer;box-shadow:0 8px 30px #347cf333;
 }
-.tagline{font-size:9px;letter-spacing:2px;color:#b9c3e8}
-nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-nav a{font-size:13px;color:#dce2ff}
-nav a:hover{color:#67e8ff}
-.dashboard-link{
-  padding:11px 15px;border-radius:10px;
-  background:linear-gradient(100deg,#67e8ff,#a78bfa);
-  color:#08091b;font-weight:bold;
+.btn.secondary{background:#111d34;border-color:#34496b;box-shadow:none}
+.hero{padding:90px 0 75px;position:relative;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;width:400px;height:400px;border-radius:50%;
+  background:#276bff30;filter:blur(100px);right:-100px;top:20px;
 }
-main{max-width:1250px;margin:auto;padding:20px}
-.hero{text-align:center;padding:75px 10px 45px}
-.eyebrow{color:#67e8ff;font-size:11px;letter-spacing:4px}
-.hero h1{
-  font-size:clamp(38px,7vw,75px);
-  line-height:1.08;margin:22px auto;max-width:900px;
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:bold;margin-bottom:20px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.08;letter-spacing:-3px;margin-bottom:24px}
+.gradient{background:linear-gradient(90deg,#fff,#63dfff,#a58aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:570px;font-size:16px;margin-bottom:30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.visual{
+  min-height:350px;border:1px solid #30466b;border-radius:28px;
+  background:linear-gradient(145deg,#17294a,#10162c 60%,#241c49);
+  padding:25px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
 }
-.gradient{
-  background:linear-gradient(90deg,#fff,#67e8ff,#b69aff,#ffd58a);
-  color:transparent;background-clip:text;
+.visual:before,.visual:after{content:"";position:absolute;border:1px solid #5ccfff40;border-radius:50%;width:260px;height:260px}
+.visual:after{width:190px;height:190px}
+.orb{
+  width:145px;height:145px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff,#7beaff 15%,#3979ff 45%,#5a35c9 75%);
+  box-shadow:0 0 65px #428dff99,0 0 130px #744dff55;
+  display:grid;place-items:center;font-size:58px;font-weight:900;color:#fff;z-index:1;
 }
-.hero p{
-  color:#b8bfdc;line-height:1.8;
-  max-width:680px;margin:0 auto 25px;font-size:15px;
+.float-card{
+  position:absolute;background:#0c1730dd;border:1px solid #42618b;
+  border-radius:12px;padding:12px 16px;font-size:12px;color:#dceaff;
 }
-.primary-btn{
-  display:inline-block;border:0;padding:14px 22px;
-  border-radius:12px;background:linear-gradient(100deg,#67e8ff,#a78bfa);
-  color:#08091b;font-weight:bold;cursor:pointer;
-}
-.secondary-btn{
-  display:inline-block;padding:13px 20px;border-radius:12px;
-  border:1px solid #777cba;color:#fff;margin-left:8px;
-}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:13px;max-width:700px;margin:38px auto 0;
-}
-.stat,.card,.course,.feature{
-  background:linear-gradient(145deg,#171b38dd,#101326ee);
-  border:1px solid #343b66;border-radius:17px;padding:19px;
-}
-.stat strong{display:block;font-size:28px;color:#67e8ff;margin-bottom:7px}
-.stat span{font-size:11px;color:#b9bfdc}
-.section{margin-top:55px}
-.section-heading{font-size:28px;margin-bottom:9px}
-.sub{font-size:13px;color:#aeb8d8;line-height:1.7;margin-bottom:22px}
-.divisions{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.fc1{top:35px;left:25px}.fc2{bottom:35px;right:20px}
+.section{padding:70px 0}
+.section-head{margin-bottom:30px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:9px 0}
+.sub{color:var(--muted);max-width:650px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .card{
-  text-align:left;cursor:pointer;transition:.2s;
-  min-height:115px;color:#fff;
+  background:linear-gradient(145deg,#14213b,#0d162b);
+  border:1px solid var(--line);border-radius:18px;padding:23px;
+  transition:.25s;min-height:160px;
 }
-.card:hover,.course:hover,.feature:hover{
-  transform:translateY(-4px);border-color:#67e8ff;
+.card:hover{transform:translateY(-5px);border-color:#579fff;box-shadow:0 15px 40px #0005}
+.icon{
+  width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2679ef55,#9a68ff55);
+  border:1px solid #4e79bb;font-size:21px;margin-bottom:17px;
 }
-.card .emoji{font-size:25px;display:block;margin-bottom:12px}
-.card strong{font-size:13px;line-height:1.5}
-.card small{display:block;color:#9ea9cf;margin-top:7px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feature h3{font-size:16px;margin:10px 0}
-.feature p{font-size:12px;color:#aeb8d8;line-height:1.7}
-.feature .emoji{font-size:27px}
-.filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr;
-  gap:10px;margin:20px 0;
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted)}
+.card .arrow{display:inline-block;color:var(--cyan);font-size:12px;margin-top:15px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-box{
+  background:linear-gradient(145deg,#15294b,#151633);
+  border:1px solid #354a75;border-radius:22px;padding:32px;
 }
-input,select{
-  width:100%;padding:13px;border-radius:10px;
-  background:#0c1025;border:1px solid #3b4265;
-  color:#fff;outline:none;min-width:0;
+.point{display:flex;gap:14px;margin:20px 0}
+.point b{color:var(--cyan)}
+.catalog{background:#0b1325;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:25px 0}
+.controls input,.controls select{
+  min-width:0;background:#111e36;color:white;border:1px solid #344968;
+  padding:13px;border-radius:10px;outline:none;width:100%;
 }
-input:focus,select:focus{border-color:#67e8ff}
-select option{background:#101326;color:white}
-.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.course{transition:.2s;min-height:155px}
-.course .category{font-size:10px;color:#67e8ff;letter-spacing:1px}
-.course h3{font-size:16px;margin:12px 0 8px}
-.course p{font-size:12px;color:#aeb8d8;line-height:1.6}
-.course button{
-  margin-top:14px;padding:9px 12px;border-radius:9px;
-  border:1px solid #6872a9;background:#1a2040;color:white;
-  cursor:pointer;font-size:12px;
-}
-.course button:hover{background:#29345d}
-.pagination{
-  display:flex;justify-content:center;align-items:center;
-  gap:12px;margin:25px 0;flex-wrap:wrap;
-}
-.pagination button{
-  padding:10px 16px;border-radius:9px;
-  border:1px solid #59618d;background:#151a35;color:#fff;
-  cursor:pointer;
-}
-.pagination button:disabled{opacity:.35;cursor:not-allowed}
-#pageInfo{font-size:12px;color:#b8bfdc}
-.notice{
-  border:1px solid #625b91;background:#17152e;
-  border-radius:13px;padding:15px;color:#c7c9e6;
-  font-size:12px;line-height:1.7;margin-top:15px;
-}
+.course{min-height:135px}
+.course small{color:var(--cyan);font-size:10px;letter-spacing:1px}
+.course h3{margin:9px 0}
+.course button{margin-top:12px;background:none;border:0;color:var(--cyan);cursor:pointer}
+.pagination{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px}
+.pagination button{background:#172744;border:1px solid #395276;color:white;padding:9px 16px;border-radius:8px}
+.notice{font-size:12px;color:#aab8d0;margin-top:18px}
 .cta{
-  text-align:center;padding:40px 20px;
-  border-radius:22px;border:1px solid #3b4776;
-  background:linear-gradient(120deg,#19183b,#102b42);
+  padding:40px;border:1px solid #3d5e93;border-radius:22px;
+  background:radial-gradient(circle at 90% 10%,#6652b844,transparent 40%),linear-gradient(120deg,#12294a,#171635);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
 }
-.cta h2{font-size:28px;margin-bottom:12px}
-.cta p{color:#b8bfdc;font-size:13px;line-height:1.7;margin-bottom:20px}
-footer{
-  border-top:1px solid #ffffff20;text-align:center;
-  padding:28px 15px;color:#929bbb;font-size:12px;line-height:2;
-}
-.empty{padding:30px;text-align:center;color:#aeb8d8;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:800px){
-  .divisions{grid-template-columns:repeat(2,1fr)}
-  .course-grid{grid-template-columns:repeat(2,1fr)}
-  .features{grid-template-columns:repeat(2,1fr)}
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0b1428;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}.menu{display:block}
+ .nav>.btn{display:none}
+ .hero{padding:60px 0}.hero-grid,.about-grid{grid-template-columns:1fr}
+ .visual{min-height:280px}.grid{grid-template-columns:repeat(2,1fr)}
+ .controls{grid-template-columns:1fr}
+ .cta{align-items:flex-start;flex-direction:column}
 }
-@media(max-width:550px){
-  header{padding:13px 4%}
-  nav{gap:12px}
-  nav a{font-size:12px}
-  .hero{padding:50px 5px 30px}
-  .stats{gap:7px}
-  .stat{padding:13px 5px}
-  .stat strong{font-size:21px}
-  .stat span{font-size:9px}
-  .filters{grid-template-columns:1fr}
-  .course-grid{grid-template-columns:1fr}
-  .features{grid-template-columns:1fr}
-  main{padding:15px}
-  .secondary-btn{margin:10px 0 0}
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+ .card{min-height:140px}
+ .section{padding:52px 0}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a href="#home" class="brand">
-    <span class="logo">KRAIZEN</span>
-    <span class="tagline">CREATE • INNOVATE • INSPIRE</span>
+ <div class="container nav">
+  <a href="#" aria-label="KRAIZEN home">
+   <div class="logo">KRAI<span>ZEN</span></div>
+   <div class="tag">CREATE • INNOVATE • INSPIRE</div>
   </a>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#divisions">Divisions</a>
-    <a href="#courses">Courses</a>
-    <a href="#about">About</a>
-    <a href="dashboard.html" class="dashboard-link">Student Dashboard ↗</a>
+  <nav id="nav">
+   <a href="#home">Home</a><a href="#divisions">Divisions</a>
+   <a href="#about">About</a><a href="#courses">Courses</a>
+   <a href="dashboard.html">Student Dashboard</a>
+   <a href="agency.html">AI Agency</a>
   </nav>
+  <a class="btn" href="#divisions">Explore KRAIZEN</a>
+  <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
+ </div>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-  <div class="eyebrow">INDIA TO THE WORLD</div>
-  <h1>Learn Beyond Limits.<br><span class="gradient">Build Your Future.</span></h1>
-  <p>
-    Welcome to KRAIZEN — an all-in-one learning universe
-    for school education, competitive exams, commerce,
-    artificial intelligence, technology, business and creativity.
-  </p>
-
-  <a href="#courses" class="primary-btn">Explore All Courses →</a>
-  <a href="dashboard.html" class="secondary-btn">My Dashboard</a>
-
-  <div class="stats">
-    <div class="stat">
-      <strong>10,000+</strong>
-      <span>Course Listings</span>
-    </div>
-    <div class="stat">
-      <strong>10</strong>
-      <span>Learning Divisions</span>
-    </div>
-    <div class="stat">
-      <strong>1</strong>
-      <span>Learning Universe</span>
-    </div>
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">THE NEXT GENERATION PLATFORM</div>
+   <h1>Build Your<br><span class="gradient">Future With AI.</span></h1>
+   <p>One vision. Multiple possibilities. Explore education, artificial intelligence, technology and creativity with KRAIZEN.</p>
+   <div class="actions">
+    <a class="btn" href="#divisions">Discover Our World ↗</a>
+    <a class="btn secondary" href="dashboard.html">Student Dashboard</a>
+   </div>
   </div>
+  <div class="visual">
+   <div class="float-card fc1">✦ LEARN • CREATE • GROW</div>
+   <div class="orb">K</div>
+   <div class="float-card fc2">INDIA TO THE WORLD ↗</div>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="divisions">
-  <h2 class="section-heading">Explore Our Universe</h2>
-  <p class="sub">One platform. Multiple learning pathways. Endless possibilities.</p>
-
-  <div class="divisions" id="divisionGrid"></div>
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">OUR ECOSYSTEM</div>
+   <h2>One Brand. <span class="gradient">Many Worlds.</span></h2>
+   <p class="sub">Discover the different divisions built under the KRAIZEN vision.</p>
+  </div>
+  <div class="grid">
+   <a class="card" href="#courses"><div class="icon">🎓</div><h3>Kraizen University</h3><p>Learning, skills and educational pathways.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="research-agent.html"><div class="icon">🤖</div><h3>Kraizen AI Labs</h3><p>AI concepts, experiments and intelligent tools.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="agency.html"><div class="icon">🎨</div><h3>Kraizen Creations</h3><p>Creative design, media and digital experiences.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="agency.html"><div class="icon">💻</div><h3>Kraizen Technologies</h3><p>Websites, software and technology projects.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="agency.html"><div class="icon">🌍</div><h3>Kraizen Global</h3><p>A vision connecting ideas with the world.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="#about"><div class="icon">🚀</div><h3>Future Projects</h3><p>Building new ideas through innovation.</p><span class="arrow">Discover →</span></a>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="about">
-  <h2 class="section-heading">The KRAIZEN Experience</h2>
-  <p class="sub">A vision to bring learning, technology and creativity together.</p>
-
-  <div class="features">
-    <div class="feature">
-      <div class="emoji">🎓</div>
-      <h3>Learn</h3>
-      <p>Explore school subjects, professional skills and career pathways.</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🤖</div>
-      <h3>AI & Innovation</h3>
-      <p>Discover AI concepts, automation, coding and emerging technologies.</p>
-    </div>
-    <div class="feature">
-      <div class="emoji">🚀</div>
-      <h3>Build</h3>
-      <p>Develop practical knowledge, creative thinking and real-world skills.</p>
-    </div>
+ <div class="container about-grid">
+  <div>
+   <div class="kicker">THE KRAIZEN VISION</div>
+   <h2>Ideas Become<br><span class="gradient">Possibilities.</span></h2>
+   <p class="sub">KRAIZEN is a growing digital initiative focused on learning, creativity and technology. Our goal is to build useful experiences and make knowledge more accessible.</p>
   </div>
+  <div class="about-box">
+   <div class="point"><div class="icon">✦</div><div><b>Create</b><p class="sub">Turn original ideas into meaningful work.</p></div></div>
+   <div class="point"><div class="icon">⚡</div><div><b>Innovate</b><p class="sub">Explore new tools and smarter ways to solve problems.</p></div></div>
+   <div class="point"><div class="icon">🌐</div><div><b>Inspire</b><p class="sub">Share knowledge and create positive impact.</p></div></div>
+  </div>
+ </div>
 </section>
 
-<section class="section" id="courses">
-  <h2 class="section-heading">Discover 10,000+ Courses</h2>
-  <p class="sub">Search the catalogue and explore learning pathways.</p>
-
-  <div class="filters">
-    <input id="searchInput" type="search" placeholder="Search courses, subjects or skills...">
-    <select id="divisionFilter">
-      <option value="all">All Divisions</option>
-    </select>
-    <select id="formatFilter">
-      <option value="all">All Formats</option>
-      <option value="Foundation">Foundation</option>
-      <option value="Beginner">Beginner</option>
-      <option value="Intermediate">Intermediate</option>
-      <option value="Advanced">Advanced</option>
-      <option value="Practical">Practical</option>
-      <option value="Masterclass">Masterclass</option>
-      <option value="Project">Project</option>
-      <option value="Revision">Revision</option>
-      <option value="Exam Prep">Exam Prep</option>
-      <option value="Career Track">Career Track</option>
-    </select>
+<section class="section catalog" id="courses">
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">KRAIZEN UNIVERSITY</div>
+   <h2>Explore the <span class="gradient">Learning Hub.</span></h2>
+   <p class="sub">Browse the course catalogue by subject, division and learning format.</p>
   </div>
-
-  <div id="courseCount" class="sub"></div>
-  <div class="course-grid" id="courseGrid"></div>
-
+  <div class="controls">
+   <input id="search" type="search" placeholder="Search courses..." aria-label="Search courses">
+   <select id="division" aria-label="Choose division"><option value="">All divisions</option></select>
+   <select id="format" aria-label="Choose format">
+    <option value="">All formats</option><option>Video Lessons</option><option>Notes</option><option>Practice Tests</option><option>Projects</option>
+   </select>
+  </div>
+  <div class="grid" id="courseList"></div>
   <div class="pagination">
-    <button id="prevBtn">← Previous</button>
-    <span id="pageInfo">Page 1</span>
-    <button id="nextBtn">Next →</button>
+   <button id="prev">← Previous</button><span id="pageInfo">Page 1</span><button id="next">Next →</button>
   </div>
-
-  <div class="notice">
-    Note: This is a course catalogue demonstration. A listing does not mean
-    that a complete lesson, live class, certificate or teacher is already available.
-    Actual course content and student services will be added separately.
-  </div>
+  <p class="notice">Catalogue preview: generated listings are not completed courses. Lessons and learning features will be added as they are developed.</p>
+ </div>
 </section>
 
-<section class="section cta">
-  <h2>Start Your Learning Journey</h2>
-  <p>Explore the KRAIZEN catalogue and visit your student dashboard.</p>
-  <a href="#courses" class="primary-btn">Explore Courses</a>
-  <a href="dashboard.html" class="secondary-btn">Open Dashboard</a>
+<section class="section">
+ <div class="container">
+  <div class="cta">
+   <div><div class="kicker">YOUR NEXT STEP</div><h2>Explore. Learn. Create.</h2><p class="sub">Start exploring the KRAIZEN ecosystem.</p></div>
+   <a class="btn" href="dashboard.html">Open Student Dashboard ↗</a>
+  </div>
+ </div>
 </section>
-
 </main>
 
 <footer>
-  <strong>KRAIZEN</strong><br>
-  Create • Innovate • Inspire<br>
-  India to the World<br>
-  © 2026 KRAIZEN. All rights reserved.
+ <div class="container footer-row">
+  <div><b>KRAIZEN</b><br>Create • Innovate • Inspire</div>
+  <div>India to the World</div>
+  <div>© <span id="year"></span> KRAIZEN. All rights reserved.</div>
+ </div>
 </footer>
 
 <script>
-const divisions = [
-  {name:"School Education",icon:"🎓",subjects:["Mathematics","Science","English","Accountancy","Business Studies","Economics","Social Science","Computer Science","Hindi","Commerce"]},
-  {name:"Competitive Exams",icon:"🏆",subjects:["Foundation Exams","CUET","SSC Foundation","Banking Foundation","Defence Awareness","Railway Foundation","Olympiad","Reasoning","General Knowledge","Exam Strategy"]},
-  {name:"Commerce & Finance",icon:"📊",subjects:["Accountancy","Financial Literacy","Business Studies","Economics","Taxation Basics","Tally Basics","Excel for Finance","Banking Basics","Entrepreneurship","Investment Education"]},
-  {name:"AI & Automation",icon:"🤖",subjects:["Generative AI","Prompt Engineering","AI Agents","Machine Learning Basics","Automation","AI Tools","Chatbots","AI for Business","Responsible AI","AI Projects"]},
-  {name:"Technology",icon:"💻",subjects:["HTML","CSS","JavaScript","Python","Java","Web Development","App Development","Cyber Safety","Data Science","Cloud Basics"]},
-  {name:"Business",icon:"💼",subjects:["Business Basics","Marketing","Brand Building","E-commerce","Business Planning","Customer Service","Sales Skills","Digital Business","Project Management","Startup Basics"]},
-  {name:"Creative Studio",icon:"🎨",subjects:["Graphic Design","Video Editing","Animation","Content Creation","Photography","UI Design","Social Media Design","Illustration","Storytelling","Creative Projects"]},
-  {name:"Career Skills",icon:"🚀",subjects:["Communication","Interview Skills","Resume Writing","Presentation Skills","Professional English","Workplace Skills","Leadership","Time Management","Problem Solving","Career Planning"]},
-  {name:"Languages",icon:"🌍",subjects:["English","Hindi","French","Spanish","German","Japanese","Korean","Arabic","Public Speaking","Grammar"]},
-  {name:"Personal Development",icon:"🌟",subjects:["Study Skills","Critical Thinking","Memory Skills","Confidence Building","Goal Setting","Productivity","Financial Habits","Digital Literacy","Creative Thinking","Self Learning"]}
+const divisions=[
+ "School Education","Commerce & Accountancy","Science & Mathematics",
+ "Technology & Coding","Artificial Intelligence","Business & Entrepreneurship",
+ "Creative Skills","Digital Marketing","Career Development","Global Learning"
 ];
-
-const formats = [
-  "Foundation","Beginner","Intermediate","Advanced","Practical",
-  "Masterclass","Project","Revision","Exam Prep","Career Track"
+const subjects=[
+ "English","Accountancy","Business Studies","Mathematics","Economics",
+ "Computer Science","Artificial Intelligence","Web Development",
+ "Graphic Design","Entrepreneurship"
 ];
-
-const divisionGrid = document.getElementById("divisionGrid");
-const divisionFilter = document.getElementById("divisionFilter");
-const courseGrid = document.getElementById("courseGrid");
-const searchInput = document.getElementById("searchInput");
-const formatFilter = document.getElementById("formatFilter");
-
-divisions.forEach((division,index)=>{
-  const card=document.createElement("button");
-  card.className="card";
-  card.innerHTML=`
-    <span class="emoji">${division.icon}</span>
-    <strong>${division.name}</strong>
-    <small>Explore learning →</small>`;
-  card.addEventListener("click",()=>{
-    divisionFilter.value=String(index);
-    document.getElementById("courses").scrollIntoView({behavior:"smooth"});
-    renderCourses();
-  });
-  divisionGrid.appendChild(card);
-
-  const option=document.createElement("option");
-  option.value=String(index);
-  option.textContent=division.name;
-  divisionFilter.appendChild(option);
+const formats=["Video Lessons","Notes","Practice Tests","Projects"];
+const division=document.getElementById("division");
+divisions.forEach((d,i)=>{
+ const o=document.createElement("option");o.value=d;o.textContent=d;division.appendChild(o);
 });
-
-const courses=[];
-divisions.forEach((division,divisionIndex)=>{
-  division.subjects.forEach((subject,subjectIndex)=>{
-    formats.forEach((format,formatIndex)=>{
-      courses.push({
-        id:courses.length+1,
-        division:division.name,
-        divisionIndex,
-        icon:division.icon,
-        subject,
+let page=1;
+const perPage=9;
+const all=[];
+divisions.forEach((d,di)=>{
+ subjects.forEach((s,si)=>{
+  formats.forEach((f,fi)=>{
+   all.push({name:s+" — "+f,division:d,format:f,number:di*100+si*10+fi+1});
+  });
+ });
+});
+function render(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const d=division.value,f=document.getElementById("format").value;
+ const filtered=all.filter(c=>
+  (c.name.toLowerCase().includes(q)||c.division.toLowerCase().includes(q))&&
+  (!d||c.division===d)&&(!f||c.format===f)
+ );
+ const total=Math.max(1,Math.ceil(filtered.length/perPage));
+ page=Math.min(page,total);
+ const list=document.getElementById("courseList");
+ list.replaceChildren();
+ filtered.slice((page-1)*perPage,page*perPage).forEach(c=>{
+  const article=document.createElement("article");
+  article.className="card course";
+  const small=document.createElement("small");small.textContent=c.division.toUpperCase();
+  const h=document.createElement("h3");h.textContent=c.name;
+  const p=document.createElement("p");p.textContent=c.format+" • Catalogue listing";
+  const btn=document.createElement("button");btn.textContent="View details →";
+  btn.addEventListener("click",()=>alert("This is a catalogue preview. Course content is not available yet."));
+  article.append(small,h,p,btn);list.appendChild(article);
+ });
+ if(!filtered.length){
+  const p=document.createElement("p");p.className="sub";p.textContent="No matching courses found.";list.appendChild(p);
+ }
+ document.getElementById("pageInfo").textContent="Page "+page+" of "+total;
+ document.getElementById("prev").disabled=page===1;
+ document.getElementById("next").disabled=page===total;
+}
+["search","division","format"].forEach(id=>{
+ document.getElementById(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()});
+});
+document.getElementById("prev").addEventListener("click",()=>{if(page>1){page--;render()}});
+document.getElementById("next").addEventListener("click",()=>{page++;render()});
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
