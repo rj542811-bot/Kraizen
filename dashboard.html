@@ -4,213 +4,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRAIZEN | Student Learning Portal</title>
+<meta name="theme-color" content="#080d1b">
+<title>KRAIZEN University | Learning Portal</title>
 <style>
 :root{
---bg:#080d1b;--panel:#111b32;--text:#f4f7ff;
---muted:#a6b3cc;--line:#293c5d;--blue:#38a8ff;
---cyan:#62e4ff;--violet:#9874ff;
+ --bg:#080d1b;--panel:#111a2d;--panel2:#17233b;
+ --text:#f5f7ff;--muted:#9ba9c3;--line:#26344e;
+ --blue:#37baff;--violet:#9670ff;--green:#4cdaa0;
 }
-body.light{--bg:#f3f6ff;--panel:#fff;--text:#17213b;--muted:#63718b;--line:#dce4f3}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 90% 0%,#1a3260,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
-button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;background:#080d1bee;z-index:5;border-bottom:1px solid var(--line)}
-.nav{max-width:1150px;margin:auto;padding:15px 4%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:white}
-.logo span{color:var(--cyan)}
-.brandline{font-size:9px;letter-spacing:2px;color:#a6b3cc}
-.wrap{width:min(1120px,92%);margin:auto}
-.btn{background:linear-gradient(110deg,#7651ef,#16a9ee);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold}
-.btn.secondary{background:#152541;border:1px solid #3b5278}
-.hero{margin:35px 0 22px;padding:35px;border:1px solid #42618e;border-radius:24px;background:radial-gradient(circle at 95% 10%,#3b8be855,transparent 35%),linear-gradient(120deg,#282064,#123e69 58%,#111e3a)}
-.eyebrow{font-size:11px;letter-spacing:3px;color:#83eaff;font-weight:bold}
-h1{font-size:clamp(30px,5vw,45px);line-height:1.2;margin:10px 0}
-.hero p{color:#d7e6ff}
-.section{margin:35px 0}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.heading h2{font-size:23px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;transition:.2s}
-.card:hover{border-color:var(--blue);transform:translateY(-3px)}
-.card h3{margin:7px 0}
-.icon{font-size:27px}
-.card p{color:var(--muted);font-size:13px}
-.card button{width:100%;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
-.stat b{display:block;font-size:30px}
-.progress{height:7px;background:var(--line);border-radius:20px;margin-top:12px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#8054f5,#16c5ee)}
-#learning{display:none}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.back{background:#192a47;color:white;border:1px solid #40577b;border-radius:9px;padding:9px 14px;margin-bottom:18px}
-.chip{display:inline-block;border:1px solid var(--line);padding:5px 10px;border-radius:30px;color:var(--muted);font-size:11px;margin:3px}
-footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px;margin-top:50px;font-size:12px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.hero{padding:25px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.nav{padding:13px 4%}}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#0c1425;
+ border-bottom:1px solid var(--line);padding:14px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.header-actions{display:flex;gap:8px}
+.btn{border:0;border-radius:11px;padding:12px 17px;
+ color:white;font-weight:700;background:linear-gradient(110deg,#7658f5,#159fe9)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+.btn.small{padding:9px 12px;font-size:13px}
+.wrap{max-width:1180px;margin:auto;padding:24px 5% 60px}
+.hero{padding:26px;border:1px solid #33466a;border-radius:22px;
+ background:radial-gradient(circle at 85% 10%,#35458a 0,transparent 35%),
+ linear-gradient(120deg,#18274a,#111a32 65%,#172d45)}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#a9dfff;font-weight:bold}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:12px 0}
+.hero p{color:#c1cce0;line-height:1.6}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);
+ border:1px solid var(--line);border-radius:14px;padding:0 15px;margin:22px 0}
+.search input{width:100%;padding:16px 0;background:transparent;
+ border:0;outline:0;color:var(--text);font-size:16px}
+.section{margin-top:32px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{font-size:22px;margin:0 0 15px}
+.muted{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.category,.course,.info-card{background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:17px;min-width:0}
+.category{display:flex;align-items:center;gap:14px;text-align:left;
+ color:var(--text);width:100%;transition:.2s}
+.category:hover,.course:hover{border-color:var(--blue);transform:translateY(-2px)}
+.category .emoji{width:52px;height:52px;flex-shrink:0;display:grid;
+ place-items:center;border-radius:14px;background:#1e3150;font-size:27px}
+.category strong{display:block;font-size:16px;line-height:1.35}
+.category small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.popular{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.popular button{border:0;border-radius:15px;padding:19px 12px;
+ font-weight:bold;font-size:16px;color:#162039;text-align:left}
+.popular button span{font-size:27px;margin-right:9px}
+.blue{background:#cce8ff}.green{background:#d3f6e3}
+.yellow{background:#fff1b9}.orange{background:#ffe0c7}
+.purple{background:#e9dcff}.pink{background:#ffdddd}
+.tabs{display:flex;gap:9px;overflow:auto;padding:4px 0 12px}
+.tab{white-space:nowrap;padding:11px 18px;border-radius:30px;
+ border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.tab.active{background:linear-gradient(110deg,#176bd7,#168fdf);border:0}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--line);background:var(--panel2);
+ color:var(--text);border-radius:30px;padding:10px 14px}
+.pill.active{border-color:var(--blue);color:#9bdcff}
+.page{display:none}.page.active{display:block}
+.back{background:transparent;border:0;color:#9bdcff;padding:8px 0;
+ font-weight:bold;margin-bottom:12px}
+.course h3{margin:9px 0;font-size:18px}
+.course .emoji{font-size:28px}
+.course p{font-size:13px}
+.course button{width:100%;margin-top:10px}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#183a49;color:#8eeac7;font-size:11px;font-weight:bold}
+.list{display:grid;gap:11px}
+.row-card{display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:15px;background:var(--panel);border:1px solid var(--line);
+ border-radius:14px}
+.row-card strong{display:block}
+.row-card small{color:var(--muted);display:block;margin-top:5px}
+.row-card button{flex-shrink:0}
+.stream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stream{border:1px solid var(--line);border-radius:16px;padding:20px 10px;
+ text-align:center;background:var(--panel);color:var(--text)}
+.stream .emoji{font-size:30px;display:block;margin-bottom:10px}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject{padding:17px;border-radius:15px;background:var(--panel);
+ border:1px solid var(--line);color:var(--text);text-align:left}
+.subject span{font-size:24px;display:block;margin-bottom:9px}
+.chapter{display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:15px;background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;margin-bottom:10px}
+.chapter button{flex-shrink:0}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool{background:var(--panel2);border:1px solid var(--line);
+ border-radius:13px;padding:15px;text-align:left;color:var(--text)}
+.tool span{font-size:24px;display:block;margin-bottom:8px}
+.notice{padding:14px;border:1px solid #66552d;background:#2a2417;
+ color:#f4d99b;border-radius:12px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:28px 10px}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#eaf3ff;color:#101b2d;padding:12px 18px;border-radius:12px;
+ box-shadow:0 8px 30px #0008;display:none;z-index:50;max-width:90%;
+ text-align:center}
+@media(min-width:760px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .popular{grid-template-columns:repeat(4,1fr)}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subject-grid{grid-template-columns:repeat(3,1fr)}
+ .tool-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:420px){
+ .wrap{padding:18px 4% 45px}
+ .hero{padding:20px}
+ .category{padding:13px}
+ .category .emoji{width:44px;height:44px}
+ .category strong{font-size:14px}
+ .stream-grid{grid-template-columns:1fr}
+ .row-card{align-items:flex-start}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="nav">
-<a href="index.html" style="text-decoration:none">
-<div class="logo">KRAI<span>ZEN</span></div>
-<div class="brandline">CREATE • INNOVATE • INSPIRE</div>
-</a>
-<button class="btn" onclick="toggleTheme()">☀ / 🌙</button>
-</div>
+ <div class="logo">KRAI<span>ZEN</span></div>
+ <div class="header-actions">
+  <button class="btn secondary small" onclick="showPage('home')">Home</button>
+  <button class="btn small" onclick="showPage('goals')">Explore</button>
+ </div>
 </header>
 
 <main class="wrap">
 
-<div id="home">
-<section class="hero">
-<div class="eyebrow">STUDENT LEARNING PORTAL</div>
-<h1>Welcome to KRAIZEN!</h1>
-<p>Learn • Create • Innovate. Your journey to a better future starts here.</p>
-<button class="btn" onclick="showClasses()">Explore All Classes ↗</button>
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">KRAIZEN UNIVERSITY</div>
+  <h1>Learn Without Limits.</h1>
+  <p>School • College • Competitive Exams • Professional Courses • Skills</p>
+  <button class="btn" onclick="showPage('goals')">Explore All Learning Goals →</button>
+ </div>
+
+ <div class="search">
+  <span>⌕</span>
+  <input id="homeSearch" placeholder="Search classes, exams or courses..."
+   oninput="searchGoals(this.value)">
+ </div>
+
+ <div class="section">
+  <h2>Popular Goals</h2>
+  <div class="popular">
+   <button class="blue" onclick="openCategory('IIT-JEE')"><span>⚛️</span>IIT-JEE</button>
+   <button class="green" onclick="openCategory('NEET')"><span>🔬</span>NEET</button>
+   <button class="yellow" onclick="openCategory('UPSC')"><span>🏛️</span>UPSC</button>
+   <button class="orange" onclick="openCategory('Government Exams')"><span>🏅</span>Govt. Exams</button>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>Explore All Categories</h2>
+  <div class="grid category-grid" id="homeCategories"></div>
+ </div>
+
+ <div class="section">
+  <div class="info-card">
+   <div class="eyebrow">YOUR LEARNING SPACE</div>
+   <h2 style="margin-top:10px">One platform. Many possibilities.</h2>
+   <p class="muted">Choose your goal, find your subjects and explore learning resources.</p>
+   <button class="btn" onclick="showPage('goals')">Select Your Goal</button>
+  </div>
+ </div>
 </section>
 
-<section class="stats">
-<div class="stat"><span class="muted">MY COURSES</span><b>02</b><span class="muted">Demo courses</span></div>
-<div class="stat"><span class="muted">LEARNING PROGRESS</span><b>25%</b><div class="progress"><div style="width:25%"></div></div></div>
-<div class="stat"><span class="muted">TESTS COMPLETED</span><b>00</b><span class="muted">Start your first test</span></div>
+<!-- GOALS -->
+<section id="goals" class="page">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <div class="eyebrow">PERSONALIZE YOUR LEARNING</div>
+ <h1>Select Your Goal</h1>
+ <div class="search">
+  <span>⌕</span>
+  <input id="goalSearch" placeholder="Search for exams, classes, courses..."
+   oninput="searchGoals(this.value)">
+ </div>
+ <div class="section">
+  <h2>Popular Exams</h2>
+  <div class="popular">
+   <button class="blue" onclick="openCategory('IIT-JEE')"><span>⚛️</span>IIT-JEE</button>
+   <button class="green" onclick="openCategory('NEET')"><span>🔬</span>NEET</button>
+   <button class="yellow" onclick="openCategory('UPSC')"><span>🏛️</span>UPSC</button>
+   <button class="orange" onclick="openCategory('Government Exams')"><span>🏅</span>Govt. Exams</button>
+  </div>
+ </div>
+ <div class="section">
+  <h2>All Categories</h2>
+  <div class="grid category-grid" id="goalCategories"></div>
+ </div>
+ <div class="section">
+  <h2>Other Offerings</h2>
+  <div class="grid category-grid" id="otherCategories"></div>
+ </div>
 </section>
 
-<section class="section">
-<div class="heading"><h2>📚 My Courses</h2></div>
-<div class="grid">
-<div class="card"><div class="icon">📊</div><h3>Class 11 Commerce</h3><p>Accountancy • Business Studies</p><button class="btn" onclick="showClasses()">Continue Learning</button></div>
-<div class="card"><div class="icon">🤖</div><h3>AI Fundamentals</h3><p>AI Basics • Prompt Engineering</p><button class="btn" onclick="showClasses()">Explore</button></div>
-<div class="card"><div class="icon">💻</div><h3>Web Development</h3><p>HTML • CSS • JavaScript</p><button class="btn" onclick="showClasses()">Explore</button></div>
-</div>
+<!-- CATEGORY DETAILS -->
+<section id="category" class="page">
+ <button class="back" onclick="showPage('goals')">← All Goals</button>
+ <div class="eyebrow">KRAIZEN LEARNING PATH</div>
+ <h1 id="categoryTitle">Choose your course</h1>
+ <p class="muted" id="categoryDescription"></p>
+ <div id="categoryContent"></div>
 </section>
-</div>
 
-<section id="learning" class="section">
-<button class="back" onclick="goHome()">← Dashboard</button>
-<div class="panel">
-<div class="eyebrow">KRAIZEN UNIVERSITY</div>
-<h1 id="pageTitle">Choose Your Class</h1>
-<p class="muted" id="pageDescription">Select a class to explore learning options.</p>
-<div id="content" class="grid"></div>
-</div>
+<!-- CLASS / STREAM -->
+<section id="classPage" class="page">
+ <button class="back" onclick="showPage('category')">← Back</button>
+ <div class="eyebrow">SCHOOL LEARNING</div>
+ <h1 id="classTitle">Select Class</h1>
+ <p class="muted" id="classDescription">Choose your class to continue.</p>
+ <div id="classContent"></div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjectsPage" class="page">
+ <button class="back" onclick="showPage('classPage')">← Back</button>
+ <div class="eyebrow">SUBJECT LIBRARY</div>
+ <h1 id="subjectsTitle">Choose Subject</h1>
+ <p class="muted">Select a subject to explore its chapters.</p>
+ <div class="subject-grid" id="subjectContent"></div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chaptersPage" class="page">
+ <button class="back" onclick="showPage('subjectsPage')">← Back</button>
+ <div class="eyebrow">CHAPTER LIBRARY</div>
+ <h1 id="chaptersTitle">Chapters</h1>
+ <p class="muted">Choose a chapter to view its learning tools.</p>
+ <div id="chapterContent"></div>
+</section>
+
+<!-- LEARNING -->
+<section id="learningPage" class="page">
+ <button class="back" onclick="showPage('chaptersPage')">← Back to Chapters</button>
+ <div class="eyebrow">LEARNING ROOM</div>
+ <h1 id="learningTitle">Chapter Learning</h1>
+ <p class="muted">Your learning tools are organized below.</p>
+ <div class="tool-grid">
+  <button class="tool" onclick="demo('Video lectures are not connected yet. Add approved lesson videos in the next step.')"><span>▶️</span><b>Video Lectures</b><small class="muted">Recorded lessons</small></button>
+  <button class="tool" onclick="demo('Study notes section selected. Chapter notes will be added next.')"><span>📘</span><b>Study Notes</b><small class="muted">Notes and examples</small></button>
+  <button class="tool" onclick="demo('MCQ practice is planned. The question bank will be connected next.')"><span>📝</span><b>MCQ Practice</b><small class="muted">Practice questions</small></button>
+  <button class="tool" onclick="demo('DPP section selected. Practice assignments will be added next.')"><span>✍️</span><b>DPP & Assignments</b><small class="muted">Daily practice</small></button>
+  <button class="tool" onclick="demo('Chapter tests will be connected in the assessment module.')"><span>🎯</span><b>Chapter Test</b><small class="muted">Check your learning</small></button>
+  <button class="tool" onclick="demo('Progress tracking will work after learning activities are connected.')"><span>📈</span><b>My Progress</b><small class="muted">Learning progress</small></button>
+ </div>
+ <div class="notice" style="margin-top:20px">Prototype notice: these are working navigation options, not live lessons or a connected test system yet.</div>
 </section>
 
 </main>
-
-<footer>KRAIZEN © 2026 | Create • Innovate • Inspire</footer>
+<footer>KRAIZEN © 2026 | Create • Innovate • Inspire | India to the World</footer>
+<div id="toast"></div>
 
 <script>
-const content=document.getElementById("content");
-const learning=document.getElementById("learning");
-const home=document.getElementById("home");
-const pageTitle=document.getElementById("pageTitle");
-const pageDescription=document.getElementById("pageDescription");
-
-let selectedClass="";
-let selectedStream="";
-let selectedSubject="";
-
-const classList=[
-["Nursery","🧸"],["LKG","🎨"],["UKG","🧩"],
-["Class 1","📘"],["Class 2","📗"],["Class 3","📙"],
-["Class 4","📕"],["Class 5","📚"],["Class 6","✏️"],
-["Class 7","📖"],["Class 8","📝"],["Class 9","🎯"],
-["Class 10","🏆"],["Class 11","🚀"],["Class 12","🎓"]
+const categories = [
+ {name:"Schools, Boards & Olympiads",icon:"🏆",desc:"Nursery to Class 12 • All Boards",type:"school"},
+ {name:"Engineering & Medical Exams",icon:"⚛️",desc:"JEE, NEET, GATE, ESE and more",type:"exam"},
+ {name:"College Entrance Exams",icon:"📋",desc:"CUET, CAT, CLAT and more",type:"exam"},
+ {name:"CA, CS, Banking & Finance",icon:"🧮",desc:"Professional and finance courses",type:"professional"},
+ {name:"All Government Job Exams",icon:"🏛️",desc:"Central and State Government exams",type:"exam"},
+ {name:"NET & Teacher Training",icon:"🎓",desc:"NET, teaching and education",type:"exam"},
+ {name:"College & University",icon:"🏫",desc:"UG, PG and semester preparation",type:"college"}
+];
+const other = [
+ {name:"Spoken English",icon:"🗣️",desc:"Speaking, grammar and communication",type:"spoken"},
+ {name:"Skills & Internship Preparation",icon:"🚀",desc:"Practical skills and project learning",type:"skills"},
+ {name:"Earning Skills & Freelancing",icon:"💼",desc:"Design, editing, coding and freelancing skills",type:"earning"},
+ {name:"Online Degree",icon:"🖥️",desc:"Explore online degree learning",type:"college"},
+ {name:"Career & Study Abroad",icon:"🌍",desc:"Career guidance and study-abroad preparation",type:"career"},
+ {name:"Music, Art & Dance",icon:"🎨",desc:"Creative learning and practice",type:"creative"},
+ {name:"Chess & Brain Training",icon:"♟️",desc:"Logic, strategy and problem solving",type:"creative"},
+ {name:"Health & Lifestyle Education",icon:"🌱",desc:"General wellness education",type:"skills"},
+ {name:"Short Courses",icon:"⚡",desc:"Focused learning in small modules",type:"skills"}
 ];
 
-const subjects={
-"Commerce":["Accountancy","Business Studies","Economics","English","Mathematics","Informatics Practices","Hindi"],
-"Science":["Physics","Chemistry","Biology","Mathematics","English","Computer Science"],
-"Arts / Humanities":["History","Geography","Political Science","Sociology","English","Hindi"],
-"General":["English","Hindi","Mathematics","Science","Social Studies","Computer"]
-};
+let selectedCategory="",selectedClass="",selectedStream="",selectedSubject="",selectedChapter="";
+let activeBatch="Online";
 
-function start(title,description){
-home.style.display="none";
-learning.style.display="block";
-pageTitle.textContent=title;
-pageDescription.textContent=description;
-content.replaceChildren();
-learning.scrollIntoView({behavior:"smooth"});
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target) target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+function demo(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",3000);
+}
+function makeCategoryCard(item){
+ return `<button class="category" data-search="${(item.name+" "+item.desc).toLowerCase()}"
+ onclick="openCategory('${item.name.replace(/'/g,"\\'")}')">
+ <span class="emoji">${item.icon}</span><span><strong>${item.name}</strong>
+ <small>${item.desc}</small></span></button>`;
+}
+function renderCategories(){
+ document.getElementById("homeCategories").innerHTML=categories.map(makeCategoryCard).join("");
+ document.getElementById("goalCategories").innerHTML=categories.map(makeCategoryCard).join("");
+ document.getElementById("otherCategories").innerHTML=other.map(makeCategoryCard).join("");
+}
+function searchGoals(value){
+ const q=value.toLowerCase().trim();
+ document.querySelectorAll(".category").forEach(card=>{
+  card.style.display=card.dataset.search.includes(q)?"flex":"none";
+ });
+}
+function findCategory(name){
+ return [...categories,...other].find(c=>c.name===name);
+}
+function openCategory(name){
+ selectedCategory=name;
+ const item=findCategory(name)||{name,icon:"📚",desc:"Explore learning options.",type:"exam"};
+ document.getElementById("categoryTitle").textContent=item.icon+" "+name;
+ document.getElementById("categoryDescription").textContent=item.desc;
+ const content=document.getElementById("categoryContent");
 
-function addCard(icon,title,description,action,label="Select →"){
-const card=document.createElement("div");
-card.className="card";
-const i=document.createElement("div");i.className="icon";i.textContent=icon;
-const h=document.createElement("h3");h.textContent=title;
-const p=document.createElement("p");p.textContent=description;
-const b=document.createElement("button");b.className="btn";b.textContent=label;
-b.addEventListener("click",action);
-card.append(i,h,p,b);content.appendChild(card);
+ if(item.type==="school"){
+  content.innerHTML=`
+   <h2 class="section">Choose Your Class</h2>
+   <div class="pills" id="boardPills">
+    ${["CBSE","ICSE","RBSE","State Board","Other Board"].map((b,i)=>`<button class="pill ${i===0?"active":""}" onclick="selectBoard(this,'${b}')">${b}</button>`).join("")}
+   </div>
+   <div class="grid" id="classChoices"></div>`;
+  renderClasses();
+ }else if(item.type==="college"){
+  content.innerHTML=`
+   <h2 class="section">Undergraduate (UG)</h2>
+   <div class="grid">${courseCards(["B.Com","BBA","BA","B.Sc","BCA","B.Tech"])}</div>
+   <h2 class="section">Postgraduate (PG)</h2>
+   <div class="grid">${courseCards(["M.Com","MBA","MA","M.Sc","MCA"])}</div>
+   <h2 class="section">Semester Preparation</h2>
+   <div class="grid">${courseCards(["Semester 1","Semester 2","Semester 3","Semester 4","Semester 5","Semester 6"])}</div>`;
+ }else if(item.type==="professional"){
+  content.innerHTML=`<h2 class="section">Professional Courses</h2><div class="grid">${courseCards(["CA Foundation","CA Intermediate","CS Foundation","CMA","ACCA","Banking & Finance","Tally Prime","GST & Accounting"])}</div>`;
+ }else if(item.type==="spoken"){
+  content.innerHTML=`<h2 class="section">Spoken English Learning Path</h2><div class="grid">${courseCards(["Beginner English","Daily Conversation","Grammar Basics","Vocabulary Builder","Public Speaking","Interview Communication"])}</div>`;
+ }else if(item.type==="earning"||item.type==="skills"){
+  content.innerHTML=`<h2 class="section">Skill Courses</h2><div class="grid">${courseCards(["AI Tools & Productivity","Web Design","Python Programming","Graphic Design","Video Editing","Digital Marketing","Content Creation","Freelancing Basics","Business Basics","E-commerce Fundamentals"])}</div>`;
+ }else if(item.type==="creative"){
+  content.innerHTML=`<h2 class="section">Explore Courses</h2><div class="grid">${courseCards(["Beginner Level","Intermediate Level","Advanced Practice","Creative Projects"])}</div>`;
+ }else if(item.type==="career"){
+  content.innerHTML=`<h2 class="section">Explore Guidance Modules</h2><div class="grid">${courseCards(["Career Exploration","Study Abroad Preparation","Communication Skills","Application Preparation"])}</div>`;
+ }else{
+  content.innerHTML=`
+   <h2 class="section">Explore Exams</h2>
+   <div class="grid">${courseCards(examList(name))}</div>`;
+ }
+ showPage("category");
 }
-
-function showClasses(){
-start("Choose Your Class","Nursery to Class 12 — select your learning level.");
-classList.forEach(([name,icon])=>{
-addCard(icon,name,"KRAIZEN Learning Programme",()=>chooseClass(name));
-});
+function courseCards(names){
+ return names.map((n,i)=>`<div class="course">
+  <div class="emoji">${["📚","🎯","💡","🎓"][i%4]}</div>
+  <h3>${n}</h3><p class="muted">Learning path • Course overview</p>
+  <span class="badge">Explore</span>
+  <button class="btn small" onclick="openCourse('${n.replace(/'/g,"\\'")}')">View Course</button>
+ </div>`).join("");
 }
-
-function chooseClass(name){
-selectedClass=name;
-if(name==="Class 11"||name==="Class 12"){
-showStreams();
-}else{
-showSubjects("General");
+function examList(name){
+ if(name==="IIT-JEE")return ["JEE Main","JEE Advanced","Engineering Foundation"];
+ if(name==="NEET")return ["NEET UG","Biology","Physics","Chemistry"];
+ if(name==="UPSC")return ["UPSC CSE","Prelims Preparation","Mains Preparation"];
+ if(name==="Government Exams")return ["SSC","Banking","Railway","Defence","State PSC"];
+ if(name.includes("Engineering"))return ["JEE Main","JEE Advanced","GATE","ESE","NEET PG"];
+ if(name.includes("College Entrance"))return ["CUET","CAT","CLAT","IPMAT","NIFT"];
+ if(name.includes("NET"))return ["UGC NET","CSIR NET","Teacher Eligibility"];
+ return ["Exam Preparation","Foundation Course","Practice & Revision"];
 }
+function selectBoard(button,board){
+ document.querySelectorAll("#boardPills .pill").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ window.selectedBoard=board;
 }
-
-function showStreams(){
-start(selectedClass+" — Choose Your Stream","Select your preferred stream.");
-addCard("📊","Commerce","Accountancy, Business and Economics",()=>{selectedStream="Commerce";showSubjects("Commerce")});
-addCard("🔬","Science","Physics, Chemistry and other subjects",()=>{selectedStream="Science";showSubjects("Science")});
-addCard("🎨","Arts / Humanities","Humanities and social sciences",()=>{selectedStream="Arts / Humanities";showSubjects("Arts / Humanities")});
+function renderClasses(){
+ const names=["Nursery","LKG","UKG",...Array.from({length:12},(_,i)=>"Class "+(i+1))];
+ document.getElementById("classChoices").innerHTML=names.map((n,i)=>`
+  <button class="category" onclick="openClass('${n}')">
+   <span class="emoji">${i<3?"🧸":i<13?"📘":"🎓"}</span>
+   <span><strong>${n}</strong><small>${i<13?"School learning":"Board preparation"}</small></span>
+  </button>`).join("");
 }
-
-function showSubjects(stream){
-selectedStream=stream;
-start(selectedClass+" — Subjects","Select a subject to view its chapters.");
-subjects[stream].forEach(subject=>{
-addCard("📚",subject,stream+" • "+selectedClass,()=>{selectedSubject=subject;showChapters()});
-});
-}
-
-function showChapters(){
-start(selectedSubject+" — Chapters","Chapter list preview. Course content will be added progressively.");
-for(let n=1;n<=12;n++){
-addCard("📖","Chapter "+n,"Learning material coming soon",()=>showLesson(n));
-}
-}
-
-function showLesson(number){
-start(selectedSubject+" — Chapter "+number,"Choose a learning activity.");
-addCard("🎬","Video Lectures","Recorded lessons",()=>demo("Video Lectures"));
-addCard("📝","Study Notes","Chapter notes and revision",()=>demo("Study Notes"));
-addCard("❓","MCQ Practice","Test your understanding",()=>demo("MCQ Practice"));
-addCard("📋","DPP & Assignments","Daily practice problems",()=>demo("DPP & Assignments"));
-}
-
-function demo(name){
-alert(name+" section is a prototype. Actual content and working tests will be added in a future update.");
-}
-
-function goHome(){
-learning.style.display="none";
-home.style.display="block";
-home.scrollIntoView({behavior:"smooth"});
-}
-
-function toggleTheme(){
-document.body.classList.toggle("light");
-}
-
-showClasses();
-</script>
-</body>
-</html>
+function openClass(name){
+ selectedClass=name;selectedStream="";
+ document.getElementById("classTitle").textContent=name;
+ const box=document.getElementById("classC
