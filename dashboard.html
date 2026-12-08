@@ -271,5 +271,185 @@ function searchAll(){
  document.getElementById("searchResults").innerHTML=q?found.map(x=>`<div class="row"><b>${x[0]}</b><span class="tag">${x[1]}</span></div>`).join(""):"";
 }
 </script>
+
+<!-- KRAIZEN TEACHER & CLASSROOM MODULE -->
+<style>
+.kc-wrap{margin:35px 0;color:#f4f6ff}
+.kc-wrap *{box-sizing:border-box}
+.kc-wrap h2{font-size:24px}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.kc-card{background:linear-gradient(145deg,#17233d,#111529);border:1px solid #ffffff20;border-radius:15px;padding:17px}
+.kc-card h3{margin:9px 0}
+.kc-card p{font-size:13px;color:#aeb9d0}
+.kc-icon{font-size:27px}
+.kc-btn{background:linear-gradient(100deg,#54e5ff,#a78bfa);color:#07111e;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
+.kc-secondary{background:#26334e;color:white;border:1px solid #ffffff25}
+.kc-panel{background:#111a2e;border:1px solid #ffffff20;padding:18px;border-radius:14px;margin-top:15px}
+.kc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff17;padding:13px 0;flex-wrap:wrap}
+.kc-row:last-child{border:0}
+.kc-tag{font-size:10px;color:#55e5ff;border:1px solid #55e5ff66;padding:5px 9px;border-radius:20px}
+.kc-wrap input,.kc-wrap select,.kc-wrap textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090f20;color:white;border:1px solid #35425c;border-radius:9px}
+.kc-wrap label{font-size:12px;color:#aeb9d0}
+.kc-result{color:#e9c779;font-size:13px;margin-top:12px}
+</style>
+
+<section class="kc-wrap" id="kraizen-classroom">
+ <div class="kc-panel" style="background:linear-gradient(120deg,#172b4b,#29203e)">
+  <span class="kc-tag">KRAIZEN UNIVERSITY</span>
+  <h2>🎓 Teacher & Live Classroom</h2>
+  <p>Learn with structured classes, teachers, recorded lessons, doubt support and assignments.</p>
+  <p style="color:#e9c779;font-size:12px">Sample classroom interface • Live streaming requires a connected video service.</p>
+ </div>
+
+ <div class="kc-grid" style="margin-top:15px">
+  <div class="kc-card"><div class="kc-icon">👨‍🏫</div><h3>Teacher Dashboard</h3><p>Manage subjects and class plans.</p><button class="kc-btn" onclick="kcShow('teacher')">Open</button></div>
+  <div class="kc-card"><div class="kc-icon">📅</div><h3>Class Schedule</h3><p>View the daily timetable.</p><button class="kc-btn" onclick="kcShow('schedule')">Open</button></div>
+  <div class="kc-card"><div class="kc-icon">📹</div><h3>Live Classroom</h3><p>Class joining interface.</p><button class="kc-btn" onclick="kcShow('live')">Open</button></div>
+  <div class="kc-card"><div class="kc-icon">🎬</div><h3>Recorded Lectures</h3><p>Organise recorded lessons.</p><button class="kc-btn" onclick="kcShow('recorded')">Open</button></div>
+  <div class="kc-card"><div class="kc-icon">📝</div><h3>Homework</h3><p>Assignments and practice.</p><button class="kc-btn" onclick="kcShow('homework')">Open</button></div>
+  <div class="kc-card"><div class="kc-icon">💬</div><h3>Doubt Room</h3><p>Submit questions for teachers.</p><button class="kc-btn" onclick="kcShow('doubt')">Open</button></div>
+ </div>
+
+ <div class="kc-panel" id="kc-content">
+  <h3>Welcome to KRAIZEN Classroom</h3>
+  <p>Select a section above to view its features.</p>
+ </div>
+</section>
+
+<script>
+(function(){
+const box=document.getElementById("kc-content");
+if(!box)return;
+
+const timetable=[
+ ["3:00–3:45 PM","Period 1","Main Subject"],
+ ["3:45–4:30 PM","Period 2","Second Subject"],
+ ["4:30–4:45 PM","Break","Refresh"],
+ ["4:45–5:30 PM","Period 3","Third Subject"],
+ ["5:30–6:15 PM","Period 4","Fourth Subject"],
+ ["6:15–6:40 PM","Doubt Class","Questions"],
+ ["6:40–7:00 PM","Daily Test","Practice"]
+];
+
+window.kcShow=function(section){
+ if(section==="schedule"){
+  box.innerHTML="<h3>📅 Daily Class Schedule</h3>"+timetable.map(x=>`<div class="kc-row"><div><b>${x[0]}</b><p>${x[1]}</p></div><span class="kc-tag">${x[2]}</span></div>`).join("")+"<p>Sunday: Weekly test and revision.</p>";
+ }
+ if(section==="teacher"){
+  box.innerHTML=`
+  <h3>👨‍🏫 Teacher Dashboard</h3>
+  <label>Teacher Name</label><input id="kc-teacher-name" placeholder="Enter teacher name">
+  <label>Subject</label><input id="kc-teacher-subject" placeholder="Enter subject">
+  <label>Class</label><select id="kc-teacher-class"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>College</option><option>Competitive Exams</option></select>
+  <label>Lesson Topic</label><input id="kc-teacher-topic" placeholder="Enter lesson topic">
+  <button class="kc-btn" onclick="kcSaveTeacher()">Save Lesson Plan</button>
+  <div id="kc-teacher-result" class="kc-result"></div>`;
+ }
+ if(section==="live"){
+  box.innerHTML=`
+  <h3>📹 Live Classroom</h3>
+  <p>Select your class to view its joining information.</p>
+  <label>Select Class</label>
+  <select id="kc-live-class"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12 Commerce</option><option>Class 11–12 Science</option><option>College</option></select>
+  <label>Subject</label><input id="kc-live-subject" placeholder="Enter subject">
+  <button class="kc-btn" onclick="kcJoin()">View Class Status</button>
+  <div id="kc-live-result" class="kc-result"></div>
+  <p style="font-size:12px;color:#e9c779">Live video connection is not active yet. A video provider and secure class links must be configured.</p>`;
+ }
+ if(section==="recorded"){
+  box.innerHTML=`
+  <h3>🎬 Recorded Lectures</h3>
+  <label>Lecture Title</label><input id="kc-video-title" placeholder="Enter lesson title">
+  <label>Video URL</label><input id="kc-video-url" type="url" placeholder="Paste authorised video link">
+  <button class="kc-btn" onclick="kcSaveVideo()">Add Lecture Link</button>
+  <div id="kc-video-list" class="kc-result"></div>
+  <p>Only use videos you own or have permission to share. This demo does not upload or host videos.</p>`;
+  kcListVideos();
+ }
+ if(section==="homework"){
+  box.innerHTML=`
+  <h3>📝 Homework Manager</h3>
+  <label>Class</label><input id="kc-hw-class" placeholder="Example: Class 11 Commerce">
+  <label>Subject</label><input id="kc-hw-subject" placeholder="Subject name">
+  <label>Homework Details</label><textarea id="kc-hw-details" rows="3" placeholder="Enter homework instructions"></textarea>
+  <button class="kc-btn" onclick="kcSaveHomework()">Save Homework</button>
+  <div id="kc-hw-list" class="kc-result"></div>`;
+  kcListHomework();
+ }
+ if(section==="doubt"){
+  box.innerHTML=`
+  <h3>💬 Doubt Room</h3>
+  <label>Your Class</label><input id="kc-doubt-class" placeholder="Your class">
+  <label>Subject</label><input id="kc-doubt-subject" placeholder="Subject">
+  <label>Your Question</label><textarea id="kc-doubt-text" rows="4" placeholder="Write your question here"></textarea>
+  <button class="kc-btn" onclick="kcSaveDoubt()">Save Question</button>
+  <div id="kc-doubt-result" class="kc-result"></div>
+  <p>This demo saves the question only in this browser. It does not send it to a teacher.</p>`;
+ }
+};
+
+function getData(key){
+ try{return JSON.parse(localStorage.getItem("kraizen_"+key)||"[]")}catch(e){return []}
+}
+function putData(key,data){
+ try{localStorage.setItem("kraizen_"+key,JSON.stringify(data));return true}catch(e){return false}
+}
+window.kcSaveTeacher=function(){
+ const name=document.getElementById("kc-teacher-name").value.trim();
+ const subject=document.getElementById("kc-teacher-subject").value.trim();
+ const cls=document.getElementById("kc-teacher-class").value;
+ const topic=document.getElementById("kc-teacher-topic").value.trim();
+ if(!name||!subject||!topic){alert("Please fill all fields.");return}
+ const list=getData("lessonplans");
+ list.push({name,subject,cls,topic});
+ const ok=putData("lessonplans",list);
+ document.getElementById("kc-teacher-result").textContent=ok?"Lesson plan saved on this device.":"Could not save this plan.";
+};
+window.kcJoin=function(){
+ const cls=document.getElementById("kc-live-class").value;
+ const subject=document.getElementById("kc-live-subject").value.trim();
+ if(!subject){alert("Enter a subject first.");return}
+ document.getElementById("kc-live-result").textContent=cls+" • "+subject+" — No live class link configured yet.";
+};
+window.kcSaveVideo=function(){
+ const title=document.getElementById("kc-video-title").value.trim();
+ const url=document.getElementById("kc-video-url").value.trim();
+ if(!title||!url){alert("Enter title and URL.");return}
+ try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol)){alert("Enter a valid web URL.");return}}catch(e){alert("Enter a valid web URL.");return}
+ const list=getData("videos");list.push({title,url});
+ if(!putData("videos",list)){alert("Could not save.");return}
+ kcListVideos();
+};
+function kcListVideos(){
+ const el=document.getElementById("kc-video-list");if(!el)return;
+ el.innerHTML=getData("videos").map(v=>`<div class="kc-row"><b>${escapeText(v.title)}</b><a style="color:#55e5ff" href="${escapeAttr(v.url)}" target="_blank" rel="noopener">Open Link</a></div>`).join("")||"No lecture links added yet.";
+}
+window.kcSaveHomework=function(){
+ const cls=document.getElementById("kc-hw-class").value.trim();
+ const subject=document.getElementById("kc-hw-subject").value.trim();
+ const details=document.getElementById("kc-hw-details").value.trim();
+ if(!cls||!subject||!details){alert("Fill all homework fields.");return}
+ const list=getData("homework");list.push({cls,subject,details});
+ if(!putData("homework",list)){alert("Could not save.");return}
+ kcListHomework();
+};
+function kcListHomework(){
+ const el=document.getElementById("kc-hw-list");if(!el)return;
+ el.innerHTML=getData("homework").map(h=>`<div class="kc-row"><div><b>${escapeText(h.cls)} • ${escapeText(h.subject)}</b><p>${escapeText(h.details)}</p></div></div>`).join("")||"No homework added yet.";
+}
+window.kcSaveDoubt=function(){
+ const cls=document.getElementById("kc-doubt-class").value.trim();
+ const subject=document.getElementById("kc-doubt-subject").value.trim();
+ const question=document.getElementById("kc-doubt-text").value.trim();
+ if(!cls||!subject||!question){alert("Fill all fields.");return}
+ const list=getData("doubts");list.push({cls,subject,question});
+ const ok=putData("doubts",list);
+ document.getElementById("kc-doubt-result").textContent=ok?"Question saved on this device. It has not been sent to a teacher.":"Could not save question.";
+};
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeText(s)}
+})();
+</script>
+<!-- END KRAIZEN CLASSROOM MODULE -->
 </body>
 </html>
