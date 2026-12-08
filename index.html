@@ -110,6 +110,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:9px 0}
 .course button{margin-top:12px;background:none;border:0;color:var(--cyan);cursor:pointer}
 .pagination{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px}
 .pagination button{background:#172744;border:1px solid #395276;color:white;padding:9px 16px;border-radius:8px}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
 .notice{font-size:12px;color:#aab8d0;margin-top:18px}
 .cta{
   padding:40px;border:1px solid #3d5e93;border-radius:22px;
@@ -144,8 +145,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="tag">CREATE • INNOVATE • INSPIRE</div>
   </a>
   <nav id="nav">
-   <a href="#home">Home</a><a href="#divisions">Divisions</a>
-   <a href="#about">About</a><a href="#courses">Courses</a>
+   <a href="#home">Home</a>
+   <a href="#divisions">Divisions</a>
+   <a href="#about">About</a>
+   <a href="#courses">Courses</a>
    <a href="dashboard.html">Student Dashboard</a>
    <a href="agency.html">AI Agency</a>
   </nav>
@@ -182,8 +185,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <p class="sub">Discover the different divisions built under the KRAIZEN vision.</p>
   </div>
   <div class="grid">
-   <a class="card" href="#courses"><div class="icon">🎓</div><h3>Kraizen University</h3><p>Learning, skills and educational pathways.</p><span class="arrow">Explore →</span></a>
-   <a class="card" href="research-agent.html"><div class="icon">🤖</div><h3>Kraizen AI Labs</h3><p>AI concepts, experiments and intelligent tools.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="dashboard.html"><div class="icon">🎓</div><h3>Kraizen University</h3><p>Learning, skills and educational pathways.</p><span class="arrow">Explore →</span></a>
+   <a class="card" href="ai-labs.html"><div class="icon">🤖</div><h3>Kraizen AI Labs</h3><p>AI concepts, experiments and intelligent tools.</p><span class="arrow">Explore →</span></a>
    <a class="card" href="agency.html"><div class="icon">🎨</div><h3>Kraizen Creations</h3><p>Creative design, media and digital experiences.</p><span class="arrow">Explore →</span></a>
    <a class="card" href="agency.html"><div class="icon">💻</div><h3>Kraizen Technologies</h3><p>Websites, software and technology projects.</p><span class="arrow">Explore →</span></a>
    <a class="card" href="agency.html"><div class="icon">🌍</div><h3>Kraizen Global</h3><p>A vision connecting ideas with the world.</p><span class="arrow">Explore →</span></a>
@@ -218,12 +221,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <input id="search" type="search" placeholder="Search courses..." aria-label="Search courses">
    <select id="division" aria-label="Choose division"><option value="">All divisions</option></select>
    <select id="format" aria-label="Choose format">
-    <option value="">All formats</option><option>Video Lessons</option><option>Notes</option><option>Practice Tests</option><option>Projects</option>
+    <option value="">All formats</option>
+    <option>Video Lessons</option>
+    <option>Notes</option>
+    <option>Practice Tests</option>
+    <option>Projects</option>
    </select>
   </div>
   <div class="grid" id="courseList"></div>
   <div class="pagination">
-   <button id="prev">← Previous</button><span id="pageInfo">Page 1</span><button id="next">Next →</button>
+   <button id="prev">← Previous</button>
+   <span id="pageInfo">Page 1</span>
+   <button id="next">Next →</button>
   </div>
   <p class="notice">Catalogue preview: generated listings are not completed courses. Lessons and learning features will be added as they are developed.</p>
  </div>
@@ -232,7 +241,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section class="section">
  <div class="container">
   <div class="cta">
-   <div><div class="kicker">YOUR NEXT STEP</div><h2>Explore. Learn. Create.</h2><p class="sub">Start exploring the KRAIZEN ecosystem.</p></div>
+   <div>
+    <div class="kicker">YOUR NEXT STEP</div>
+    <h2>Explore. Learn. Create.</h2>
+    <p class="sub">Start exploring the KRAIZEN ecosystem.</p>
+   </div>
    <a class="btn" href="dashboard.html">Open Student Dashboard ↗</a>
   </div>
  </div>
@@ -253,59 +266,108 @@ const divisions=[
  "Technology & Coding","Artificial Intelligence","Business & Entrepreneurship",
  "Creative Skills","Digital Marketing","Career Development","Global Learning"
 ];
+
 const subjects=[
  "English","Accountancy","Business Studies","Mathematics","Economics",
  "Computer Science","Artificial Intelligence","Web Development",
  "Graphic Design","Entrepreneurship"
 ];
+
 const formats=["Video Lessons","Notes","Practice Tests","Projects"];
 const division=document.getElementById("division");
-divisions.forEach((d,i)=>{
- const o=document.createElement("option");o.value=d;o.textContent=d;division.appendChild(o);
+
+divisions.forEach(d=>{
+ const option=document.createElement("option");
+ option.value=d;
+ option.textContent=d;
+ division.appendChild(option);
 });
+
 let page=1;
 const perPage=9;
 const all=[];
+
 divisions.forEach((d,di)=>{
  subjects.forEach((s,si)=>{
   formats.forEach((f,fi)=>{
-   all.push({name:s+" — "+f,division:d,format:f,number:di*100+si*10+fi+1});
+   all.push({
+    name:s+" — "+f,
+    division:d,
+    format:f,
+    number:di*100+si*10+fi+1
+   });
   });
  });
 });
+
 function render(){
  const q=document.getElementById("search").value.toLowerCase().trim();
- const d=division.value,f=document.getElementById("format").value;
+ const d=division.value;
+ const f=document.getElementById("format").value;
+
  const filtered=all.filter(c=>
   (c.name.toLowerCase().includes(q)||c.division.toLowerCase().includes(q))&&
-  (!d||c.division===d)&&(!f||c.format===f)
+  (!d||c.division===d)&&
+  (!f||c.format===f)
  );
+
  const total=Math.max(1,Math.ceil(filtered.length/perPage));
  page=Math.min(page,total);
+
  const list=document.getElementById("courseList");
  list.replaceChildren();
+
  filtered.slice((page-1)*perPage,page*perPage).forEach(c=>{
   const article=document.createElement("article");
   article.className="card course";
-  const small=document.createElement("small");small.textContent=c.division.toUpperCase();
-  const h=document.createElement("h3");h.textContent=c.name;
-  const p=document.createElement("p");p.textContent=c.format+" • Catalogue listing";
-  const btn=document.createElement("button");btn.textContent="View details →";
-  btn.addEventListener("click",()=>alert("This is a catalogue preview. Course content is not available yet."));
-  article.append(small,h,p,btn);list.appendChild(article);
+
+  const small=document.createElement("small");
+  small.textContent=c.division.toUpperCase();
+
+  const h=document.createElement("h3");
+  h.textContent=c.name;
+
+  const p=document.createElement("p");
+  p.textContent=c.format+" • Catalogue listing";
+
+  const btn=document.createElement("button");
+  btn.textContent="View details →";
+  btn.addEventListener("click",()=>{
+   alert("This is a catalogue preview. Course content is not available yet.");
+  });
+
+  article.append(small,h,p,btn);
+  list.appendChild(article);
  });
+
  if(!filtered.length){
-  const p=document.createElement("p");p.className="sub";p.textContent="No matching courses found.";list.appendChild(p);
+  const p=document.createElement("p");
+  p.className="sub";
+  p.textContent="No matching courses found.";
+  list.appendChild(p);
  }
+
  document.getElementById("pageInfo").textContent="Page "+page+" of "+total;
  document.getElementById("prev").disabled=page===1;
  document.getElementById("next").disabled=page===total;
 }
+
 ["search","division","format"].forEach(id=>{
- document.getElementById(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()});
+ document.getElementById(id).addEventListener(
+  id==="search"?"input":"change",
+  ()=>{page=1;render();}
+ );
 });
-document.getElementById("prev").addEventListener("click",()=>{if(page>1){page--;render()}});
-document.getElementById("next").addEventListener("click",()=>{page++;render()});
+
+document.getElementById("prev").addEventListener("click",()=>{
+ if(page>1){page--;render();}
+});
+
+document.getElementById("next").addEventListener("click",()=>{
+ page++;
+ render();
+});
+
 document.getElementById("year").textContent=new Date().getFullYear();
 render();
 </script>
