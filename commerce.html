@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08091b">
+<title>KRAIZEN Commerce | Digital Marketplace</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#08091b;--panel:#151831;--line:#2c3150;--text:#f5f6ff;--muted:#aab0ca;--gold:#e8ca80;--cyan:#68e1ed;--purple:#a78bfa}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#28204b,transparent 38%),radial-gradient(ellipse at 90% 15%,#173b4b,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#08091bf0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
+.links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--gold)}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+.hero{text-align:center;padding:78px 0 52px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin:16px auto;max-width:900px}
+.gradient{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
+.hero p{max-width:720px;margin:20px auto;color:var(--muted);font-size:17px}
+.btn{display:inline-block;border:0;border-radius:11px;padding:12px 19px;margin:7px 4px;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#101326;font-weight:bold;cursor:pointer}
+.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.section{padding:42px 0}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:30px;margin:5px}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);padding:21px;border-radius:18px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#7773bb}
+.symbol{font-size:31px}
+.card h3{margin:10px 0 5px}
+.card p{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:4px 9px;border:1px solid #454568;border-radius:25px;font-size:11px;color:var(--gold);margin:3px}
+.panel{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);border-radius:20px;padding:24px}
+input,select{width:100%;padding:13px;background:#090c1e;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
+.product{display:flex;flex-direction:column;min-height:220px}
+.product .btn{align-self:flex-start;margin-top:auto}
+.price{color:var(--gold);font-weight:bold}
+.notice{padding:15px;border:1px solid #6d5d36;border-radius:12px;background:#241f16;color:#f5dfaa;font-size:13px}
+footer{text-align:center;padding:27px 15px;margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.note{font-size:12px;color:var(--muted)}
+@media(max-width:600px){nav{align-items:flex-start;flex-direction:column}.hero{padding:55px 0 35px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="logo" href="index.html">KRAIZEN</a>
+<div class="links">
+<a href="index.html">Home</a>
+<a href="dashboard.html">University</a>
+<a href="ai-labs.html">AI Labs</a>
+<a href="creations.html">Creations</a>
+<a href="technologies.html">Technologies</a>
+<a href="global.html">Global</a>
+<a href="careers.html">Careers</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero wrap">
+<div class="eyebrow">KRAIZEN DIGITAL COMMERCE</div>
+<h1>Ideas, Resources & <span class="gradient">Digital Value.</span></h1>
+<p>Discover useful digital resources, original templates, learning materials and creative products in one place.</p>
+<a class="btn" href="#store">Explore Store</a>
+<a class="btn secondary" href="#categories">Browse Categories</a>
+<p class="note">Create • Innovate • Inspire | India to the World</p>
+</section>
+
+<section class="section wrap" id="categories">
+<div class="heading">
+<div class="eyebrow">EXPLORE CATEGORIES</div>
+<h2>Digital Marketplace</h2>
+<p>Resources for learning, creativity and productivity.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="symbol">📚</div><h3>E-books & Guides</h3><p>Original educational e-books, beginner guides and useful reading resources.</p><span class="tag">Learning</span><span class="tag">Guides</span></div>
+<div class="card"><div class="symbol">📝</div><h3>Study Notes</h3><p>Revision notes, practice resources and original study materials.</p><span class="tag">Education</span><span class="tag">Revision</span></div>
+<div class="card"><div class="symbol">🎨</div><h3>Design Templates</h3><p>Original poster layouts, presentation templates and design resources.</p><span class="tag">Design</span><span class="tag">Templates</span></div>
+<div class="card"><div class="symbol">📊</div><h3>Business Resources</h3><p>Planning sheets, project briefs and productivity resources.</p><span class="tag">Business</span><span class="tag">Planning</span></div>
+<div class="card"><div class="symbol">🎬</div><h3>Creator Resources</h3><p>Video planning templates, content calendars and creative assets.</p><span class="tag">Video</span><span class="tag">Content</span></div>
+<div class="card"><div class="symbol">💻</div><h3>Technology Resources</h3><p>Original coding exercises, project starters and learning references.</p><span class="tag">Coding</span><span class="tag">Technology</span></div>
+</div>
+</section>
+
+<section class="section wrap" id="store">
+<div class="heading">
+<div class="eyebrow">FEATURED COLLECTION</div>
+<h2>Starter Digital Store</h2>
+<p>Sample product cards to demonstrate the future marketplace.</p>
+</div>
+<div class="grid">
+<div class="card product">
+<div class="symbol">📘</div>
+<h3>Student Revision Planner</h3>
+<p>A sample planner concept for organizing study sessions and revision.</p>
+<div class="price">Free Sample</div>
+<button class="btn secondary" type="button" onclick="showInfo('Student Revision Planner')">View Details</button>
+</div>
+<div class="card product">
+<div class="symbol">🎨</div>
+<h3>Creative Poster Template</h3>
+<p>A sample design resource concept for practicing poster layouts.</p>
+<div class="price">Coming Soon</div>
+<button class="btn secondary" type="button" onclick="showInfo('Creative Poster Template')">View Details</button>
+</div>
+<div class="card product">
+<div class="symbol">📋</div>
+<h3>Business Idea Workbook</h3>
+<p>A sample workbook concept for organizing business ideas and research.</p>
+<div class="price">Coming Soon</div>
+<button class="btn secondary" type="button" onclick="showInfo('Business Idea Workbook')">View Details</button>
+</div>
+<div class="card product">
+<div class="symbol">💻</div>
+<h3>Beginner Coding Pack</h3>
+<p>A sample collection concept for coding practice and small projects.</p>
+<div class="price">Coming Soon</div>
+<button class="btn secondary" type="button" onclick="showInfo('Beginner Coding Pack')">View Details</button>
+</div>
+</div>
+<div class="notice" style="margin-top:20px">
+<strong>Store preview:</strong> These are demonstration listings, not downloadable products for sale. No payment or checkout is active.
+</div>
+</section>
+
+<section class="section wrap">
+<div class="heading">
+<div class="eyebrow">MARKETPLACE DISCOVERY</div>
+<h2>Find a Resource</h2>
+<p>Search the sample listings by name or category.</p>
+</div>
+<div class="panel">
+<label for="search">Search products</label>
+<input id="search" placeholder="Try study, design, business or coding..." oninput="filterProducts()">
+<label for="category">Filter category</label>
+<select id="category" onchange="filterProducts()">
+<option value="all">All Categories</option>
+<option value="learning">Learning</option>
+<option value="design">Design</option>
+<option value="business">Business</option>
+<option value="technology">Technology</option>
+</select>
+<p id="searchResult" class="note">Showing all sample listings.</p>
+</div>
+</section>
+
+<section class="section wrap">
+<div class="panel">
+<div class="eyebrow">FUTURE CREATOR MARKETPLACE</div>
+<h2>For Learners & Creators</h2>
+<p style="color:var(--muted)">The future marketplace can help creators share original digital products and useful learning resources. Products will need quality checks, clear ownership, seller verification and safe payment processing before launch.</p>
+<a class="btn secondary" href="creations.html">Explore Creations</a>
+<a class="btn secondary" href="careers.html">Explore Careers</a>
+</div>
+</section>
+
+<section class="section wrap">
+<div class="notice">
+<strong>Safety and trust:</strong> KRAIZEN does not currently accept payments, seller registrations or customer orders on this demo page. Any future real marketplace must have secure payment verification, privacy protection, moderation and appropriate adult oversight.
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">KRAIZEN</div>
+<p>Create • Innovate • Inspire</p>
+<p>India to the World</p>
+<p>© 2026 KRAIZEN. All rights reserved.</p>
+</footer>
+
+<script>
+const products=[
+{name:"Student Revision Planner",category:"learning",keywords:"study revision planner learning"},
+{name:"Creative Poster Template",category:"design",keywords:"creative poster design template"},
+{name:"Business Idea Workbook",category:"business",keywords:"business idea workbook planning"},
+{name:"Beginner Coding Pack",category:"technology",keywords:"beginner coding technology programming"}
+];
+function showInfo(name){
+alert(name+"\n\nThis is a sample marketplace listing. Product downloads and checkout are not active yet.");
+}
+function filterProducts(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+const c=document.getElementById("category").value;
+let count=0;
+document.querySelectorAll(".product").forEach((card,i)=>{
+const p=products[i];
+const matchText=(p.name+" "+p.keywords).toLowerCase().includes(q);
+const matchCategory=c==="all"||p.category===c;
+const visible=matchText&&matchCategory;
+card.style.display=visible?"flex":"none";
+if(visible)count++;
+});
+document.getElementById("searchResult").textContent=count+" sample listing(s) found.";
+}
+</script>
+</body>
+</html>
