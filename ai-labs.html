@@ -135,5 +135,116 @@ function render(){
 
 render();
 </script>
+
+<!-- KRAIZEN ORIGINAL AI PROMPT GENERATOR -->
+<section id="kraizen-prompt-studio" style="max-width:1050px;margin:55px auto;padding:25px 20px;color:#f5f7ff;font-family:Arial,sans-serif">
+<style>
+#kraizen-prompt-studio .kp-panel{background:linear-gradient(145deg,#152440,#10182b);border:1px solid #354968;border-radius:18px;padding:22px}
+#kraizen-prompt-studio .kp-label{display:block;margin:16px 0 8px;color:#cbd8ec;font-size:14px}
+#kraizen-prompt-studio .kp-input{width:100%;padding:14px;border-radius:10px;border:1px solid #354968;background:#081326;color:white;font-size:15px}
+#kraizen-prompt-studio .kp-btn{padding:13px 19px;border:0;border-radius:9px;background:linear-gradient(100deg,#278fe9,#7958e9);color:white;font-weight:bold;cursor:pointer;margin:12px 8px 0 0}
+#kraizen-prompt-studio .kp-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081326;border:1px solid #354968;border-radius:12px;padding:17px;min-height:100px;color:#d9e8ff;line-height:1.7;margin-top:15px}
+#kraizen-prompt-studio .kp-muted{color:#aab8ce;font-size:13px;line-height:1.7}
+</style>
+
+<div class="kp-panel">
+ <div style="color:#61caff;font-size:11px;letter-spacing:4px;font-weight:bold">KRAIZEN ORIGINAL AI TOOL</div>
+ <h2 style="font-size:29px;margin:13px 0">✦ AI Prompt Generator</h2>
+ <p class="kp-muted">Turn your ideas into clear, professional prompts for AI tools.</p>
+
+ <label class="kp-label" for="kp-category">Choose Prompt Category</label>
+ <select class="kp-input" id="kp-category">
+  <option value="Business">Business & Entrepreneurship</option>
+  <option value="Website">Website Development</option>
+  <option value="Logo">Logo & Graphic Design</option>
+  <option value="Video">Video & Script Creation</option>
+  <option value="Study">Study & Education</option>
+  <option value="Marketing">Marketing & Social Media</option>
+  <option value="Coding">Coding & Software</option>
+  <option value="Research">Research & Analysis</option>
+ </select>
+
+ <label class="kp-label" for="kp-goal">What do you want to create?</label>
+ <textarea class="kp-input" id="kp-goal" rows="4" placeholder="Example: Create a premium website for my clothing business..."></textarea>
+
+ <label class="kp-label" for="kp-audience">Who is it for? (Optional)</label>
+ <input class="kp-input" id="kp-audience" placeholder="Example: Students, customers, small businesses...">
+
+ <label class="kp-label" for="kp-style">Preferred style (Optional)</label>
+ <input class="kp-input" id="kp-style" placeholder="Example: Premium, modern, simple, professional...">
+
+ <button class="kp-btn" onclick="kraizenGenerate()">Generate Prompt ✦</button>
+ <button class="kp-btn" style="background:#263b5b" onclick="kraizenClear()">Clear</button>
+
+ <h3 style="margin-top:25px">Your Generated Prompt</h3>
+ <div class="kp-output" id="kp-result">Your professional prompt will appear here.</div>
+
+ <button class="kp-btn" onclick="kraizenCopy()">Copy Prompt</button>
+ <button class="kp-btn" style="background:#263b5b" onclick="kraizenOpenChat()">Open ChatGPT ↗</button>
+
+ <p class="kp-muted" id="kp-status">Browser-based prompt generator. No paid API required.</p>
+</div>
+</section>
+
+<script>
+(function(){
+let generatedPrompt="";
+
+window.kraizenGenerate=function(){
+ const category=document.getElementById("kp-category").value;
+ const goal=document.getElementById("kp-goal").value.trim();
+ const audience=document.getElementById("kp-audience").value.trim();
+ const style=document.getElementById("kp-style").value.trim();
+
+ if(!goal){
+  alert("Please describe your idea first.");
+  return;
+ }
+
+ generatedPrompt=
+ "You are an expert "+category+" specialist working on a professional project.\n\n"+
+ "PROJECT GOAL:\n"+goal+"\n\n"+
+ "TARGET AUDIENCE:\n"+(audience||"Identify the most suitable audience.")+"\n\n"+
+ "PREFERRED STYLE:\n"+(style||"Modern, clear and professional.")+"\n\n"+
+ "YOUR TASK:\n"+
+ "1. Understand the project and its main objective.\n"+
+ "2. Create a practical and detailed solution.\n"+
+ "3. Organize the answer into clear sections.\n"+
+ "4. Explain important steps and requirements.\n"+
+ "5. Identify assumptions, risks and limitations.\n"+
+ "6. Do not invent facts, results or capabilities.\n"+
+ "7. Ask for essential missing information when necessary.\n\n"+
+ "Deliver a useful, high-quality result.";
+
+ document.getElementById("kp-result").textContent=generatedPrompt;
+ document.getElementById("kp-status").textContent="Prompt generated successfully. Copy it and use it with your chosen AI assistant.";
+};
+
+window.kraizenClear=function(){
+ document.getElementById("kp-goal").value="";
+ document.getElementById("kp-audience").value="";
+ document.getElementById("kp-style").value="";
+ document.getElementById("kp-result").textContent="Your professional prompt will appear here.";
+ document.getElementById("kp-status").textContent="Ready for a new prompt.";
+ generatedPrompt="";
+};
+
+window.kraizenCopy=async function(){
+ if(!generatedPrompt){alert("Generate a prompt first.");return;}
+ try{
+  await navigator.clipboard.writeText(generatedPrompt);
+  document.getElementById("kp-status").textContent="Prompt copied successfully!";
+ }catch(e){
+  document.getElementById("kp-status").textContent="Automatic copy unavailable. Select the prompt and copy it manually.";
+ }
+};
+
+window.kraizenOpenChat=function(){
+ if(!generatedPrompt){alert("Generate a prompt first.");return;}
+ window.open("https://chatgpt.com/","_blank","noopener");
+};
+})();
+</script>
+<!-- END KRAIZEN ORIGINAL AI TOOL -->
 </body>
 </html>
