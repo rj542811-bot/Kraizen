@@ -283,5 +283,141 @@ function openChat(){
 
 renderTools();
 </script>
+
+<!-- KRAIZEN AI BUSINESS PLANNER -->
+<section id="kraizen-business-planner" style="max-width:1050px;margin:45px auto;padding:25px 20px;color:#f5f7ff;font-family:Arial,sans-serif">
+<style>
+#kraizen-business-planner .kb-panel{background:linear-gradient(145deg,#192b49,#10182b);border:1px solid #3b5276;border-radius:20px;padding:24px}
+#kraizen-business-planner .kb-label{display:block;margin:17px 0 8px;color:#d4e2f5;font-size:14px}
+#kraizen-business-planner .kb-field{width:100%;padding:14px;border-radius:10px;border:1px solid #354968;background:#081426;color:white;font-size:15px;box-sizing:border-box}
+#kraizen-business-planner .kb-btn{padding:13px 19px;border:0;border-radius:10px;background:linear-gradient(100deg,#238ee9,#7958e9);color:white;font-weight:bold;cursor:pointer;margin:14px 8px 0 0}
+#kraizen-business-planner .kb-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081426;border:1px solid #354968;border-radius:12px;padding:18px;min-height:150px;color:#dceaff;line-height:1.8;margin-top:15px;font-size:14px}
+#kraizen-business-planner .kb-note{color:#aab8ce;font-size:12px;line-height:1.7}
+</style>
+
+<div class="kb-panel">
+ <div style="color:#61caff;font-size:11px;letter-spacing:4px;font-weight:bold">KRAIZEN ORIGINAL AI TOOL</div>
+ <h2 style="font-size:29px;margin:14px 0">✦ AI Business Planner</h2>
+ <p class="kb-note">Turn your business idea into a structured starting plan.</p>
+
+ <label class="kb-label" for="kb-name">Business Idea / Name</label>
+ <input class="kb-field" id="kb-name" placeholder="Example: Online clothing store">
+
+ <label class="kb-label" for="kb-type">Business Category</label>
+ <select class="kb-field" id="kb-type">
+  <option>Online Business</option>
+  <option>Education</option>
+  <option>Technology & AI</option>
+  <option>Clothing & Fashion</option>
+  <option>Food & Beverage</option>
+  <option>Digital Services Agency</option>
+  <option>Retail & Shop</option>
+  <option>Other</option>
+ </select>
+
+ <label class="kb-label" for="kb-location">Target Location</label>
+ <input class="kb-field" id="kb-location" placeholder="Example: India or Worldwide">
+
+ <label class="kb-label" for="kb-budget">Available Starting Budget (optional)</label>
+ <input class="kb-field" id="kb-budget" placeholder="Example: ₹5,000">
+
+ <label class="kb-label" for="kb-customer">Target Customers</label>
+ <input class="kb-field" id="kb-customer" placeholder="Example: Students, small businesses...">
+
+ <label class="kb-label" for="kb-description">Describe Your Business Idea</label>
+ <textarea class="kb-field" id="kb-description" rows="4" placeholder="What will your business sell or provide?"></textarea>
+
+ <button class="kb-btn" onclick="kraizenBuildPlan()">Generate Business Plan ✦</button>
+ <button class="kb-btn" style="background:#263b5b" onclick="kraizenClearPlan()">Clear</button>
+
+ <h3 style="margin-top:28px">Your Business Plan</h3>
+ <div class="kb-output" id="kb-result">Your business plan will appear here.</div>
+
+ <button class="kb-btn" onclick="kraizenCopyPlan()">Copy Business Plan</button>
+ <div class="kb-note" id="kb-status">Browser-based planner. No paid API required.</div>
+</div>
+</section>
+
+<script>
+(function(){
+let kraizenPlan="";
+
+window.kraizenBuildPlan=function(){
+ const name=document.getElementById("kb-name").value.trim();
+ const type=document.getElementById("kb-type").value;
+ const location=document.getElementById("kb-location").value.trim();
+ const budget=document.getElementById("kb-budget").value.trim();
+ const customers=document.getElementById("kb-customer").value.trim();
+ const description=document.getElementById("kb-description").value.trim();
+
+ if(!name||!description){
+  alert("Please enter your business idea and description.");
+  return;
+ }
+
+ kraizenPlan=
+ "KRAIZEN BUSINESS PLAN\n"+
+ "========================\n\n"+
+ "1. BUSINESS OVERVIEW\n"+
+ "Business: "+name+"\n"+
+ "Category: "+type+"\n"+
+ "Target Location: "+(location||"Not specified")+"\n"+
+ "Available Budget: "+(budget||"Not specified")+"\n"+
+ "Business Idea: "+description+"\n\n"+
+ "2. TARGET CUSTOMERS\n"+
+ (customers||"Identify and validate suitable customer groups.")+"\n\n"+
+ "3. PRODUCTS AND SERVICES\n"+
+ "List the main products or services that solve the customer's problem. Start with a small, manageable offer and validate demand before expanding.\n\n"+
+ "4. BUSINESS MODEL\n"+
+ "Explain how the business will deliver value, reach customers, receive orders and earn revenue. Select a suitable model based on the product and customer needs.\n\n"+
+ "5. MARKETING STRATEGY\n"+
+ "- Define the main customer problem.\n"+
+ "- Create a clear brand message.\n"+
+ "- Prepare sample work or a product demonstration.\n"+
+ "- Use suitable online and offline channels.\n"+
+ "- Collect genuine feedback and improve the offer.\n\n"+
+ "6. STARTUP COST PLAN\n"+
+ "Available budget: "+(budget||"Not specified")+"\n"+
+ "Prepare separate estimates for setup, tools, production, delivery, marketing and operating costs. Get real quotations before spending. No verified market prices have been supplied, so exact costs and profit are not assumed.\n\n"+
+ "7. REVENUE PLAN\n"+
+ "Identify what customers will pay for, how pricing will be tested and what ongoing costs must be covered. Do not assume sales or guaranteed profit.\n\n"+
+ "8. ACTION PLAN\n"+
+ "Step 1: Research customer needs and competitors.\n"+
+ "Step 2: Talk to potential customers and validate demand.\n"+
+ "Step 3: Prepare a small prototype or sample service.\n"+
+ "Step 4: Calculate costs using real quotations.\n"+
+ "Step 5: Test the offer on a small scale.\n"+
+ "Step 6: Review feedback and improve.\n"+
+ "Step 7: Expand only when the model is working.\n\n"+
+ "9. RISKS AND CHECKS\n"+
+ "Check product quality, customer demand, competition, privacy, delivery, refunds, taxes and applicable laws. Obtain appropriate adult guidance and approval for contracts, payments or formal business activities.\n\n"+
+ "10. NEXT DECISION\n"+
+ "Validate the idea with real customers before making major financial commitments.\n\n"+
+ "IMPORTANT: This is an initial planning template, not live market research, professional financial advice or a guarantee of business success.";
+
+ document.getElementById("kb-result").textContent=kraizenPlan;
+ document.getElementById("kb-status").textContent="Business plan generated. Review assumptions and verify real costs before making decisions.";
+};
+
+window.kraizenClearPlan=function(){
+ ["kb-name","kb-location","kb-budget","kb-customer","kb-description"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("kb-type").selectedIndex=0;
+ document.getElementById("kb-result").textContent="Your business plan will appear here.";
+ document.getElementById("kb-status").textContent="Ready for a new business plan.";
+ kraizenPlan="";
+};
+
+window.kraizenCopyPlan=async function(){
+ if(!kraizenPlan){alert("Generate a business plan first.");return;}
+ try{
+  await navigator.clipboard.writeText(kraizenPlan);
+  document.getElementById("kb-status").textContent="Business plan copied successfully!";
+ }catch(e){
+  document.getElementById("kb-status").textContent="Automatic copy unavailable. Select the plan and copy it manually.";
+ }
+};
+})();
+</script>
+<!-- END KRAIZEN AI BUSINESS PLANNER -->
 </body>
 </html>
