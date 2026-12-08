@@ -451,5 +451,199 @@ function escapeAttr(s){return escapeText(s)}
 })();
 </script>
 <!-- END KRAIZEN CLASSROOM MODULE -->
+
+<!-- KRAIZEN STUDENT PORTAL -->
+<style>
+.ks-wrap{margin:35px 0;color:#f4f6ff;font-family:Arial,sans-serif}
+.ks-wrap *{box-sizing:border-box}
+.ks-hero{padding:23px;border-radius:18px;background:linear-gradient(120deg,#172b4b,#29203e);border:1px solid #ffffff20}
+.ks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-top:17px}
+.ks-card,.ks-panel{background:#131d32;border:1px solid #ffffff20;border-radius:14px;padding:17px}
+.ks-card{cursor:pointer}
+.ks-card:hover{border-color:#55e5ff}
+.ks-card h3{margin:9px 0}
+.ks-card p{font-size:12px;color:#aeb9d0}
+.ks-icon{font-size:27px}
+.ks-btn{background:linear-gradient(100deg,#55e5ff,#a78bfa);color:#07111e;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
+.ks-secondary{background:#26334e;color:white;border:1px solid #ffffff25}
+.ks-wrap input,.ks-wrap select,.ks-wrap textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090f20;color:white;border:1px solid #35425c;border-radius:9px}
+.ks-wrap label{font-size:12px;color:#aeb9d0}
+.ks-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;flex-wrap:wrap}
+.ks-row:last-child{border:0}
+.ks-muted{color:#aeb9d0;font-size:12px}
+.ks-tag{font-size:10px;color:#55e5ff;border:1px solid #55e5ff66;padding:5px 9px;border-radius:20px}
+.ks-stat{font-size:25px;font-weight:bold;color:#55e5ff}
+.ks-bar{height:9px;background:#293550;border-radius:10px;overflow:hidden;margin-top:8px}
+.ks-fill{height:100%;background:linear-gradient(90deg,#55e5ff,#a78bfa)}
+#ks-output{margin-top:18px}
+</style>
+
+<section class="ks-wrap" id="kraizen-student-portal">
+
+<div class="ks-hero">
+ <span class="ks-tag">KRAIZEN UNIVERSITY</span>
+ <h2 style="font-size:27px;margin:12px 0">🎓 Student Portal</h2>
+ <p class="ks-muted">Your learning journey, progress and academic activities in one place.</p>
+ <div class="ks-stat" id="ks-welcome">Welcome, Student!</div>
+ <p class="ks-muted">Manage your learning dashboard.</p>
+</div>
+
+<div class="ks-grid">
+ <div class="ks-card" onclick="ksOpen('profile')"><div class="ks-icon">👤</div><h3>My Profile</h3><p>Student information</p></div>
+ <div class="ks-card" onclick="ksOpen('courses')"><div class="ks-icon">📚</div><h3>My Courses</h3><p>Learning enrolments</p></div>
+ <div class="ks-card" onclick="ksOpen('attendance')"><div class="ks-icon">📅</div><h3>Attendance</h3><p>Daily attendance record</p></div>
+ <div class="ks-card" onclick="ksOpen('homework')"><div class="ks-icon">📝</div><h3>Homework</h3><p>Assignment tracker</p></div>
+ <div class="ks-card" onclick="ksOpen('tests')"><div class="ks-icon">🎯</div><h3>Test Results</h3><p>Marks and assessments</p></div>
+ <div class="ks-card" onclick="ksOpen('progress')"><div class="ks-icon">📈</div><h3>My Progress</h3><p>Learning performance</p></div>
+ <div class="ks-card" onclick="ksOpen('certificates')"><div class="ks-icon">🏆</div><h3>Certificates</h3><p>Achievement section</p></div>
+ <div class="ks-card" onclick="ksOpen('timetable')"><div class="ks-icon">🕒</div><h3>My Timetable</h3><p>Daily class schedule</p></div>
+ <div class="ks-card" onclick="ksOpen('parent')"><div class="ks-icon">👨‍👩‍👧</div><h3>Parent View</h3><p>Learning summary</p></div>
+</div>
+
+<div class="ks-panel" id="ks-output">
+ <h3>Welcome to your Student Portal</h3>
+ <p class="ks-muted">Select any section above to get started.</p>
+</div>
+
+</section>
+
+<script>
+(function(){
+const root=document.getElementById("kraizen-student-portal");
+if(!root)return;
+const output=document.getElementById("ks-output");
+const KEY="kraizen_student_portal_v1";
+
+function load(){
+ try{return JSON.parse(localStorage.getItem(KEY))||{profile:{name:"Student",className:"Class 11",board:"RBSE"},courses:[],attendance:[],homework:[],tests:[],completed:[]}}
+ catch(e){return {profile:{name:"Student",className:"Class 11",board:"RBSE"},courses:[],attendance:[],homework:[],tests:[],completed:[]}}
+}
+function save(data){
+ try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+ catch(e){alert("Could not save on this device.");return false}
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function field(label,id,placeholder,type="text"){
+ return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;
+}
+function listRows(items,fn){
+ return items.map((x,i)=>`<div class="ks-row"><div><b>${safe(x.title||x.subject||x.name)}</b><p class="ks-muted">${safe(x.detail||x.date||x.status||"")}</p></div><span class="ks-tag">${safe(x.status||"Saved")}</span></div>`).join("")||'<p class="ks-muted">No records added yet.</p>';
+}
+function section(title,html){
+ output.innerHTML=`<h3>${title}</h3>${html}`;
+ output.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+window.ksOpen=function(name){
+ const d=load();
+ if(name==="profile"){
+ section("👤 My Student Profile",`
+ <form onsubmit="ksSaveProfile(event)">
+ ${field("Student Display Name","ks-name","Enter a display name")}
+ <label>Class</label><select id="ks-class"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option selected>Class 11</option><option>Class 12</option><option>College</option></select>
+ <label>Board</label><select id="ks-board"><option>RBSE</option><option>CBSE</option><option>ICSE</option><option>NIOS</option><option>Other</option></select>
+ <button class="ks-btn" type="submit">Save Profile</button>
+ </form>
+ <div class="ks-panel"><b>Current Profile</b><p>${safe(d.profile.name)}</p><p class="ks-muted">${safe(d.profile.className)} • ${safe(d.profile.board)}</p></div>
+ <p class="ks-muted">Use a display name. Do not enter your home address, phone number or other sensitive details here.</p>`);
+ }
+ if(name==="courses"){
+ section("📚 My Courses",`
+ <label>Course Name</label><input id="ks-course" placeholder="Example: Accountancy">
+ <button class="ks-btn" onclick="ksAdd('courses','ks-course')">Add Course</button>
+ <div class="ks-panel">${listRows(d.courses)}</div>`);
+ }
+ if(name==="attendance"){
+ section("📅 Attendance Tracker",`
+ <label>Class / Subject</label><input id="ks-att-subject" placeholder="Example: Accountancy">
+ <label>Attendance</label><select id="ks-att-status"><option>Present</option><option>Absent</option><option>Leave</option></select>
+ <button class="ks-btn" onclick="ksAttendance()">Save Attendance</button>
+ <div class="ks-panel">${listRows(d.attendance)}</div>
+ <p class="ks-muted">This is a personal demo record, not verified school attendance.</p>`);
+ }
+ if(name==="homework"){
+ section("📝 Homework Tracker",`
+ <label>Subject</label><input id="ks-hw-subject" placeholder="Subject">
+ <label>Homework</label><input id="ks-hw-title" placeholder="Assignment title">
+ <label>Status</label><select id="ks-hw-status"><option>Pending</option><option>Completed</option></select>
+ <button class="ks-btn" onclick="ksHomework()">Save Homework</button>
+ <div class="ks-panel">${listRows(d.homework)}</div>`);
+ }
+ if(name==="tests"){
+ section("🎯 Test Results",`
+ <label>Test Name</label><input id="ks-test-name" placeholder="Example: Chapter 1 Test">
+ <label>Marks Obtained</label><input id="ks-obtained" type="number" min="0" placeholder="Obtained marks">
+ <label>Total Marks</label><input id="ks-total" type="number" min="1" placeholder="Total marks">
+ <button class="ks-btn" onclick="ksTest()">Save Result</button>
+ <div class="ks-panel">${d.tests.map(t=>`<div class="ks-row"><b>${safe(t.title)}</b><span class="ks-tag">${t.obtained}/${t.total} (${t.percent}%)</span></div>`).join("")||"No test results yet."}</div>`);
+ }
+ if(name==="progress"){
+ const total=d.tests.length;
+ const avg=total?Math.round(d.tests.reduce((a,t)=>a+t.percent,0)/total):0;
+ const done=d.homework.filter(h=>h.status==="Completed").length;
+ const attendance=d.attendance.length;
+ section("📈 My Learning Progress",`
+ <div class="ks-grid">
+ <div class="ks-card"><div class="ks-muted">Tests</div><div class="ks-stat">${total}</div></div>
+ <div class="ks-card"><div class="ks-muted">Average Score</div><div class="ks-stat">${avg}%</div></div>
+ <div class="ks-card"><div class="ks-muted">Homework Done</div><div class="ks-stat">${done}</div></div>
+ <div class="ks-card"><div class="ks-muted">Attendance Records</div><div class="ks-stat">${attendance}</div></div>
+ </div>
+ <div class="ks-panel"><b>Test Average</b><div class="ks-bar"><div class="ks-fill" style="width:${avg}%"></div></div><p class="ks-muted">${avg}% average across your saved demo test results.</p></div>
+ <p class="ks-muted">Progress is calculated from records saved in this browser only.</p>`);
+ }
+ if(name==="certificates"){
+ section("🏆 Certificates",`
+ <div class="ks-panel"><h3>Achievement Centre</h3><p>Certificates will appear here when a recognised course or assessment provider issues them.</p><span class="ks-tag">Coming Soon</span></div>
+ <p class="ks-muted">This demo does not generate official qualifications or certificates.</p>`);
+ }
+ if(name==="timetable"){
+ const times=[["3:00–3:45 PM","Period 1"],["3:45–4:30 PM","Period 2"],["4:30–4:45 PM","Break"],["4:45–5:30 PM","Period 3"],["5:30–6:15 PM","Period 4"],["6:15–6:40 PM","Doubt Class"],["6:40–7:00 PM","Daily Test"]];
+ section("🕒 My Daily Timetable",times.map(t=>`<div class="ks-row"><b>${t[0]}</b><span class="ks-tag">${t[1]}</span></div>`).join("")+"<p class='ks-muted'>Sample timetable • Monday to Saturday. Sunday: weekly revision and test.</p>");
+ }
+ if(name==="parent"){
+ section("👨‍👩‍👧 Parent Progress View",`
+ <div class="ks-panel"><h3>Learning Summary</h3><p><b>Student:</b> ${safe(d.profile.name)}</p><p><b>Class:</b> ${safe(d.profile.className)}</p><p><b>Board:</b> ${safe(d.profile.board)}</p><p><b>Tests recorded:</b> ${d.tests.length}</p><p><b>Homework completed:</b> ${d.homework.filter(h=>h.status==="Completed").length}</p><p><b>Attendance entries:</b> ${d.attendance.length}</p></div>
+ <p class="ks-muted">This summary is visible only on this browser. It is not shared with a parent or teacher.</p>`);
+ }
+};
+window.ksSaveProfile=function(e){
+ e.preventDefault();
+ const d=load();
+ d.profile={name:document.getElementById("ks-name").value.trim()||"Student",className:document.getElementById("ks-class").value,board:document.getElementById("ks-board").value};
+ if(save(d)){document.getElementById("ks-welcome").textContent="Welcome, "+d.profile.name+"!";ksOpen("profile");}
+};
+window.ksAdd=function(key,id){
+ const val=document.getElementById(id).value.trim();
+ if(!val){alert("Enter a course name.");return}
+ const d=load();d[key].push({title:val,status:"Added"});
+ if(save(d))ksOpen("courses");
+};
+window.ksAttendance=function(){
+ const subject=document.getElementById("ks-att-subject").value.trim();
+ if(!subject){alert("Enter a subject.");return}
+ const d=load();d.attendance.push({subject,status:document.getElementById("ks-att-status").value,date:new Date().toLocaleDateString()});
+ if(save(d))ksOpen("attendance");
+};
+window.ksHomework=function(){
+ const subject=document.getElementById("ks-hw-subject").value.trim();
+ const title=document.getElementById("ks-hw-title").value.trim();
+ if(!subject||!title){alert("Fill in subject and homework.");return}
+ const d=load();d.homework.push({subject,title,status:document.getElementById("ks-hw-status").value});
+ if(save(d))ksOpen("homework");
+};
+window.ksTest=function(){
+ const title=document.getElementById("ks-test-name").value.trim();
+ const obtained=Number(document.getElementById("ks-obtained").value);
+ const total=Number(document.getElementById("ks-total").value);
+ if(!title||!Number.isFinite(obtained)||!Number.isFinite(total)||total<=0||obtained<0||obtained>total){alert("Enter a valid test name and marks.");return}
+ const d=load();d.tests.push({title,obtained,total,percent:Math.round(obtained/total*100)});
+ if(save(d))ksOpen("tests");
+};
+document.getElementById("ks-welcome").textContent="Welcome, "+load().profile.name+"!";
+})();
+</script>
+<!-- END KRAIZEN STUDENT PORTAL -->
 </body>
 </html>
