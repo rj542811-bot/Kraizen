@@ -3,647 +3,332 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRAIZEN University</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRAIZEN University | Education Dashboard</title>
 <style>
+:root{--bg:#080c18;--panel:#111b30;--panel2:#17243c;--line:#293955;--text:#f4f7ff;--muted:#a8b5cc;--cyan:#54e4ff;--purple:#a78bfa;--gold:#f5cf80}
 *{box-sizing:border-box}
-body{margin:0;background:#080c19;color:#f4f6ff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0c1224;border-bottom:1px solid #26334e;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#61e6ff}
-.logo small{display:block;font-size:9px;color:#e9c779;letter-spacing:3px}
-nav{display:flex;gap:13px;flex-wrap:wrap}
-nav a{color:#c4cee3;text-decoration:none;font-size:12px}
-main{max-width:1150px;margin:auto;padding:25px 5% 60px}
-.hero{padding:35px 25px;border-radius:20px;background:linear-gradient(120deg,#172c50,#21183d,#29213c);border:1px solid #ffffff20}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:12px 0}
-.hero h1 span{color:#e9c779}
-p{color:#aeb9d0;line-height:1.6}
-button{border:0;padding:12px 16px;border-radius:10px;background:linear-gradient(110deg,#55e5ff,#a78bfa);color:#08101d;font-weight:bold;cursor:pointer}
-.secondary{background:#202d49;color:white;border:1px solid #ffffff22}
-.section{margin-top:35px}
-h2{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{padding:17px 5%;background:#0c1425;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));color:transparent;background-clip:text}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 13px;border-radius:9px}
+.nav button:hover,.btn:hover{border-color:var(--cyan)}
+.hero{padding:35px 5%;background:radial-gradient(ellipse at top right,#26345d,#0b1325 55%,#080c18)}
+.hero h1{font-size:clamp(27px,5vw,45px);margin:12px 0}
+.hero p,.muted{color:var(--muted);line-height:1.6}
+.tag{display:inline-block;color:var(--cyan);border:1px solid #54e4ff66;border-radius:20px;padding:6px 10px;font-size:11px}
+.container{max-width:1200px;margin:auto;padding:22px 5% 55px}
+.section{margin:28px 0}
+.section h2{font-size:23px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#141d33,#101526);border:1px solid #ffffff1b;border-radius:15px;padding:17px;cursor:pointer;transition:.2s}
-.card:hover{border-color:#55e5ff;transform:translateY(-3px)}
-.card .emoji{font-size:26px}
-.card h3{font-size:16px;margin:10px 0 5px}
-.card p{font-size:12px;margin:0}
-.panel{background:#121a2e;border:1px solid #ffffff20;padding:18px;border-radius:15px;margin-top:15px}
-input,select{background:#090f20;color:white;border:1px solid #35425c;border-radius:9px;padding:13px;width:100%;margin:8px 0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff16}
-.row:last-child{border:0}
-.row p{font-size:12px;margin:4px 0}
-.tag{font-size:10px;color:#55e5ff;border:1px solid #55e5ff55;padding:5px 8px;border-radius:20px}
+.card,.panel{background:linear-gradient(145deg,var(--panel),#0e1729);border:1px solid var(--line);border-radius:15px;padding:17px}
+.card{cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.card .emoji{font-size:27px}
+.card h3{font-size:16px;margin:10px 0 6px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.btn-primary{background:linear-gradient(100deg,var(--cyan),var(--purple));color:#07111e;border:0;font-weight:bold}
+.btn-danger{border-color:#a64d60;color:#ffc4cf}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{width:100%;padding:12px;background:#080f20;color:white;border:1px solid #34435f;border-radius:9px;margin:6px 0 13px}
+label{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ffffff16}
+.row:last-child{border-bottom:0}
+.badge{font-size:10px;border:1px solid #54e4ff66;color:var(--cyan);padding:5px 9px;border-radius:20px}
+.stat{font-size:26px;font-weight:bold;color:var(--cyan)}
+#workspace{scroll-margin-top:15px}
+.notice{padding:13px;border-radius:10px;background:#182642;color:#c9d7ee;font-size:12px;line-height:1.6}
+.footer{padding:25px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
+.bar{height:8px;border-radius:10px;background:#293955;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}
 .hidden{display:none!important}
-.notice{font-size:12px;color:#e9c779}
-footer{text-align:center;border-top:1px solid #ffffff20;padding:25px;color:#9da9c0;font-size:12px}
+@media(max-width:600px){.top{align-items:flex-start}.nav{width:100%}.nav button{font-size:12px;padding:9px}.hero{padding-top:25px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">KRAIZEN<small>UNIVERSITY</small></div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#school">School</a>
-  <a href="#degrees">Degrees</a>
-  <a href="#professional">Professional</a>
-  <a href="#exams">Exams</a>
-  <a href="#schedule">Schedule</a>
+
+<header class="top">
+ <div class="brand">KRAIZEN<small>CREATE • INNOVATE • INSPIRE</small></div>
+ <nav class="nav">
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('school')">School</button>
+  <button onclick="go('college')">College</button>
+  <button onclick="go('exams')">Exams</button>
+  <button onclick="go('skills')">Skills</button>
+  <button onclick="go('student')">Student</button>
+  <button onclick="go('teacher')">Teacher</button>
  </nav>
 </header>
 
-<main>
 <section class="hero" id="home">
- <div class="tag">CREATE • INNOVATE • INSPIRE</div>
- <h1>One University.<br><span>Every Learning Journey.</span></h1>
- <p>School education, college degrees, professional qualifications, competitive exams and future-ready skills — all under one platform.</p>
- <button onclick="go('school')">Explore Education</button>
- <button class="secondary" onclick="go('schedule')">Today's Schedule</button>
- <p class="notice">Affordable learning • Practical skills • Equal opportunities</p>
+ <span class="tag">KRAIZEN UNIVERSITY • LEARNING ECOSYSTEM</span>
+ <h1>Learn Today.<br>Lead Tomorrow.</h1>
+ <p>School education, college degrees, professional courses, competitive exams and practical skills — all in one learning dashboard.</p>
+ <div class="btn-row">
+  <button class="btn btn-primary" onclick="go('school')">Explore Classes</button>
+  <button class="btn" onclick="go('student')">Open Student Portal</button>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="section">
+ <h2>Explore Learning</h2>
+ <div class="grid">
+  <div class="card" onclick="go('school')"><div class="emoji">🏫</div><h3>School Education</h3><p>Nursery to Class 12 • All Boards</p></div>
+  <div class="card" onclick="go('college')"><div class="emoji">🎓</div><h3>College & Degrees</h3><p>UG, PG and professional degrees</p></div>
+  <div class="card" onclick="go('exams')"><div class="emoji">🏆</div><h3>Competitive Exams</h3><p>JEE, NEET, UPSC and more</p></div>
+  <div class="card" onclick="go('skills')"><div class="emoji">💡</div><h3>Other Learning</h3><p>AI, Coding, Business and English</p></div>
+ </div>
 </section>
 
 <section class="section" id="school">
- <h2>01. School Education</h2>
- <p>Choose your board and class.</p>
- <div class="grid" id="boardGrid"></div>
- <div id="classArea" class="panel hidden">
-  <h3 id="classHeading">Select Class</h3>
-  <div class="grid" id="classGrid"></div>
- </div>
- <div id="streamArea" class="panel hidden">
-  <h3>Select Your Stream</h3>
-  <div class="grid" id="streamGrid"></div>
- </div>
- <div id="subjectArea" class="panel hidden">
-  <h3 id="subjectHeading">Subjects</h3>
-  <div class="grid" id="subjectGrid"></div>
- </div>
+ <h2>🏫 School – All Boards</h2>
+ <p class="muted">Choose your board and class to explore the learning catalogue.</p>
+ <div class="grid" id="board-grid"></div>
+ <div id="class-area" class="section"></div>
 </section>
 
-<section class="section" id="degrees">
- <h2>02. College & University Degrees</h2>
- <p>Explore undergraduate and postgraduate learning pathways.</p>
- <div class="grid" id="degreeGrid"></div>
-</section>
-
-<section class="section" id="professional">
- <h2>03. Professional Qualifications</h2>
- <p>Professional study pathways and preparation resources.</p>
- <div class="grid" id="professionalGrid"></div>
+<section class="section" id="college">
+ <h2>🎓 College & University</h2>
+ <p class="muted">Explore degree pathways. Course availability and admission requirements depend on the recognised institution.</p>
+ <div class="grid" id="college-grid"></div>
 </section>
 
 <section class="section" id="exams">
- <h2>04. Entrance & Competitive Exams</h2>
- <p>Preparation resources for entrance and recruitment examinations.</p>
- <div class="grid" id="examGrid"></div>
+ <h2>🏆 Competitive & Entrance Exams</h2>
+ <div class="grid" id="exam-grid"></div>
 </section>
 
 <section class="section" id="skills">
- <h2>05. Practical & Career Skills</h2>
- <div class="grid" id="skillGrid"></div>
+ <h2>💡 Skills & Career Learning</h2>
+ <div class="grid" id="skill-grid"></div>
 </section>
 
-<section class="section" id="schedule">
- <h2>06. KRAIZEN Mini School Timetable</h2>
- <p>Sample daily class timetable • Monday to Saturday</p>
- <div class="panel">
-  <div class="row"><div><b>3:00 – 3:45 PM</b><p>Period 1</p></div><span class="tag">Class</span></div>
-  <div class="row"><div><b>3:45 – 4:30 PM</b><p>Period 2</p></div><span class="tag">Class</span></div>
-  <div class="row"><div><b>4:30 – 4:45 PM</b><p>Short Break</p></div><span class="tag">Break</span></div>
-  <div class="row"><div><b>4:45 – 5:30 PM</b><p>Period 3</p></div><span class="tag">Class</span></div>
-  <div class="row"><div><b>5:30 – 6:15 PM</b><p>Period 4</p></div><span class="tag">Class</span></div>
-  <div class="row"><div><b>6:15 – 6:40 PM</b><p>Doubt Clearing</p></div><span class="tag">Support</span></div>
-  <div class="row"><div><b>6:40 – 7:00 PM</b><p>Daily Test</p></div><span class="tag">Test</span></div>
-  <p class="notice">Sunday: Weekly Test, Revision and Holiday Schedule.</p>
- </div>
+<section class="section" id="timetable">
+ <h2>🕒 Mini School Timetable</h2>
+ <p class="muted">Sample daily schedule • Monday to Saturday</p>
+ <div class="panel" id="schedule"></div>
+ <div class="notice">Sunday: Weekly revision, practice and assessment. Teachers or institutions can customise this sample schedule.</div>
 </section>
 
-<section class="section">
- <h2>07. Student Learning Room</h2>
+<section class="section" id="student">
+ <h2>🎓 Student Portal</h2>
+ <p class="muted">Keep track of your own learning activities on this device.</p>
  <div class="grid">
-  <div class="card" onclick="info('Video Lectures','Recorded and live lecture section planned.')"><div class="emoji">▶️</div><h3>Video Lectures</h3><p>Learn topic by topic</p></div>
-  <div class="card" onclick="info('Study Notes','Chapter-wise notes and revision material planned.')"><div class="emoji">📚</div><h3>Study Notes</h3><p>Notes and summaries</p></div>
-  <div class="card" onclick="info('Daily Tests','Practice quizzes and assessments planned.')"><div class="emoji">📝</div><h3>Daily Tests</h3><p>Test your knowledge</p></div>
-  <div class="card" onclick="info('Homework','Assignments and homework tracking planned.')"><div class="emoji">✍️</div><h3>Homework</h3><p>Practice and submit</p></div>
-  <div class="card" onclick="info('Attendance','Student attendance tracking planned.')"><div class="emoji">📅</div><h3>Attendance</h3><p>Track attendance</p></div>
-  <div class="card" onclick="info('Doubt Class','Ask questions and learn concepts.')"><div class="emoji">💬</div><h3>Doubt Class</h3><p>Clear your doubts</p></div>
+  <div class="card" onclick="studentPage('profile')"><div class="emoji">👤</div><h3>My Profile</h3><p>Display name and class</p></div>
+  <div class="card" onclick="studentPage('courses')"><div class="emoji">📚</div><h3>My Courses</h3><p>Personal course list</p></div>
+  <div class="card" onclick="studentPage('attendance')"><div class="emoji">📅</div><h3>Attendance</h3><p>Personal record</p></div>
+  <div class="card" onclick="studentPage('homework')"><div class="emoji">📝</div><h3>Homework</h3><p>Assignment tracker</p></div>
+  <div class="card" onclick="studentPage('tests')"><div class="emoji">🎯</div><h3>Test Results</h3><p>Record your marks</p></div>
+  <div class="card" onclick="studentPage('progress')"><div class="emoji">📈</div><h3>My Progress</h3><p>Learning summary</p></div>
+  <div class="card" onclick="studentPage('certificates')"><div class="emoji">🏅</div><h3>Certificates</h3><p>Achievement information</p></div>
+  <div class="card" onclick="studentPage('parent')"><div class="emoji">👨‍👩‍👧</div><h3>Parent View</h3><p>On-device summary</p></div>
  </div>
+ <div class="panel section" id="student-output"><h3>Welcome, Student!</h3><p class="muted">Choose a student portal section above.</p></div>
+</section>
+
+<section class="section" id="teacher">
+ <h2>👩‍🏫 Teacher Management</h2>
+ <p class="muted">Teaching tools and academic activity planner.</p>
+ <div class="grid">
+  <div class="card" onclick="teacherPage('profile')"><div class="emoji">👤</div><h3>Teacher Profile</h3><p>Teaching details</p></div>
+  <div class="card" onclick="teacherPage('students')"><div class="emoji">🎓</div><h3>Student List</h3><p>Class list demo</p></div>
+  <div class="card" onclick="teacherPage('lessons')"><div class="emoji">📚</div><h3>Lesson Planner</h3><p>Plan lessons</p></div>
+  <div class="card" onclick="teacherPage('homework')"><div class="emoji">📝</div><h3>Assignments</h3><p>Create homework</p></div>
+  <div class="card" onclick="teacherPage('tests')"><div class="emoji">🎯</div><h3>Test & Marks</h3><p>Assessment records</p></div>
+  <div class="card" onclick="teacherPage('attendance')"><div class="emoji">📅</div><h3>Attendance</h3><p>Class attendance demo</p></div>
+  <div class="card" onclick="teacherPage('reports')"><div class="emoji">📊</div><h3>Reports</h3><p>Activity summary</p></div>
+  <div class="card" onclick="teacherPage('doubts')"><div class="emoji">💬</div><h3>Doubt Centre</h3><p>Record questions</p></div>
+ </div>
+ <div class="panel section" id="teacher-output"><h3>Welcome, Teacher!</h3><p class="muted">Choose a teacher management section above.</p></div>
 </section>
 
 <section class="section">
- <h2>08. Search All Learning Paths</h2>
- <input id="search" placeholder="Search MBBS, CA, B.Tech, UPSC, BCA..." oninput="searchAll()">
- <div id="searchResults"></div>
+ <h2>🌟 KRAIZEN Learning Promise</h2>
+ <div class="panel">
+  <p>Our goal is to make useful education and practical learning more affordable and accessible.</p>
+  <p class="muted">Course listings on this page are a catalogue prototype. Real lessons, verified teachers, admissions, assessments and certificates must be connected to actual providers before being offered.</p>
+ </div>
 </section>
 
-<div id="infoBox" class="panel hidden">
- <h3 id="infoTitle"></h3>
- <p id="infoText"></p>
- <button class="secondary" onclick="document.getElementById('infoBox').classList.add('hidden')">Close</button>
-</div>
 </main>
 
-<footer>
- <div class="logo">KRAIZEN UNIVERSITY</div>
- <p>Create • Innovate • Inspire</p>
- <p>India to the World</p>
- <p>© 2026 KRAIZEN. All rights reserved.</p>
-</footer>
+<footer class="footer">KRAIZEN • Create • Innovate • Inspire • India to the World</footer>
 
 <script>
-const boards=["RBSE","CBSE","ICSE","NIOS","Other State Boards","International Boards"];
+const boards=["RBSE","CBSE","ICSE","NIOS","Uttar Pradesh Board","Maharashtra Board","Gujarat Board","Other State Boards","International Boards"];
 const classes=["Nursery","LKG","UKG",...Array.from({length:12},(_,i)=>"Class "+(i+1))];
 const streams=["Science","Commerce","Arts"];
 const subjects={
- Science:["Physics","Chemistry","Mathematics","Biology","English","Computer Science"],
+ Science:["Physics","Chemistry","Mathematics","Biology","English","Informatics Practices"],
  Commerce:["Accountancy","Business Studies","Economics","Mathematics","Informatics Practices","English"],
- Arts:["History","Geography","Political Science","Sociology","Psychology","English"]
+ Arts:["History","Geography","Political Science","Sociology","Psychology","English","Hindi"]
 };
-const degrees=[
- ["B.Tech","⚙️","Engineering degree pathway"],
- ["B.E.","🏗️","Engineering"],
- ["B.Sc.","🔬","Bachelor of Science"],
- ["M.Sc.","🧪","Master of Science"],
- ["BCA","💻","Computer Applications"],
- ["MCA","🖥️","Master of Computer Applications"],
- ["B.Com","📊","Commerce"],
- ["M.Com","💼","Master of Commerce"],
- ["BBA","📈","Business Administration"],
- ["MBA","🏢","Management"],
- ["BA / MA","🌍","Arts and Humanities"],
- ["MBBS","🩺","Medical degree"],
- ["BDS","🦷","Dental degree"],
- ["LLB / LLM","⚖️","Law"],
- ["Agriculture Degrees","🌾","Agricultural education"],
- ["Diploma / Polytechnic","🛠️","Technical education"]
-];
-const professional=[
- ["CA","🧾","Chartered Accountancy"],
- ["CS","📑","Company Secretary"],
- ["CMA","📉","Cost and Management Accountancy"],
- ["ACCA","🌐","International accountancy qualification"],
- ["CFA","📈","Finance qualification"],
- ["Nursing","🏥","Healthcare education"],
- ["Pharmacy","💊","Pharmaceutical education"]
+const colleges=[
+ ["B.Tech","Engineering"],["B.E.","Engineering"],["B.Sc.","Science"],["M.Sc.","Science"],
+ ["BCA","Computer Applications"],["MCA","Computer Applications"],["B.Com","Commerce"],
+ ["M.Com","Commerce"],["BBA","Management"],["MBA","Management"],["BA","Arts"],
+ ["MA","Arts"],["MBBS","Medical"],["BDS","Dental"],["B.Pharm","Pharmacy"],
+ ["B.Sc. Nursing","Healthcare"],["LLB","Law"],["LLM","Law"],
+ ["B.Agri","Agriculture"],["Polytechnic Diploma","Technical"]
 ];
 const exams=[
- ["UPSC","🏛️","Civil Services preparation"],
- ["RPSC / State PSC","📜","State public service exams"],
- ["SSC CGL / CHSL","🗂️","Staff Selection Commission"],
- ["Banking","🏦","IBPS and SBI exams"],
- ["Railway","🚆","Railway recruitment exams"],
- ["NDA / CDS","🛡️","Defence entrance exams"],
- ["JEE Main / Advanced","⚛️","Engineering entrance"],
- ["NEET UG","🧬","Medical entrance"],
- ["CUET","🎓","University entrance"],
- ["CLAT","⚖️","Law entrance"],
- ["CA Foundation","🧮","CA entry-level exam"],
- ["Agriculture Exams","🌱","Agriculture entrance and recruitment"]
+ ["JEE Main / Advanced","Engineering entrance"],["NEET UG","Medical entrance"],
+ ["CUET","University entrance"],["UPSC","Civil services"],["RPSC","State services"],
+ ["SSC","Government recruitment"],["Banking","Bank exams"],["Railway","Railway exams"],
+ ["NDA / CDS","Defence entrance"],["CLAT","Law entrance"],["CA Foundation","Finance"],
+ ["Agriculture Exams","Agriculture"]
 ];
 const skills=[
- ["AI Skills","🤖","AI literacy and prompting"],
- ["Coding","⌨️","HTML, CSS, JavaScript, Python and Java"],
- ["Graphic Design","🎨","Visual design skills"],
- ["Video Editing","🎬","Video and content creation"],
- ["Tally & GST","📒","Accounting software and tax basics"],
- ["Spoken English","🗣️","Language and communication"],
- ["Digital Business","🚀","Business and entrepreneurship"]
+ ["Artificial Intelligence","AI tools and responsible AI"],
+ ["Python Coding","Programming fundamentals"],
+ ["Java Coding","Programming fundamentals"],
+ ["HTML & CSS","Website development"],
+ ["Graphic Design","Creative design skills"],
+ ["Video Editing","Digital content creation"],
+ ["Tally & GST","Accounting software learning"],
+ ["Digital Business","Business fundamentals"],
+ ["Spoken English","Communication skills"],
+ ["Entrepreneurship","Business planning"]
 ];
-function cards(id,data,fn){
- document.getElementById(id).innerHTML=data.map((x,i)=>`
- <div class="card" onclick="${fn}(${i})"><div class="emoji">${x[1]||"📘"}</div><h3>${x[0]}</h3><p>${x[2]||"Explore learning"}</p></div>`).join("");
+function makeCard(icon,title,desc,action){
+ return `<div class="card" onclick="${action}"><div class="emoji">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`;
 }
-function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
-function info(title,description){
- document.getElementById("infoTitle").textContent=title;
- document.getElementById("infoText").textContent=description+" This is a planned learning section; actual classes and resources will be added when available.";
- document.getElementById("infoBox").classList.remove("hidden");
- document.getElementById("infoBox").scrollIntoView({behavior:"smooth"});
+function renderCards(id,items,icon,fn){
+ document.getElementById(id).innerHTML=items.map((x,i)=>makeCard(icon,x[0],x[1],`${fn}(${i})`)).join("");
 }
-cards("boardGrid",boards.map(x=>[x,"🏫","School board"]), "chooseBoard");
+renderCards("board-grid",boards.map(x=>[x,"School curriculum and learning resources"]),"🏫","chooseBoard");
+renderCards("college-grid",colleges,"🎓","openCatalogue");
+renderCards("exam-grid",exams,"🏆","openCatalogue");
+renderCards("skill-grid",skills,"💡","openCatalogue");
+
+let selectedBoard="RBSE";
 function chooseBoard(i){
- document.getElementById("classArea").classList.remove("hidden");
- document.getElementById("classHeading").textContent=boards[i]+" • Select Class";
- cards("classGrid",classes.map(x=>[x,"📘","Choose your class"]),"chooseClass");
- document.getElementById("streamArea").classList.add("hidden");
- document.getElementById("subjectArea").classList.add("hidden");
- go("classArea");
+ selectedBoard=boards[i];
+ const area=document.getElementById("class-area");
+ area.innerHTML=`<div class="panel"><span class="badge">${selectedBoard}</span><h3>Choose Class</h3><div class="grid">${classes.map((c,i)=>makeCard("📖",c,"Open class catalogue",`chooseClass(${i})`)).join("")}</div><div id="subject-area"></div></div>`;
+ area.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function chooseClass(i){
  const c=classes[i];
- document.getElementById("streamArea").classList.add("hidden");
- document.getElementById("subjectArea").classList.remove("hidden");
- if(c==="Class 11"||c==="Class 12"){
-  document.getElementById("streamArea").classList.remove("hidden");
-  cards("streamGrid",streams.map(x=>[x,"📚","Choose stream"]),"chooseStream");
-  document.getElementById("subjectArea").classList.add("hidden");
-  go("streamArea");
- }else{
-  const list=["English","Hindi","Mathematics","Science","Social Science","Computer"];
-  showSubjects(list,c);
- }
+ const isSenior=i>=13;
+ document.getElementById("subject-area").innerHTML=`
+ <div class="section"><h3>${selectedBoard} • ${c}</h3>
+ <p class="muted">Choose a stream where applicable.</p>
+ <div class="grid">${(isSenior?streams:["General Subjects"]).map((s,j)=>makeCard("📚",s,"View subjects",`chooseStream(${i},${j})`)).join("")}</div>
+ <div id="chapter-area"></div></div>`;
 }
-function chooseStream(i){
- showSubjects(subjects[streams[i]],streams[i]);
+function chooseStream(classIndex,streamIndex){
+ const c=classes[classIndex];
+ const stream=classIndex>=13?streams[streamIndex]:"General Subjects";
+ const list=subjects[stream]||["English","Mathematics","Science","Social Science","Hindi"];
+ document.getElementById("chapter-area").innerHTML=`
+ <div class="section"><h3>${c} • ${stream}</h3><div class="grid">${list.map((s,i)=>makeCard("📘",s,"Open subject learning room",`openSubject(${JSON.stringify(s)},${JSON.stringify(c)},${JSON.stringify(stream)})`)).join("")}</div></div>`;
 }
-function showSubjects(list,title){
- document.getElementById("subjectArea").classList.remove("hidden");
- document.getElementById("subjectHeading").textContent=(title||"School")+" • Subjects";
- cards("subjectGrid",list.map(x=>[x,"📖","Open subject resources"]),"chooseSubject");
- go("subjectArea");
+function openSubject(subject,cls,stream){
+ document.getElementById("chapter-area").innerHTML=`
+ <div class="panel"><h3>${subject} Learning Room</h3>
+ <p class="muted">${selectedBoard} • ${cls} • ${stream}</p>
+ <div class="grid">
+ ${makeCard("🎥","Video Lectures","Lesson library not connected yet","demoInfo()")}
+ ${makeCard("📄","Study Notes","Notes library not connected yet","demoInfo()")}
+ ${makeCard("❓","MCQ Practice","Practice module placeholder","demoInfo()")}
+ ${makeCard("📝","DPP & Assignments","Assignment module placeholder","demoInfo()")}
+ ${makeCard("🎯","Chapter Test","Assessment module placeholder","demoInfo()")}
+ </div></div>`;
 }
-function chooseSubject(i){
- const el=document.querySelectorAll("#subjectGrid .card h3")[i];
- if(el) info(el.textContent,"Chapter-wise lessons, notes, tests and practice for this subject.");
+function openCatalogue(i){
+ const item=[...colleges,...exams,...skills][i];
+ alert("Catalogue selection: "+(item?item[0]:"Course")+". Detailed course content and enrolment are coming after verified course providers are connected.");
 }
-cards("degreeGrid",degrees,"openDegree");
-cards("professionalGrid",professional,"openProfessional");
-cards("examGrid",exams,"openExam");
-cards("skillGrid",skills,"openSkill");
-function openDegree(i){info(degrees[i][0],degrees[i][2]);}
-function openProfessional(i){info(professional[i][0],professional[i][2]);}
-function openExam(i){info(exams[i][0],exams[i][2]);}
-function openSkill(i){info(skills[i][0],skills[i][2]);}
-const all=[...boards.map(x=>[x,"Board"]),...classes.map(x=>[x,"Class"]),...degrees.map(x=>[x[0],"Degree"]),...professional.map(x=>[x[0],"Professional"]),...exams.map(x=>[x[0],"Exam"]),...skills.map(x=>[x[0],"Skill"])];
-function searchAll(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- const found=all.filter(x=>x[0].toLowerCase().includes(q)).slice(0,15);
- document.getElementById("searchResults").innerHTML=q?found.map(x=>`<div class="row"><b>${x[0]}</b><span class="tag">${x[1]}</span></div>`).join(""):"";
+function demoInfo(){alert("This learning feature is a prototype. Real lessons and assessments still need to be added.");}
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});}
+
+/* Local demo storage */
+const DBKEY="kraizen_all_in_one_education_v1";
+function fresh(){
+ return {student:{name:"Student",cls:"Class 11",board:"RBSE"},teacher:{name:"Teacher",subject:""},courses:[],attendance:[],homework:[],tests:[],students:[],lessons:[],doubts:[]};
 }
-</script>
-
-<!-- KRAIZEN TEACHER & CLASSROOM MODULE -->
-<style>
-.kc-wrap{margin:35px 0;color:#f4f6ff}
-.kc-wrap *{box-sizing:border-box}
-.kc-wrap h2{font-size:24px}
-.kc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
-.kc-card{background:linear-gradient(145deg,#17233d,#111529);border:1px solid #ffffff20;border-radius:15px;padding:17px}
-.kc-card h3{margin:9px 0}
-.kc-card p{font-size:13px;color:#aeb9d0}
-.kc-icon{font-size:27px}
-.kc-btn{background:linear-gradient(100deg,#54e5ff,#a78bfa);color:#07111e;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
-.kc-secondary{background:#26334e;color:white;border:1px solid #ffffff25}
-.kc-panel{background:#111a2e;border:1px solid #ffffff20;padding:18px;border-radius:14px;margin-top:15px}
-.kc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff17;padding:13px 0;flex-wrap:wrap}
-.kc-row:last-child{border:0}
-.kc-tag{font-size:10px;color:#55e5ff;border:1px solid #55e5ff66;padding:5px 9px;border-radius:20px}
-.kc-wrap input,.kc-wrap select,.kc-wrap textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090f20;color:white;border:1px solid #35425c;border-radius:9px}
-.kc-wrap label{font-size:12px;color:#aeb9d0}
-.kc-result{color:#e9c779;font-size:13px;margin-top:12px}
-</style>
-
-<section class="kc-wrap" id="kraizen-classroom">
- <div class="kc-panel" style="background:linear-gradient(120deg,#172b4b,#29203e)">
-  <span class="kc-tag">KRAIZEN UNIVERSITY</span>
-  <h2>🎓 Teacher & Live Classroom</h2>
-  <p>Learn with structured classes, teachers, recorded lessons, doubt support and assignments.</p>
-  <p style="color:#e9c779;font-size:12px">Sample classroom interface • Live streaming requires a connected video service.</p>
- </div>
-
- <div class="kc-grid" style="margin-top:15px">
-  <div class="kc-card"><div class="kc-icon">👨‍🏫</div><h3>Teacher Dashboard</h3><p>Manage subjects and class plans.</p><button class="kc-btn" onclick="kcShow('teacher')">Open</button></div>
-  <div class="kc-card"><div class="kc-icon">📅</div><h3>Class Schedule</h3><p>View the daily timetable.</p><button class="kc-btn" onclick="kcShow('schedule')">Open</button></div>
-  <div class="kc-card"><div class="kc-icon">📹</div><h3>Live Classroom</h3><p>Class joining interface.</p><button class="kc-btn" onclick="kcShow('live')">Open</button></div>
-  <div class="kc-card"><div class="kc-icon">🎬</div><h3>Recorded Lectures</h3><p>Organise recorded lessons.</p><button class="kc-btn" onclick="kcShow('recorded')">Open</button></div>
-  <div class="kc-card"><div class="kc-icon">📝</div><h3>Homework</h3><p>Assignments and practice.</p><button class="kc-btn" onclick="kcShow('homework')">Open</button></div>
-  <div class="kc-card"><div class="kc-icon">💬</div><h3>Doubt Room</h3><p>Submit questions for teachers.</p><button class="kc-btn" onclick="kcShow('doubt')">Open</button></div>
- </div>
-
- <div class="kc-panel" id="kc-content">
-  <h3>Welcome to KRAIZEN Classroom</h3>
-  <p>Select a section above to view its features.</p>
- </div>
-</section>
-
-<script>
-(function(){
-const box=document.getElementById("kc-content");
-if(!box)return;
-
-const timetable=[
- ["3:00–3:45 PM","Period 1","Main Subject"],
- ["3:45–4:30 PM","Period 2","Second Subject"],
- ["4:30–4:45 PM","Break","Refresh"],
- ["4:45–5:30 PM","Period 3","Third Subject"],
- ["5:30–6:15 PM","Period 4","Fourth Subject"],
- ["6:15–6:40 PM","Doubt Class","Questions"],
- ["6:40–7:00 PM","Daily Test","Practice"]
-];
-
-window.kcShow=function(section){
- if(section==="schedule"){
-  box.innerHTML="<h3>📅 Daily Class Schedule</h3>"+timetable.map(x=>`<div class="kc-row"><div><b>${x[0]}</b><p>${x[1]}</p></div><span class="kc-tag">${x[2]}</span></div>`).join("")+"<p>Sunday: Weekly test and revision.</p>";
- }
- if(section==="teacher"){
-  box.innerHTML=`
-  <h3>👨‍🏫 Teacher Dashboard</h3>
-  <label>Teacher Name</label><input id="kc-teacher-name" placeholder="Enter teacher name">
-  <label>Subject</label><input id="kc-teacher-subject" placeholder="Enter subject">
-  <label>Class</label><select id="kc-teacher-class"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>College</option><option>Competitive Exams</option></select>
-  <label>Lesson Topic</label><input id="kc-teacher-topic" placeholder="Enter lesson topic">
-  <button class="kc-btn" onclick="kcSaveTeacher()">Save Lesson Plan</button>
-  <div id="kc-teacher-result" class="kc-result"></div>`;
- }
- if(section==="live"){
-  box.innerHTML=`
-  <h3>📹 Live Classroom</h3>
-  <p>Select your class to view its joining information.</p>
-  <label>Select Class</label>
-  <select id="kc-live-class"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12 Commerce</option><option>Class 11–12 Science</option><option>College</option></select>
-  <label>Subject</label><input id="kc-live-subject" placeholder="Enter subject">
-  <button class="kc-btn" onclick="kcJoin()">View Class Status</button>
-  <div id="kc-live-result" class="kc-result"></div>
-  <p style="font-size:12px;color:#e9c779">Live video connection is not active yet. A video provider and secure class links must be configured.</p>`;
- }
- if(section==="recorded"){
-  box.innerHTML=`
-  <h3>🎬 Recorded Lectures</h3>
-  <label>Lecture Title</label><input id="kc-video-title" placeholder="Enter lesson title">
-  <label>Video URL</label><input id="kc-video-url" type="url" placeholder="Paste authorised video link">
-  <button class="kc-btn" onclick="kcSaveVideo()">Add Lecture Link</button>
-  <div id="kc-video-list" class="kc-result"></div>
-  <p>Only use videos you own or have permission to share. This demo does not upload or host videos.</p>`;
-  kcListVideos();
- }
- if(section==="homework"){
-  box.innerHTML=`
-  <h3>📝 Homework Manager</h3>
-  <label>Class</label><input id="kc-hw-class" placeholder="Example: Class 11 Commerce">
-  <label>Subject</label><input id="kc-hw-subject" placeholder="Subject name">
-  <label>Homework Details</label><textarea id="kc-hw-details" rows="3" placeholder="Enter homework instructions"></textarea>
-  <button class="kc-btn" onclick="kcSaveHomework()">Save Homework</button>
-  <div id="kc-hw-list" class="kc-result"></div>`;
-  kcListHomework();
- }
- if(section==="doubt"){
-  box.innerHTML=`
-  <h3>💬 Doubt Room</h3>
-  <label>Your Class</label><input id="kc-doubt-class" placeholder="Your class">
-  <label>Subject</label><input id="kc-doubt-subject" placeholder="Subject">
-  <label>Your Question</label><textarea id="kc-doubt-text" rows="4" placeholder="Write your question here"></textarea>
-  <button class="kc-btn" onclick="kcSaveDoubt()">Save Question</button>
-  <div id="kc-doubt-result" class="kc-result"></div>
-  <p>This demo saves the question only in this browser. It does not send it to a teacher.</p>`;
- }
-};
-
-function getData(key){
- try{return JSON.parse(localStorage.getItem("kraizen_"+key)||"[]")}catch(e){return []}
+function db(){
+ try{return {...fresh(),...JSON.parse(localStorage.getItem(DBKEY)||"{}")};}
+ catch(e){return fresh();}
 }
-function putData(key,data){
- try{localStorage.setItem("kraizen_"+key,JSON.stringify(data));return true}catch(e){return false}
+function save(d){
+ try{localStorage.setItem(DBKEY,JSON.stringify(d));return true;}
+ catch(e){alert("Unable to save. Browser storage may be full.");return false;}
 }
-window.kcSaveTeacher=function(){
- const name=document.getElementById("kc-teacher-name").value.trim();
- const subject=document.getElementById("kc-teacher-subject").value.trim();
- const cls=document.getElementById("kc-teacher-class").value;
- const topic=document.getElementById("kc-teacher-topic").value.trim();
- if(!name||!subject||!topic){alert("Please fill all fields.");return}
- const list=getData("lessonplans");
- list.push({name,subject,cls,topic});
- const ok=putData("lessonplans",list);
- document.getElementById("kc-teacher-result").textContent=ok?"Lesson plan saved on this device.":"Could not save this plan.";
-};
-window.kcJoin=function(){
- const cls=document.getElementById("kc-live-class").value;
- const subject=document.getElementById("kc-live-subject").value.trim();
- if(!subject){alert("Enter a subject first.");return}
- document.getElementById("kc-live-result").textContent=cls+" • "+subject+" — No live class link configured yet.";
-};
-window.kcSaveVideo=function(){
- const title=document.getElementById("kc-video-title").value.trim();
- const url=document.getElementById("kc-video-url").value.trim();
- if(!title||!url){alert("Enter title and URL.");return}
- try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol)){alert("Enter a valid web URL.");return}}catch(e){alert("Enter a valid web URL.");return}
- const list=getData("videos");list.push({title,url});
- if(!putData("videos",list)){alert("Could not save.");return}
- kcListVideos();
-};
-function kcListVideos(){
- const el=document.getElementById("kc-video-list");if(!el)return;
- el.innerHTML=getData("videos").map(v=>`<div class="kc-row"><b>${escapeText(v.title)}</b><a style="color:#55e5ff" href="${escapeAttr(v.url)}" target="_blank" rel="noopener">Open Link</a></div>`).join("")||"No lecture links added yet.";
-}
-window.kcSaveHomework=function(){
- const cls=document.getElementById("kc-hw-class").value.trim();
- const subject=document.getElementById("kc-hw-subject").value.trim();
- const details=document.getElementById("kc-hw-details").value.trim();
- if(!cls||!subject||!details){alert("Fill all homework fields.");return}
- const list=getData("homework");list.push({cls,subject,details});
- if(!putData("homework",list)){alert("Could not save.");return}
- kcListHomework();
-};
-function kcListHomework(){
- const el=document.getElementById("kc-hw-list");if(!el)return;
- el.innerHTML=getData("homework").map(h=>`<div class="kc-row"><div><b>${escapeText(h.cls)} • ${escapeText(h.subject)}</b><p>${escapeText(h.details)}</p></div></div>`).join("")||"No homework added yet.";
-}
-window.kcSaveDoubt=function(){
- const cls=document.getElementById("kc-doubt-class").value.trim();
- const subject=document.getElementById("kc-doubt-subject").value.trim();
- const question=document.getElementById("kc-doubt-text").value.trim();
- if(!cls||!subject||!question){alert("Fill all fields.");return}
- const list=getData("doubts");list.push({cls,subject,question});
- const ok=putData("doubts",list);
- document.getElementById("kc-doubt-result").textContent=ok?"Question saved on this device. It has not been sent to a teacher.":"Could not save question.";
-};
-function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escapeAttr(s){return escapeText(s)}
-})();
-</script>
-<!-- END KRAIZEN CLASSROOM MODULE -->
-
-<!-- KRAIZEN STUDENT PORTAL -->
-<style>
-.ks-wrap{margin:35px 0;color:#f4f6ff;font-family:Arial,sans-serif}
-.ks-wrap *{box-sizing:border-box}
-.ks-hero{padding:23px;border-radius:18px;background:linear-gradient(120deg,#172b4b,#29203e);border:1px solid #ffffff20}
-.ks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-top:17px}
-.ks-card,.ks-panel{background:#131d32;border:1px solid #ffffff20;border-radius:14px;padding:17px}
-.ks-card{cursor:pointer}
-.ks-card:hover{border-color:#55e5ff}
-.ks-card h3{margin:9px 0}
-.ks-card p{font-size:12px;color:#aeb9d0}
-.ks-icon{font-size:27px}
-.ks-btn{background:linear-gradient(100deg,#55e5ff,#a78bfa);color:#07111e;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
-.ks-secondary{background:#26334e;color:white;border:1px solid #ffffff25}
-.ks-wrap input,.ks-wrap select,.ks-wrap textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090f20;color:white;border:1px solid #35425c;border-radius:9px}
-.ks-wrap label{font-size:12px;color:#aeb9d0}
-.ks-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;flex-wrap:wrap}
-.ks-row:last-child{border:0}
-.ks-muted{color:#aeb9d0;font-size:12px}
-.ks-tag{font-size:10px;color:#55e5ff;border:1px solid #55e5ff66;padding:5px 9px;border-radius:20px}
-.ks-stat{font-size:25px;font-weight:bold;color:#55e5ff}
-.ks-bar{height:9px;background:#293550;border-radius:10px;overflow:hidden;margin-top:8px}
-.ks-fill{height:100%;background:linear-gradient(90deg,#55e5ff,#a78bfa)}
-#ks-output{margin-top:18px}
-</style>
-
-<section class="ks-wrap" id="kraizen-student-portal">
-
-<div class="ks-hero">
- <span class="ks-tag">KRAIZEN UNIVERSITY</span>
- <h2 style="font-size:27px;margin:12px 0">🎓 Student Portal</h2>
- <p class="ks-muted">Your learning journey, progress and academic activities in one place.</p>
- <div class="ks-stat" id="ks-welcome">Welcome, Student!</div>
- <p class="ks-muted">Manage your learning dashboard.</p>
-</div>
-
-<div class="ks-grid">
- <div class="ks-card" onclick="ksOpen('profile')"><div class="ks-icon">👤</div><h3>My Profile</h3><p>Student information</p></div>
- <div class="ks-card" onclick="ksOpen('courses')"><div class="ks-icon">📚</div><h3>My Courses</h3><p>Learning enrolments</p></div>
- <div class="ks-card" onclick="ksOpen('attendance')"><div class="ks-icon">📅</div><h3>Attendance</h3><p>Daily attendance record</p></div>
- <div class="ks-card" onclick="ksOpen('homework')"><div class="ks-icon">📝</div><h3>Homework</h3><p>Assignment tracker</p></div>
- <div class="ks-card" onclick="ksOpen('tests')"><div class="ks-icon">🎯</div><h3>Test Results</h3><p>Marks and assessments</p></div>
- <div class="ks-card" onclick="ksOpen('progress')"><div class="ks-icon">📈</div><h3>My Progress</h3><p>Learning performance</p></div>
- <div class="ks-card" onclick="ksOpen('certificates')"><div class="ks-icon">🏆</div><h3>Certificates</h3><p>Achievement section</p></div>
- <div class="ks-card" onclick="ksOpen('timetable')"><div class="ks-icon">🕒</div><h3>My Timetable</h3><p>Daily class schedule</p></div>
- <div class="ks-card" onclick="ksOpen('parent')"><div class="ks-icon">👨‍👩‍👧</div><h3>Parent View</h3><p>Learning summary</p></div>
-</div>
-
-<div class="ks-panel" id="ks-output">
- <h3>Welcome to your Student Portal</h3>
- <p class="ks-muted">Select any section above to get started.</p>
-</div>
-
-</section>
-
-<script>
-(function(){
-const root=document.getElementById("kraizen-student-portal");
-if(!root)return;
-const output=document.getElementById("ks-output");
-const KEY="kraizen_student_portal_v1";
-
-function load(){
- try{return JSON.parse(localStorage.getItem(KEY))||{profile:{name:"Student",className:"Class 11",board:"RBSE"},courses:[],attendance:[],homework:[],tests:[],completed:[]}}
- catch(e){return {profile:{name:"Student",className:"Class 11",board:"RBSE"},courses:[],attendance:[],homework:[],tests:[],completed:[]}}
-}
-function save(data){
- try{localStorage.setItem(KEY,JSON.stringify(data));return true}
- catch(e){alert("Could not save on this device.");return false}
-}
-function safe(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function field(label,id,placeholder,type="text"){
  return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;
 }
-function listRows(items,fn){
- return items.map((x,i)=>`<div class="ks-row"><div><b>${safe(x.title||x.subject||x.name)}</b><p class="ks-muted">${safe(x.detail||x.date||x.status||"")}</p></div><span class="ks-tag">${safe(x.status||"Saved")}</span></div>`).join("")||'<p class="ks-muted">No records added yet.</p>';
+function rows(arr){
+ return arr.map(x=>`<div class="row"><div><b>${esc(x.title||x.name||x.subject||x.student)}</b><div class="muted">${esc(x.detail||x.date||"")}</div></div><span class="badge">${esc(x.status||"Saved")}</span></div>`).join("")||'<p class="muted">No records added yet.</p>';
 }
-function section(title,html){
- output.innerHTML=`<h3>${title}</h3>${html}`;
- output.scrollIntoView({behavior:"smooth",block:"nearest"});
+function output(id,title,html){
+ const el=document.getElementById(id);
+ el.innerHTML=`<h3>${title}</h3>${html}`;
+ el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-window.ksOpen=function(name){
- const d=load();
- if(name==="profile"){
- section("👤 My Student Profile",`
- <form onsubmit="ksSaveProfile(event)">
- ${field("Student Display Name","ks-name","Enter a display name")}
- <label>Class</label><select id="ks-class"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option selected>Class 11</option><option>Class 12</option><option>College</option></select>
- <label>Board</label><select id="ks-board"><option>RBSE</option><option>CBSE</option><option>ICSE</option><option>NIOS</option><option>Other</option></select>
- <button class="ks-btn" type="submit">Save Profile</button>
- </form>
- <div class="ks-panel"><b>Current Profile</b><p>${safe(d.profile.name)}</p><p class="ks-muted">${safe(d.profile.className)} • ${safe(d.profile.board)}</p></div>
- <p class="ks-muted">Use a display name. Do not enter your home address, phone number or other sensitive details here.</p>`);
+
+/* Student Portal */
+function studentPage(page){
+ const d=db(),o="student-output";
+ if(page==="profile")output(o,"👤 Student Profile",`
+ <form onsubmit="saveStudentProfile(event)">
+ ${field("Display Name","sp-name","Student name")}
+ <label>Class</label><select id="sp-class">${classes.map(c=>`<option ${c===d.student.cls?"selected":""}>${c}</option>`).join("")}</select>
+ <label>Board</label><select id="sp-board">${boards.map(b=>`<option ${b===d.student.board?"selected":""}>${b}</option>`).join("")}</select>
+ <button class="btn btn-primary">Save Profile</button></form>
+ <p class="muted">Current: ${esc(d.student.name)} • ${esc(d.student.cls)} • ${esc(d.student.board)}</p>`);
+ if(page==="courses")output(o,"📚 My Courses",`
+ ${field("Course name","sp-course","Example: Accountancy")}
+ <button class="btn btn-primary" onclick="studentAddCourse()">Add Course</button>
+ <div class="panel">${rows(d.courses)}</div>`);
+ if(page==="attendance")output(o,"📅 My Attendance",`
+ ${field("Subject","sp-att","Example: Accounts")}
+ <label>Status</label><select id="sp-att-status"><option>Present</option><option>Absent</option><option>Leave</option></select>
+ <button class="btn btn-primary" onclick="studentAttendance()">Save Record</button>
+ <div class="panel">${rows(d.attendance)}</div>
+ <p class="muted">Personal demo record, not verified school attendance.</p>`);
+ if(page==="homework")output(o,"📝 Homework Tracker",`
+ ${field("Subject","sp-hsub","Subject")}
+ ${field("Assignment","sp-htitle","Homework title")}
+ <label>Status</label><select id="sp-hstatus"><option>Pending</option><option>Completed</option></select>
+ <button class="btn btn-primary" onclick="studentHomework()">Save Homework</button>
+ <div class="panel">${rows(d.homework)}</div>`);
+ if(page==="tests")output(o,"🎯 Test Results",`
+ ${field("Test name","sp-tname","Chapter test")}
+ ${field("Marks obtained","sp-obt","Obtained marks","number")}
+ ${field("Total marks","sp-total","Total marks","number")}
+ <button class="btn btn-primary" onclick="studentTest()">Save Result</button>
+ <div class="panel">${d.tests.map(t=>`<div class="row"><b>${esc(t.title)}</b><span class="badge">${t.obtained}/${t.total} (${t.percent}%)</span></div>`).join("")||"No results yet."}</div>`);
+ if(page==="progress"){
+ const avg=d.tests.length?Math.round(d.tests.reduce((s,t)=>s+t.percent,0)/d.tests.length):0;
+ output(o,"📈 My Progress",`<div class="grid">
+ <div class="card"><p class="muted">Courses</p><div class="stat">${d.courses.length}</div></div>
+ <div class="card"><p class="muted">Tests</p><div class="stat">${d.tests.length}</div></div>
+ <div class="card"><p class="muted">Test Average</p><div class="stat">${avg}%</div></div>
+ <div class="card"><p class="muted">Attendance Entries</p><div class="stat">${d.attendance.length}</div></div>
+ </div><div class="panel"><b>Test Average</b><div class="bar"><span style="width:${avg}%"></span></div>${avg}%</div>`);
  }
- if(name==="courses"){
- section("📚 My Courses",`
- <label>Course Name</label><input id="ks-course" placeholder="Example: Accountancy">
- <button class="ks-btn" onclick="ksAdd('courses','ks-course')">Add Course</button>
- <div class="ks-panel">${listRows(d.courses)}</div>`);
- }
- if(name==="attendance"){
- section("📅 Attendance Tracker",`
- <label>Class / Subject</label><input id="ks-att-subject" placeholder="Example: Accountancy">
- <label>Attendance</label><select id="ks-att-status"><option>Present</option><option>Absent</option><option>Leave</option></select>
- <button class="ks-btn" onclick="ksAttendance()">Save Attendance</button>
- <div class="ks-panel">${listRows(d.attendance)}</div>
- <p class="ks-muted">This is a personal demo record, not verified school attendance.</p>`);
- }
- if(name==="homework"){
- section("📝 Homework Tracker",`
- <label>Subject</label><input id="ks-hw-subject" placeholder="Subject">
- <label>Homework</label><input id="ks-hw-title" placeholder="Assignment title">
- <label>Status</label><select id="ks-hw-status"><option>Pending</option><option>Completed</option></select>
- <button class="ks-btn" onclick="ksHomework()">Save Homework</button>
- <div class="ks-panel">${listRows(d.homework)}</div>`);
- }
- if(name==="tests"){
- section("🎯 Test Results",`
- <label>Test Name</label><input id="ks-test-name" placeholder="Example: Chapter 1 Test">
- <label>Marks Obtained</label><input id="ks-obtained" type="number" min="0" placeholder="Obtained marks">
- <label>Total Marks</label><input id="ks-total" type="number" min="1" placeholder="Total marks">
- <button class="ks-btn" onclick="ksTest()">Save Result</button>
- <div class="ks-panel">${d.tests.map(t=>`<div class="ks-row"><b>${safe(t.title)}</b><span class="ks-tag">${t.obtained}/${t.total} (${t.percent}%)</span></div>`).join("")||"No test results yet."}</div>`);
- }
- if(name==="progress"){
- const total=d.tests.length;
- const avg=total?Math.round(d.tests.reduce((a,t)=>a+t.percent,0)/total):0;
- const done=d.homework.filter(h=>h.status==="Completed").length;
- const attendance=d.attendance.length;
- section("📈 My Learning Progress",`
- <div class="ks-grid">
- <div class="ks-card"><div class="ks-muted">Tests</div><div class="ks-stat">${total}</div></div>
- <div class="ks-card"><div class="ks-muted">Average Score</div><div class="ks-stat">${avg}%</div></div>
- <div class="ks-card"><div class="ks-muted">Homework Done</div><div class="ks-stat">${done}</div></div>
- <div class="ks-card"><div class="ks-muted">Attendance Records</div><div class="ks-stat">${attendance}</div></div>
- </div>
- <div class="ks-panel"><b>Test Average</b><div class="ks-bar"><div class="ks-fill" style="width:${avg}%"></div></div><p class="ks-muted">${avg}% average across your saved demo test results.</p></div>
- <p class="ks-muted">Progress is calculated from records saved in this browser only.</p>`);
- }
- if(name==="certificates"){
- section("🏆 Certificates",`
- <div class="ks-panel"><h3>Achievement Centre</h3><p>Certificates will appear here when a recognised course or assessment provider issues them.</p><span class="ks-tag">Coming Soon</span></div>
- <p class="ks-muted">This demo does not generate official qualifications or certificates.</p>`);
- }
- if(name==="timetable"){
- const times=[["3:00–3:45 PM","Period 1"],["3:45–4:30 PM","Period 2"],["4:30–4:45 PM","Break"],["4:45–5:30 PM","Period 3"],["5:30–6:15 PM","Period 4"],["6:15–6:40 PM","Doubt Class"],["6:40–7:00 PM","Daily Test"]];
- section("🕒 My Daily Timetable",times.map(t=>`<div class="ks-row"><b>${t[0]}</b><span class="ks-tag">${t[1]}</span></div>`).join("")+"<p class='ks-muted'>Sample timetable • Monday to Saturday. Sunday: weekly revision and test.</p>");
- }
- if(name==="parent"){
- section("👨‍👩‍👧 Parent Progress View",`
- <div class="ks-panel"><h3>Learning Summary</h3><p><b>Student:</b> ${safe(d.profile.name)}</p><p><b>Class:</b> ${safe(d.profile.className)}</p><p><b>Board:</b> ${safe(d.profile.board)}</p><p><b>Tests recorded:</b> ${d.tests.length}</p><p><b>Homework completed:</b> ${d.homework.filter(h=>h.status==="Completed").length}</p><p><b>Attendance entries:</b> ${d.attendance.length}</p></div>
- <p class="ks-muted">This summary is visible only on this browser. It is not shared with a parent or teacher.</p>`);
- }
-};
-window.ksSaveProfile=function(e){
- e.preventDefault();
- const d=load();
- d.profile={name:document.getElementById("ks-name").value.trim()||"Student",className:document.getElementById("ks-class").value,board:document.getElementById("ks-board").value};
- if(save(d)){document.getElementById("ks-welcome").textContent="Welcome, "+d.profile.name+"!";ksOpen("profile");}
-};
-window.ksAdd=function(key,id){
- const val=document.getElementById(id).value.trim();
- if(!val){alert("Enter a course name.");return}
- const d=load();d[key].push({title:val,status:"Added"});
- if(save(d))ksOpen("courses");
-};
-window.ksAttendance=function(){
- const subject=document.getElementById("ks-att-subject").value.trim();
- if(!subject){alert("Enter a subject.");return}
- const d=load();d.attendance.push({subject,status:document.getElementById("ks-att-status").value,date:new Date().toLocaleDateString()});
- if(save(d))ksOpen("attendance");
-};
-window.ksHomework=function(){
- const subject=document.getElementById("ks-hw-subject").value.trim();
- const title=document.getElementById("ks-hw-title").value.trim();
- if(!subject||!title){alert("Fill in subject and homework.");return}
- const d=load();d.homework.push({subject,title,status:document.getElementById("ks-hw-status").value});
- if(save(d))ksOpen("homework");
-};
-window.ksTest=function(){
- const title=document.getElementById("ks-test-name").value.trim();
- const obtained=Number(document.getElementById("ks-obtained").value);
- const total=Number(document.getElementById("ks-total").value);
- if(!title||!Number.isFinite(obtained)||!Number.isFinite(total)||total<=0||obtained<0||obtained>total){alert("Enter a valid test name and marks.");return}
- const d=load();d.tests.push({title,obtained,total,percent:Math.round(obtained/total*100)});
- if(save(d))ksOpen("tests");
-};
-document.getElementById("ks-welcome").textContent="Welcome, "+load().profile.name+"!";
-})();
-</script>
-<!-- END KRAIZEN STUDENT PORTAL -->
-</body>
-</html>
+ if(page==="certificates")output(o,"🏅 Certificates",`<div class="panel"><h3>Achievement Centre</h3><p class="muted">Certificates will appear only when issued by a recognised course or assessment provider. This demo does not create official qualifications.</p><span class="badge">Coming Soon</span></div>`);
+ if(page==="parent")output(o,"👨‍👩‍👧 Parent View",`<div class="panel"><p>Student: ${esc(d.student.name)}</p><p>Class: ${esc(d.student.cls)}</p><p>Board: ${esc(d.student.board)}</p><p>Courses: ${d.courses.length}</p><p>Tests: ${d.tests.length}</p><p>Homework records: ${d.homework.length}</p><p>Attendance entries: ${d.attendance.length}</p></div><p class="muted">Visible only on this browser. Not shared with a parent or teacher.</p>`);
+}
+function saveStudentProfile(e){
+ e.preventDefault();const d=db();
+ d.student={name:document.getElementById("sp-name").value.trim()||"Student",cls:document.getElementById("sp-class").value,board:document.getElementById("sp-board").value};
+ if(save(d))studentPage("profile");
+}
+function studentAddCourse(){
+ const v=document.getElementById("sp-course").value.trim();if(!v)return alert("Enter a course name.");
+ const d=db();d.courses.push({title:v,status:"Added"});if(save(d))studentPage("courses");
+}
+function studentAttendance(){
+ const v=document.get
