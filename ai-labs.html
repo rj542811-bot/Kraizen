@@ -274,5 +274,177 @@ async function copyText(outputId,statusId){
 }
 renderTools();
 </script>
+
+<!-- KRAIZEN AI WEBSITE PLANNER -->
+<section id="kraizen-website-planner" style="max-width:1100px;margin:45px auto;padding:20px;color:#f5f7ff;font-family:Arial,sans-serif">
+<style>
+#kraizen-website-planner .kw-panel{background:linear-gradient(145deg,#192b49,#10182b);border:1px solid #3b5276;border-radius:20px;padding:24px}
+#kraizen-website-planner .kw-label{display:block;margin:17px 0 8px;color:#d4e2f5;font-size:14px}
+#kraizen-website-planner .kw-field{width:100%;padding:14px;border-radius:10px;border:1px solid #354968;background:#081426;color:white;font-size:15px;box-sizing:border-box}
+#kraizen-website-planner .kw-btn{padding:13px 18px;border:0;border-radius:10px;background:linear-gradient(100deg,#238ee9,#7958e9);color:white;font-weight:bold;cursor:pointer;margin:12px 8px 0 0}
+#kraizen-website-planner .kw-secondary{background:#263b5b}
+#kraizen-website-planner .kw-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081426;border:1px solid #354968;border-radius:12px;padding:18px;min-height:150px;color:#dceaff;line-height:1.8;margin-top:15px;font-size:14px}
+#kraizen-website-planner .kw-note{color:#aab8ce;font-size:12px;line-height:1.7}
+</style>
+
+<div class="kw-panel">
+ <div style="color:#61caff;font-size:11px;letter-spacing:4px;font-weight:bold">KRAIZEN ORIGINAL TOOL 03</div>
+ <h2 style="font-size:29px;margin:14px 0">✦ AI Website Planner</h2>
+ <p class="kw-note">Plan your website pages, features, layout and development roadmap.</p>
+
+ <label class="kw-label" for="kw-name">Website / Project Name</label>
+ <input class="kw-field" id="kw-name" placeholder="Example: KRAIZEN University">
+
+ <label class="kw-label" for="kw-type">Website Type</label>
+ <select class="kw-field" id="kw-type">
+  <option>Education Platform</option>
+  <option>Business Website</option>
+  <option>E-commerce Store</option>
+  <option>AI Tools Platform</option>
+  <option>Portfolio Website</option>
+  <option>Blog / News Website</option>
+  <option>Agency Website</option>
+  <option>Community Platform</option>
+  <option>Other</option>
+ </select>
+
+ <label class="kw-label" for="kw-audience">Target Audience</label>
+ <input class="kw-field" id="kw-audience" placeholder="Example: Students, businesses, customers">
+
+ <label class="kw-label" for="kw-purpose">Main Purpose</label>
+ <textarea class="kw-field" id="kw-purpose" rows="3" placeholder="What should your website help people do?"></textarea>
+
+ <label class="kw-label" for="kw-pages">Required Pages (optional)</label>
+ <input class="kw-field" id="kw-pages" placeholder="Home, About, Courses, Contact">
+
+ <label class="kw-label" for="kw-theme">Preferred Design</label>
+ <select class="kw-field" id="kw-theme">
+  <option>Premium Futuristic Dark</option>
+  <option>Minimal Modern</option>
+  <option>Luxury Black and Gold</option>
+  <option>Clean Light Design</option>
+  <option>Colourful Creative</option>
+ </select>
+
+ <label class="kw-label" for="kw-features">Special Features (optional)</label>
+ <textarea class="kw-field" id="kw-features" rows="3" placeholder="Example: Login, dashboard, search, AI chatbot, tests..."></textarea>
+
+ <button class="kw-btn" onclick="kraizenGenerateWebsite()">Generate Website Plan ✦</button>
+ <button class="kw-btn kw-secondary" onclick="kraizenClearWebsite()">Clear</button>
+
+ <h3 style="margin-top:28px">Your Website Blueprint</h3>
+ <div class="kw-output" id="kw-result">Your website blueprint will appear here.</div>
+
+ <button class="kw-btn" onclick="kraizenCopyWebsite()">Copy Website Plan</button>
+ <div class="kw-note" id="kw-status">Ready to plan your website.</div>
+</div>
+</section>
+
+<script>
+(function(){
+let websitePlan="";
+
+window.kraizenGenerateWebsite=function(){
+ const name=document.getElementById("kw-name").value.trim();
+ const type=document.getElementById("kw-type").value;
+ const audience=document.getElementById("kw-audience").value.trim();
+ const purpose=document.getElementById("kw-purpose").value.trim();
+ const pages=document.getElementById("kw-pages").value.trim();
+ const theme=document.getElementById("kw-theme").value;
+ const features=document.getElementById("kw-features").value.trim();
+
+ if(!name||!purpose){
+  alert("Enter your website name and main purpose first.");
+  return;
+ }
+
+ const defaultPages={
+  "Education Platform":"Home, Courses, Classes, Subjects, Student Dashboard, Study Resources, About, Contact",
+  "Business Website":"Home, About, Services, Projects, Pricing, FAQ, Contact",
+  "E-commerce Store":"Home, Shop, Categories, Product Details, Cart, Orders, Contact",
+  "AI Tools Platform":"Home, AI Tools, Categories, Tool Details, About, Contact",
+  "Portfolio Website":"Home, About Me, Skills, Portfolio, Projects, Contact",
+  "Blog / News Website":"Home, Articles, Categories, Article Details, About, Contact",
+  "Agency Website":"Home, Services, Portfolio, About, Process, Contact",
+  "Community Platform":"Home, Community, Discussions, Resources, Profile, Contact",
+  "Other":"Home, About, Main Services, Features, FAQ, Contact"
+ };
+
+ websitePlan=
+ "KRAIZEN WEBSITE BLUEPRINT\n"+
+ "================================\n\n"+
+ "1. PROJECT OVERVIEW\n"+
+ "Website Name: "+name+"\n"+
+ "Website Type: "+type+"\n"+
+ "Target Audience: "+(audience||"To be researched")+"\n"+
+ "Main Purpose: "+purpose+"\n"+
+ "Design Theme: "+theme+"\n\n"+
+ "2. WEBSITE PAGE STRUCTURE\n"+
+ (pages||defaultPages[type])+"\n\n"+
+ "3. HOMEPAGE LAYOUT\n"+
+ "- Header: Brand logo and navigation\n"+
+ "- Hero Section: Main headline and primary action\n"+
+ "- Introduction: What the website offers\n"+
+ "- Main Services or Categories\n"+
+ "- Featured Content or Products\n"+
+ "- Benefits and Key Features\n"+
+ "- Testimonials: Only genuine customer feedback\n"+
+ "- Footer: Contact details and useful links\n\n"+
+ "4. KEY FEATURES\n"+
+ (features||"Select features after reviewing user needs.")+"\n"+
+ "- Mobile responsive layout\n"+
+ "- Clear navigation\n"+
+ "- Accessible and readable design\n"+
+ "- Basic search-engine-friendly structure\n"+
+ "- Contact and support information\n\n"+
+ "5. DESIGN DIRECTION\n"+
+ "Theme: "+theme+"\n"+
+ "Use consistent typography, spacing, buttons, icons and visual hierarchy. Ensure good readability on mobile screens.\n\n"+
+ "6. TECHNOLOGY SUGGESTIONS\n"+
+ "- HTML, CSS and JavaScript for a simple static website.\n"+
+ "- A suitable backend and database if login, saved data or user accounts are required.\n"+
+ "- Secure authentication and server-side validation for private features.\n"+
+ "- Hosting and domain based on project requirements and budget.\n\n"+
+ "7. DEVELOPMENT ROADMAP\n"+
+ "Step 1: Confirm audience and website goals.\n"+
+ "Step 2: Finalize page structure and content.\n"+
+ "Step 3: Create wireframes and visual design.\n"+
+ "Step 4: Build the responsive frontend.\n"+
+ "Step 5: Add and test required backend features.\n"+
+ "Step 6: Check mobile compatibility and accessibility.\n"+
+ "Step 7: Review security, links and content before launch.\n\n"+
+ "8. BEFORE LAUNCH\n"+
+ "Test all forms, buttons, navigation, mobile screens, page speed and privacy requirements. Use real contact information and accurate content.\n\n"+
+ "IMPORTANT\n"+
+ "This is a browser-based planning template. It does not build, host or publish a website automatically. Technology choices depend on the final requirements.";
+
+ document.getElementById("kw-result").textContent=websitePlan;
+ document.getElementById("kw-status").textContent="Website blueprint generated successfully.";
+};
+
+window.kraizenClearWebsite=function(){
+ ["kw-name","kw-audience","kw-purpose","kw-pages","kw-features"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("kw-type").selectedIndex=0;
+ document.getElementById("kw-theme").selectedIndex=0;
+ document.getElementById("kw-result").textContent="Your website blueprint will appear here.";
+ document.getElementById("kw-status").textContent="Ready for a new website plan.";
+ websitePlan="";
+};
+
+window.kraizenCopyWebsite=async function(){
+ if(!websitePlan){
+  alert("Generate a website plan first.");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(websitePlan);
+  document.getElementById("kw-status").textContent="Website plan copied successfully!";
+ }catch(e){
+  document.getElementById("kw-status").textContent="Automatic copy unavailable. Select and copy the text manually.";
+ }
+};
+})();
+</script>
+<!-- END KRAIZEN AI WEBSITE PLANNER -->
 </body>
 </html>
