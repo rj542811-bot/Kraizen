@@ -3,70 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRAIZEN AI Labs | Innovation Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRAIZEN AI Labs</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#070b17;--panel:#111b30;--line:#293d5c;--blue:#59caff;--purple:#a78bfa;--text:#f5f7ff;--muted:#aab8ce}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:20;background:#091225ed;border-bottom:1px solid #263b58;backdrop-filter:blur(15px);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-weight:900;font-size:21px;letter-spacing:2px;white-space:nowrap}
-.logo span{color:var(--blue)}
-nav{display:flex;gap:20px}
-nav a{color:#d0dcef;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--blue)}
-.hero{min-height:440px;padding:85px 20px 65px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#294775 0%,#101c36 38%,#070b17 78%)}
-.eyebrow{color:var(--blue);font-size:11px;letter-spacing:4px;font-weight:bold}
-.hero h1{font-size:clamp(38px,8vw,72px);line-height:1.12;margin:22px 0;background:linear-gradient(90deg,#fff,#66caff,#b69aff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:16px;line-height:1.8}
-.btn{border:0;border-radius:10px;padding:13px 19px;background:linear-gradient(100deg,#238ee9,#7958e9);color:white;font-weight:bold;cursor:pointer}
-.btn:hover{filter:brightness(1.15)}
-.btn.secondary{background:#1b2b47;border:1px solid #3a5275}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.container{max-width:1150px;margin:auto;padding:30px 20px 75px}
-.section{padding:24px 0 15px;scroll-margin-top:90px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.section-head h2{font-size:27px;margin:0}
-.section-head p{color:var(--muted);font-size:13px;line-height:1.6}
-.search{width:100%;padding:16px 18px;border:1px solid #344968;border-radius:12px;background:#111e34;color:white;font-size:15px;outline:none}
-.search:focus,.field:focus{border-color:var(--blue)}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 24px}
-.filter{padding:10px 15px;border-radius:25px;border:1px solid #344968;background:#111e34;color:#cbd8ec;cursor:pointer}
-.filter.active{background:#23689e;border-color:#65caff;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:17px}
-.card{border:1px solid var(--line);border-radius:17px;padding:21px;background:linear-gradient(145deg,#172640,#0e1729);transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#5bbaff;box-shadow:0 12px 30px #0005}
-.card-icon{font-size:30px;margin-bottom:15px}
-.card-category{font-size:10px;color:var(--blue);letter-spacing:1.5px;font-weight:bold}
-.card h3{font-size:18px;margin:10px 0}
-.card p{font-size:13px;line-height:1.65;color:var(--muted);min-height:62px}
-.card .btn{width:100%;margin-top:8px}
-.empty{display:none;text-align:center;color:var(--muted);padding:30px}
-.studio{margin-top:45px;border:1px solid #3b5276;border-radius:20px;padding:26px;background:radial-gradient(ellipse at top right,#253b63,#111b30 65%)}
-.studio h2{font-size:29px;margin:12px 0}
-.studio-desc{color:var(--muted);font-size:13px;line-height:1.7}
-.field-label{display:block;font-size:13px;color:#d6e1f2;margin:18px 0 8px}
-.field{width:100%;padding:14px;border:1px solid #344968;border-radius:10px;background:#091426;color:white;font:inherit;outline:none}
-textarea.field{min-height:115px;resize:vertical}
-.output{min-height:125px;white-space:pre-wrap;overflow-wrap:anywhere;background:#091426;border:1px solid #344968;border-radius:12px;padding:17px;color:#d9e8ff;font-size:13px;line-height:1.7;margin-top:13px}
-.status{font-size:12px;color:#9fb4d0;line-height:1.6;margin-top:12px}
-.about{margin-top:38px;padding:25px;border:1px solid var(--line);border-radius:18px;background:#101a2d}
-.about p{font-size:13px;color:var(--muted);line-height:1.8}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #293d5c;color:#9eacc3;font-size:12px}
-footer strong{color:#eaf4ff;letter-spacing:2px}
-@media(max-width:650px){
- header{padding:14px 4%;flex-wrap:wrap}
- .logo{font-size:17px}
- nav{gap:13px}
- nav a{font-size:11px}
- .hero{padding:65px 18px 55px;min-height:auto}
- .hero p{font-size:14px}
- .container{padding:20px 16px 55px}
- .section-head h2{font-size:23px}
- .studio{padding:19px}
- .studio h2{font-size:25px}
-}
+body{margin:0;background:#070c19;color:#f5f7ff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0c1428;padding:17px 5%;border-bottom:1px solid #304260;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span{color:#62caff}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#dce8f8;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:75px 20px;background:radial-gradient(ellipse at top,#294b78,#101b35 55%,#070c19)}
+.tag{font-size:11px;letter-spacing:4px;color:#62caff;font-weight:bold}
+.hero h1{font-size:clamp(38px,8vw,70px);line-height:1.12;background:linear-gradient(90deg,#fff,#66caff,#b99cff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p{max-width:650px;margin:auto;color:#b5c4d9;line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:25px 18px 70px}
+section{scroll-margin-top:90px;margin:35px 0}
+h2{font-size:27px;margin:10px 0}
+.muted{color:#aebdd2;font-size:13px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#172744,#101a2e);border:1px solid #344b6d;border-radius:19px;padding:24px;margin-top:20px}
+.search,.field{width:100%;padding:15px;border:1px solid #3b5275;border-radius:10px;background:#081426;color:#fff;font-size:15px;outline:none}
+.field:focus,.search:focus{border-color:#65caff}
+textarea.field{resize:vertical;min-height:105px}
+.label{display:block;margin:17px 0 8px;color:#d8e5f5;font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.filter{border:1px solid #3b5275;border-radius:25px;background:#111e34;color:#dce8f8;padding:10px 15px;cursor:pointer}
+.filter.active{background:#23699f;border-color:#65caff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#172744,#101a2e);border:1px solid #344b6d;border-radius:16px;padding:20px}
+.card h3{margin:10px 0}.card p{color:#afbed2;font-size:13px;line-height:1.7;min-height:55px}
+.icon{font-size:28px}.category{color:#62caff;font-size:10px;letter-spacing:2px;font-weight:bold}
+.btn{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(100deg,#238fe9,#7958e9);color:#fff;font-weight:bold;cursor:pointer;margin:12px 7px 0 0}
+.btn.secondary{background:#243957;border:1px solid #435c7e}
+.card .btn{width:100%}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;background:#081426;border:1px solid #3b5275;border-radius:12px;padding:17px;min-height:120px;margin-top:13px;color:#dceaff;font-size:14px}
+.status{font-size:12px;color:#a8c3df;margin-top:12px;line-height:1.7}
+footer{text-align:center;padding:30px;border-top:1px solid #293d5c;color:#aebdd2;font-size:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.logo{font-size:18px}nav{gap:13px}.hero{padding:55px 17px}.panel{padding:18px}h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -76,84 +47,117 @@ footer strong{color:#eaf4ff;letter-spacing:2px}
  <nav>
   <a href="index.html">Home</a>
   <a href="#directory">Directory</a>
-  <a href="#prompt-studio">Prompt Studio</a>
+  <a href="#prompt">Prompt Studio</a>
+  <a href="#planner">Business Planner</a>
  </nav>
 </header>
 
-<section class="hero">
- <div class="eyebrow">THE AI INNOVATION DIVISION</div>
+<div class="hero">
+ <div class="tag">THE AI INNOVATION DIVISION</div>
  <h1>Imagine More.<br>Build Beyond Limits.</h1>
- <p>Discover artificial intelligence tools, explore new technologies and transform your ideas into digital possibilities.</p>
- <div class="hero-actions">
-  <button class="btn" onclick="document.getElementById('directory').scrollIntoView()">Explore AI Tools</button>
-  <button class="btn secondary" onclick="document.getElementById('prompt-studio').scrollIntoView()">Open Prompt Studio</button>
- </div>
-</section>
+ <p>Discover AI tools, transform ideas into professional prompts and organize your business plans with KRAIZEN AI Labs.</p>
+</div>
 
 <main class="container">
 
-<section class="section" id="directory">
- <div class="section-head">
-  <div>
-   <div class="eyebrow">DISCOVER TECHNOLOGY</div>
-   <h2>AI Tools Directory</h2>
-   <p>Explore useful AI and digital tools by category.</p>
-  </div>
- </div>
-
- <input class="search" id="search" placeholder="Search tools, categories or capabilities..." oninput="renderTools()">
+<section id="directory">
+ <div class="tag">DISCOVER TECHNOLOGY</div>
+ <h2>AI Tools Directory</h2>
+ <p class="muted">Explore useful digital and AI tools.</p>
+ <input class="search" id="toolSearch" placeholder="Search AI tools..." oninput="renderTools()">
  <div class="filters" id="filters"></div>
- <div class="grid" id="tools"></div>
- <div class="empty" id="empty">No matching tools found. Try another search.</div>
+ <div class="grid" id="toolGrid"></div>
+ <p class="muted" id="noTools" style="display:none">No matching tools found.</p>
 </section>
 
-<section class="studio section" id="prompt-studio">
- <div class="eyebrow">KRAIZEN ORIGINAL TOOL</div>
- <h2>✦ AI Prompt Generator</h2>
- <p class="studio-desc">Turn your idea into a structured, professional prompt that you can use with an AI assistant.</p>
+<section id="prompt">
+ <div class="panel">
+  <div class="tag">KRAIZEN ORIGINAL TOOL 01</div>
+  <h2>✦ AI Prompt Generator</h2>
+  <p class="muted">Turn your ideas into structured professional prompts.</p>
 
- <label class="field-label" for="category">Choose your category</label>
- <select class="field" id="category">
-  <option>Business & Entrepreneurship</option>
-  <option>Website Development</option>
-  <option>Logo & Graphic Design</option>
-  <option>Video & Script Creation</option>
-  <option>Study & Education</option>
-  <option>Marketing & Social Media</option>
-  <option>Coding & Software</option>
-  <option>Research & Analysis</option>
- </select>
+  <label class="label" for="pCategory">Prompt Category</label>
+  <select class="field" id="pCategory">
+   <option>Business & Entrepreneurship</option>
+   <option>Website Development</option>
+   <option>Logo & Graphic Design</option>
+   <option>Video & Script Creation</option>
+   <option>Study & Education</option>
+   <option>Marketing & Social Media</option>
+   <option>Coding & Software</option>
+   <option>Research & Analysis</option>
+  </select>
 
- <label class="field-label" for="goal">What do you want to create?</label>
- <textarea class="field" id="goal" placeholder="Example: Create a premium website for my business..."></textarea>
+  <label class="label" for="pGoal">What do you want to create?</label>
+  <textarea class="field" id="pGoal" placeholder="Describe your idea..."></textarea>
 
- <label class="field-label" for="audience">Target audience (optional)</label>
- <input class="field" id="audience" placeholder="Example: Students, customers, small businesses...">
+  <label class="label" for="pAudience">Target audience (optional)</label>
+  <input class="field" id="pAudience" placeholder="Students, customers, businesses...">
 
- <label class="field-label" for="style">Preferred style (optional)</label>
- <input class="field" id="style" placeholder="Example: Premium, modern, professional...">
+  <label class="label" for="pStyle">Preferred style (optional)</label>
+  <input class="field" id="pStyle" placeholder="Premium, modern, professional...">
 
- <div class="hero-actions" style="justify-content:flex-start">
   <button class="btn" onclick="generatePrompt()">Generate Prompt ✦</button>
   <button class="btn secondary" onclick="clearPrompt()">Clear</button>
- </div>
 
- <h3 style="margin-top:27px">Your Generated Prompt</h3>
- <div class="output" id="result">Your prompt will appear here.</div>
-
- <div class="hero-actions" style="justify-content:flex-start">
-  <button class="btn" onclick="copyPrompt()">Copy Prompt</button>
-  <button class="btn secondary" onclick="openChat()">Open ChatGPT ↗</button>
+  <h3>Your Generated Prompt</h3>
+  <div class="output" id="pOutput">Your prompt will appear here.</div>
+  <button class="btn" onclick="copyText('pOutput','pStatus')">Copy Prompt</button>
+  <div class="status" id="pStatus">Ready.</div>
  </div>
- <div class="status" id="status">Ready to create. This tool generates prompts locally in your browser.</div>
 </section>
 
-<section class="about" id="about">
- <div class="eyebrow">OUR VISION</div>
- <h2>KRAIZEN AI Labs</h2>
- <p>KRAIZEN AI Labs is an innovation hub for discovering AI tools and creating better digital workflows.</p>
- <p><strong>Our mission:</strong> Create • Innovate • Inspire — India to the World.</p>
- <p>External tools are provided through their official websites. Their availability, pricing and features may change. The Prompt Generator creates text prompts; it does not itself run an AI model.</p>
+<section id="planner">
+ <div class="panel">
+  <div class="tag">KRAIZEN ORIGINAL TOOL 02</div>
+  <h2>✦ AI Business Planner</h2>
+  <p class="muted">Organize your business idea into a practical starting plan.</p>
+
+  <label class="label" for="bName">Business Idea / Name</label>
+  <input class="field" id="bName" placeholder="Example: KRAIZEN AI Agency">
+
+  <label class="label" for="bCategory">Business Category</label>
+  <select class="field" id="bCategory">
+   <option>Technology & AI</option>
+   <option>Online Business</option>
+   <option>Education</option>
+   <option>Clothing & Fashion</option>
+   <option>Food & Beverage</option>
+   <option>Digital Services Agency</option>
+   <option>Retail & Shop</option>
+   <option>Other</option>
+  </select>
+
+  <label class="label" for="bLocation">Target Location</label>
+  <input class="field" id="bLocation" placeholder="India / Worldwide">
+
+  <label class="label" for="bBudget">Starting Budget (optional)</label>
+  <input class="field" id="bBudget" placeholder="Example: ₹5,000">
+
+  <label class="label" for="bCustomers">Target Customers</label>
+  <input class="field" id="bCustomers" placeholder="Students, small businesses...">
+
+  <label class="label" for="bDescription">Describe Your Business Idea</label>
+  <textarea class="field" id="bDescription" placeholder="What will your business sell or provide?"></textarea>
+
+  <button class="btn" onclick="generatePlan()">Generate Business Plan ✦</button>
+  <button class="btn secondary" onclick="clearPlan()">Clear</button>
+
+  <h3>Your Business Plan</h3>
+  <div class="output" id="bOutput">Your business plan will appear here.</div>
+  <button class="btn" onclick="copyText('bOutput','bStatus')">Copy Business Plan</button>
+  <div class="status" id="bStatus">Ready.</div>
+ </div>
+</section>
+
+<section>
+ <div class="panel">
+  <div class="tag">OUR VISION</div>
+  <h2>KRAIZEN AI Labs</h2>
+  <p class="muted">Create • Innovate • Inspire</p>
+  <p class="muted">India to the World.</p>
+  <p class="muted">These browser-based tools create text outputs. They do not connect to a live AI model, verify market prices, or conduct live market research.</p>
+ </div>
 </section>
 
 </main>
@@ -166,258 +170,109 @@ footer strong{color:#eaf4ff;letter-spacing:2px}
 
 <script>
 const categories=["All","Chat AI","Research","Website","Image & Design","Video","Coding","Automation","Business"];
-
-const data=[
- {n:"ChatGPT",c:"Chat AI",i:"✦",d:"Ask questions, explore ideas and work with an AI assistant.",u:"https://chatgpt.com/"},
- {n:"Google Gemini",c:"Chat AI",i:"✧",d:"Explore Google's AI assistant and creative capabilities.",u:"https://gemini.google.com/"},
- {n:"Claude",c:"Chat AI",i:"◈",d:"AI assistance for writing, reasoning and analysis.",u:"https://claude.ai/"},
- {n:"Perplexity",c:"Research",i:"⌕",d:"Explore research answers with links to online sources.",u:"https://www.perplexity.ai/"},
- {n:"NotebookLM",c:"Research",i:"▤",d:"Organize and study information from your own sources.",u:"https://notebooklm.google.com/"},
- {n:"Google Sites",c:"Website",i:"▣",d:"Create simple websites using a visual website editor.",u:"https://sites.google.com/"},
- {n:"Canva",c:"Image & Design",i:"◉",d:"Create graphics, presentations and visual designs.",u:"https://www.canva.com/"},
- {n:"Adobe Firefly",c:"Image & Design",i:"✺",d:"Explore AI-assisted creative image and design features.",u:"https://firefly.adobe.com/"},
- {n:"Microsoft Designer",c:"Image & Design",i:"◇",d:"Create visual content using AI-assisted design tools.",u:"https://designer.microsoft.com/"},
- {n:"CapCut",c:"Video",i:"▶",d:"Edit videos and explore creative video features.",u:"https://www.capcut.com/"},
- {n:"Runway",c:"Video",i:"▻",d:"Explore AI-powered video creation and editing.",u:"https://runwayml.com/"},
- {n:"GitHub",c:"Coding",i:"⌘",d:"Host code, manage projects and collaborate on software.",u:"https://github.com/"},
- {n:"Replit",c:"Coding",i:"</>",d:"Build and experiment with code in an online workspace.",u:"https://replit.com/"},
- {n:"n8n",c:"Automation",i:"⚙",d:"Design workflows connecting apps and online services.",u:"https://n8n.io/"},
- {n:"Zapier",c:"Automation",i:"⟳",d:"Connect applications and automate repetitive workflows.",u:"https://zapier.com/"},
- {n:"HubSpot",c:"Business",i:"▦",d:"Explore customer relationship and marketing tools.",u:"https://www.hubspot.com/"},
- {n:"Shopify",c:"Business",i:"◇",d:"Explore online store and e-commerce management tools.",u:"https://www.shopify.com/"}
+const tools=[
+ ["ChatGPT","Chat AI","✦","AI assistant for questions, writing and ideas.","https://chatgpt.com/"],
+ ["Gemini","Chat AI","✧","Google AI assistant and creative tools.","https://gemini.google.com/"],
+ ["Claude","Chat AI","◈","AI assistant for writing and analysis.","https://claude.ai/"],
+ ["Perplexity","Research","⌕","Research answers with linked sources.","https://www.perplexity.ai/"],
+ ["NotebookLM","Research","▤","Study and organize your own sources.","https://notebooklm.google.com/"],
+ ["Google Sites","Website","▣","Create simple websites.","https://sites.google.com/"],
+ ["Canva","Image & Design","◉","Create graphics and presentations.","https://www.canva.com/"],
+ ["Adobe Firefly","Image & Design","✺","AI-assisted creative design tools.","https://firefly.adobe.com/"],
+ ["CapCut","Video","▶","Video editing and creative tools.","https://www.capcut.com/"],
+ ["Runway","Video","▻","AI video creation tools.","https://runwayml.com/"],
+ ["GitHub","Coding","⌘","Host and manage software projects.","https://github.com/"],
+ ["Replit","Coding","</>","Online coding workspace.","https://replit.com/"],
+ ["n8n","Automation","⚙","Build connected workflows.","https://n8n.io/"],
+ ["Zapier","Automation","⟳","Connect apps and automate workflows.","https://zapier.com/"],
+ ["HubSpot","Business","▦","Customer relationship and marketing tools.","https://www.hubspot.com/"],
+ ["Shopify","Business","◇","Online store and commerce platform.","https://www.shopify.com/"]
 ];
-
-let selectedCategory="All";
-let generated="";
+let active="All";
 
 function renderTools(){
- const query=document.getElementById("search").value.toLowerCase();
+ const q=document.getElementById("toolSearch").value.toLowerCase();
  document.getElementById("filters").innerHTML=categories.map(c=>
-  `<button class="filter ${c===selectedCategory?"active":""}" onclick="selectCategory('${c}')">${c}</button>`
+  `<button class="filter ${c===active?"active":""}" onclick="setCategory('${c}')">${c}</button>`
  ).join("");
-
- const matches=data.filter(t=>
-  (selectedCategory==="All"||t.c===selectedCategory)&&
-  (t.n.toLowerCase().includes(query)||t.c.toLowerCase().includes(query)||t.d.toLowerCase().includes(query))
- );
-
- document.getElementById("tools").innerHTML=matches.map(t=>
-  `<article class="card">
-   <div class="card-icon">${t.i}</div>
-   <div class="card-category">${t.c.toUpperCase()}</div>
-   <h3>${t.n}</h3>
-   <p>${t.d}</p>
-   <button class="btn" onclick="window.open('${t.u}','_blank','noopener')">Visit Official Website ↗</button>
-  </article>`
+ const found=tools.filter(t=>(active==="All"||t[1]===active)&&t.join(" ").toLowerCase().includes(q));
+ document.getElementById("toolGrid").innerHTML=found.map(t=>
+  `<article class="card"><div class="icon">${t[2]}</div><div class="category">${t[1].toUpperCase()}</div><h3>${t[0]}</h3><p>${t[3]}</p><button class="btn" onclick="window.open('${t[4]}','_blank','noopener')">Visit Official Website ↗</button></article>`
  ).join("");
-
- document.getElementById("empty").style.display=matches.length?"none":"block";
+ document.getElementById("noTools").style.display=found.length?"none":"block";
 }
+function setCategory(c){active=c;renderTools();}
 
-function selectCategory(category){
- selectedCategory=category;
- renderTools();
-}
-
+let promptText="";
 function generatePrompt(){
- const category=document.getElementById("category").value;
- const goal=document.getElementById("goal").value.trim();
- const audience=document.getElementById("audience").value.trim();
- const style=document.getElementById("style").value.trim();
-
- if(!goal){
-  alert("Please describe your idea first.");
-  document.getElementById("goal").focus();
-  return;
- }
-
- generated=
+ const goal=document.getElementById("pGoal").value.trim();
+ if(!goal){alert("Please describe your idea first.");return;}
+ const category=document.getElementById("pCategory").value;
+ const audience=document.getElementById("pAudience").value.trim()||"Identify a suitable target audience.";
+ const style=document.getElementById("pStyle").value.trim()||"Modern, clear and professional.";
+ promptText=
  "Act as an expert in "+category+".\n\n"+
  "PROJECT GOAL:\n"+goal+"\n\n"+
- "TARGET AUDIENCE:\n"+(audience||"Identify a suitable audience.")+"\n\n"+
- "PREFERRED STYLE:\n"+(style||"Modern, clear and professional.")+"\n\n"+
- "INSTRUCTIONS:\n"+
- "1. Understand the goal and intended result.\n"+
- "2. Create a practical, detailed solution.\n"+
- "3. Organize the response into clear sections.\n"+
- "4. Explain the important steps and requirements.\n"+
- "5. Mention assumptions, risks and limitations.\n"+
- "6. Do not invent facts or claim actions you have not performed.\n"+
- "7. Ask for essential missing information when needed.\n\n"+
- "Provide a useful, high-quality final result.";
-
- document.getElementById("result").textContent=generated;
- document.getElementById("status").textContent="Prompt generated successfully. Copy it and use it with your preferred AI assistant.";
+ "TARGET AUDIENCE:\n"+audience+"\n\n"+
+ "PREFERRED STYLE:\n"+style+"\n\n"+
+ "TASK:\n1. Understand the project objective.\n2. Create a practical detailed solution.\n3. Organize the response into clear sections.\n4. Explain the steps and requirements.\n5. Identify assumptions, risks and limitations.\n6. Do not invent facts or claim unperformed actions.\n7. Ask for essential missing information.\n\nDeliver a useful professional result.";
+ document.getElementById("pOutput").textContent=promptText;
+ document.getElementById("pStatus").textContent="Prompt generated.";
 }
-
 function clearPrompt(){
- document.getElementById("category").selectedIndex=0;
- document.getElementById("goal").value="";
- document.getElementById("audience").value="";
- document.getElementById("style").value="";
- document.getElementById("result").textContent="Your prompt will appear here.";
- document.getElementById("status").textContent="Ready to create a new prompt.";
- generated="";
+ ["pGoal","pAudience","pStyle"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("pOutput").textContent="Your prompt will appear here.";
+ document.getElementById("pStatus").textContent="Ready.";
+ promptText="";
 }
 
-async function copyPrompt(){
- if(!generated){
-  alert("Generate a prompt first.");
-  return;
- }
+let planText="";
+function generatePlan(){
+ const name=document.getElementById("bName").value.trim();
+ const description=document.getElementById("bDescription").value.trim();
+ if(!name||!description){alert("Enter your business idea and description.");return;}
+ const category=document.getElementById("bCategory").value;
+ const location=document.getElementById("bLocation").value.trim()||"Not specified";
+ const budget=document.getElementById("bBudget").value.trim()||"Not specified";
+ const customers=document.getElementById("bCustomers").value.trim()||"To be researched";
+
+ planText=
+ "KRAIZEN BUSINESS PLAN\n"+
+ "==============================\n\n"+
+ "1. BUSINESS OVERVIEW\n"+
+ "Name / Idea: "+name+"\nCategory: "+category+"\nLocation: "+location+"\nBudget: "+budget+"\nDescription: "+description+"\n\n"+
+ "2. TARGET CUSTOMERS\n"+customers+"\n\n"+
+ "3. CUSTOMER PROBLEM\nIdentify the problem customers face. Interview potential customers and confirm that they need this product or service.\n\n"+
+ "4. PRODUCTS AND SERVICES\nStart with one clear product or service. Describe its features, benefits, delivery method and customer support.\n\n"+
+ "5. BUSINESS MODEL\nDecide how customers will discover the offer, place orders, receive the service and make payments. Test a simple model before expanding.\n\n"+
+ "6. MARKETING STRATEGY\n- Define your brand message.\n- Prepare a sample or demonstration.\n- Select suitable marketing channels.\n- Collect genuine customer feedback.\n- Improve the offer based on results.\n\n"+
+ "7. STARTUP COST PLAN\nBudget provided: "+budget+"\nEstimate setup, tools, production, delivery, marketing and ongoing costs using real quotations. No verified market prices have been supplied.\n\n"+
+ "8. REVENUE PLAN\nList possible revenue sources, pricing assumptions and recurring costs. Validate willingness to pay before forecasting sales. Profit is not guaranteed.\n\n"+
+ "9. ACTION PLAN\nStep 1: Research customers and competitors.\nStep 2: Validate the problem.\nStep 3: Build a small sample or prototype.\nStep 4: Calculate costs.\nStep 5: Test the offer on a small scale.\nStep 6: Collect feedback and improve.\nStep 7: Expand only after validation.\n\n"+
+ "10. RISKS AND CHECKS\nReview quality, competition, privacy, refunds, delivery, taxes and applicable rules. Obtain appropriate adult guidance and approval before contracts, payments or formal business commitments.\n\n"+
+ "IMPORTANT: This is a starter planning template, not live AI research, verified financial advice or a guarantee of business success.";
+
+ document.getElementById("bOutput").textContent=planText;
+ document.getElementById("bStatus").textContent="Business plan generated. Verify costs and assumptions before acting.";
+}
+function clearPlan(){
+ ["bName","bLocation","bBudget","bCustomers","bDescription"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("bCategory").selectedIndex=0;
+ document.getElementById("bOutput").textContent="Your business plan will appear here.";
+ document.getElementById("bStatus").textContent="Ready.";
+ planText="";
+}
+async function copyText(outputId,statusId){
+ const text=document.getElementById(outputId).textContent;
+ if(!text||text.includes("will appear here")){alert("Generate the content first.");return;}
  try{
-  await navigator.clipboard.writeText(generated);
-  document.getElementById("status").textContent="Prompt copied successfully!";
+  await navigator.clipboard.writeText(text);
+  document.getElementById(statusId).textContent="Copied successfully!";
  }catch(e){
-  document.getElementById("status").textContent="Automatic copy unavailable. Select the prompt and copy it manually.";
+  document.getElementById(statusId).textContent="Copy unavailable. Select the text and copy manually.";
  }
 }
-
-function openChat(){
- if(!generated){
-  alert("Generate a prompt first.");
-  return;
- }
- window.open("https://chatgpt.com/","_blank","noopener");
-}
-
 renderTools();
 </script>
-
-<!-- KRAIZEN AI BUSINESS PLANNER -->
-<section id="kraizen-business-planner" style="max-width:1050px;margin:45px auto;padding:25px 20px;color:#f5f7ff;font-family:Arial,sans-serif">
-<style>
-#kraizen-business-planner .kb-panel{background:linear-gradient(145deg,#192b49,#10182b);border:1px solid #3b5276;border-radius:20px;padding:24px}
-#kraizen-business-planner .kb-label{display:block;margin:17px 0 8px;color:#d4e2f5;font-size:14px}
-#kraizen-business-planner .kb-field{width:100%;padding:14px;border-radius:10px;border:1px solid #354968;background:#081426;color:white;font-size:15px;box-sizing:border-box}
-#kraizen-business-planner .kb-btn{padding:13px 19px;border:0;border-radius:10px;background:linear-gradient(100deg,#238ee9,#7958e9);color:white;font-weight:bold;cursor:pointer;margin:14px 8px 0 0}
-#kraizen-business-planner .kb-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081426;border:1px solid #354968;border-radius:12px;padding:18px;min-height:150px;color:#dceaff;line-height:1.8;margin-top:15px;font-size:14px}
-#kraizen-business-planner .kb-note{color:#aab8ce;font-size:12px;line-height:1.7}
-</style>
-
-<div class="kb-panel">
- <div style="color:#61caff;font-size:11px;letter-spacing:4px;font-weight:bold">KRAIZEN ORIGINAL AI TOOL</div>
- <h2 style="font-size:29px;margin:14px 0">✦ AI Business Planner</h2>
- <p class="kb-note">Turn your business idea into a structured starting plan.</p>
-
- <label class="kb-label" for="kb-name">Business Idea / Name</label>
- <input class="kb-field" id="kb-name" placeholder="Example: Online clothing store">
-
- <label class="kb-label" for="kb-type">Business Category</label>
- <select class="kb-field" id="kb-type">
-  <option>Online Business</option>
-  <option>Education</option>
-  <option>Technology & AI</option>
-  <option>Clothing & Fashion</option>
-  <option>Food & Beverage</option>
-  <option>Digital Services Agency</option>
-  <option>Retail & Shop</option>
-  <option>Other</option>
- </select>
-
- <label class="kb-label" for="kb-location">Target Location</label>
- <input class="kb-field" id="kb-location" placeholder="Example: India or Worldwide">
-
- <label class="kb-label" for="kb-budget">Available Starting Budget (optional)</label>
- <input class="kb-field" id="kb-budget" placeholder="Example: ₹5,000">
-
- <label class="kb-label" for="kb-customer">Target Customers</label>
- <input class="kb-field" id="kb-customer" placeholder="Example: Students, small businesses...">
-
- <label class="kb-label" for="kb-description">Describe Your Business Idea</label>
- <textarea class="kb-field" id="kb-description" rows="4" placeholder="What will your business sell or provide?"></textarea>
-
- <button class="kb-btn" onclick="kraizenBuildPlan()">Generate Business Plan ✦</button>
- <button class="kb-btn" style="background:#263b5b" onclick="kraizenClearPlan()">Clear</button>
-
- <h3 style="margin-top:28px">Your Business Plan</h3>
- <div class="kb-output" id="kb-result">Your business plan will appear here.</div>
-
- <button class="kb-btn" onclick="kraizenCopyPlan()">Copy Business Plan</button>
- <div class="kb-note" id="kb-status">Browser-based planner. No paid API required.</div>
-</div>
-</section>
-
-<script>
-(function(){
-let kraizenPlan="";
-
-window.kraizenBuildPlan=function(){
- const name=document.getElementById("kb-name").value.trim();
- const type=document.getElementById("kb-type").value;
- const location=document.getElementById("kb-location").value.trim();
- const budget=document.getElementById("kb-budget").value.trim();
- const customers=document.getElementById("kb-customer").value.trim();
- const description=document.getElementById("kb-description").value.trim();
-
- if(!name||!description){
-  alert("Please enter your business idea and description.");
-  return;
- }
-
- kraizenPlan=
- "KRAIZEN BUSINESS PLAN\n"+
- "========================\n\n"+
- "1. BUSINESS OVERVIEW\n"+
- "Business: "+name+"\n"+
- "Category: "+type+"\n"+
- "Target Location: "+(location||"Not specified")+"\n"+
- "Available Budget: "+(budget||"Not specified")+"\n"+
- "Business Idea: "+description+"\n\n"+
- "2. TARGET CUSTOMERS\n"+
- (customers||"Identify and validate suitable customer groups.")+"\n\n"+
- "3. PRODUCTS AND SERVICES\n"+
- "List the main products or services that solve the customer's problem. Start with a small, manageable offer and validate demand before expanding.\n\n"+
- "4. BUSINESS MODEL\n"+
- "Explain how the business will deliver value, reach customers, receive orders and earn revenue. Select a suitable model based on the product and customer needs.\n\n"+
- "5. MARKETING STRATEGY\n"+
- "- Define the main customer problem.\n"+
- "- Create a clear brand message.\n"+
- "- Prepare sample work or a product demonstration.\n"+
- "- Use suitable online and offline channels.\n"+
- "- Collect genuine feedback and improve the offer.\n\n"+
- "6. STARTUP COST PLAN\n"+
- "Available budget: "+(budget||"Not specified")+"\n"+
- "Prepare separate estimates for setup, tools, production, delivery, marketing and operating costs. Get real quotations before spending. No verified market prices have been supplied, so exact costs and profit are not assumed.\n\n"+
- "7. REVENUE PLAN\n"+
- "Identify what customers will pay for, how pricing will be tested and what ongoing costs must be covered. Do not assume sales or guaranteed profit.\n\n"+
- "8. ACTION PLAN\n"+
- "Step 1: Research customer needs and competitors.\n"+
- "Step 2: Talk to potential customers and validate demand.\n"+
- "Step 3: Prepare a small prototype or sample service.\n"+
- "Step 4: Calculate costs using real quotations.\n"+
- "Step 5: Test the offer on a small scale.\n"+
- "Step 6: Review feedback and improve.\n"+
- "Step 7: Expand only when the model is working.\n\n"+
- "9. RISKS AND CHECKS\n"+
- "Check product quality, customer demand, competition, privacy, delivery, refunds, taxes and applicable laws. Obtain appropriate adult guidance and approval for contracts, payments or formal business activities.\n\n"+
- "10. NEXT DECISION\n"+
- "Validate the idea with real customers before making major financial commitments.\n\n"+
- "IMPORTANT: This is an initial planning template, not live market research, professional financial advice or a guarantee of business success.";
-
- document.getElementById("kb-result").textContent=kraizenPlan;
- document.getElementById("kb-status").textContent="Business plan generated. Review assumptions and verify real costs before making decisions.";
-};
-
-window.kraizenClearPlan=function(){
- ["kb-name","kb-location","kb-budget","kb-customer","kb-description"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("kb-type").selectedIndex=0;
- document.getElementById("kb-result").textContent="Your business plan will appear here.";
- document.getElementById("kb-status").textContent="Ready for a new business plan.";
- kraizenPlan="";
-};
-
-window.kraizenCopyPlan=async function(){
- if(!kraizenPlan){alert("Generate a business plan first.");return;}
- try{
-  await navigator.clipboard.writeText(kraizenPlan);
-  document.getElementById("kb-status").textContent="Business plan copied successfully!";
- }catch(e){
-  document.getElementById("kb-status").textContent="Automatic copy unavailable. Select the plan and copy it manually.";
- }
-};
-})();
-</script>
-<!-- END KRAIZEN AI BUSINESS PLANNER -->
 </body>
 </html>
