@@ -6,133 +6,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KRAIZEN AI Labs</title>
 <style>
-:root{--bg:#080d1b;--panel:#111a2d;--line:#263652;--blue:#54baff;--purple:#9b7bff;--text:#f4f7ff;--muted:#a5b2c9}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#233b69 0%,#0b1428 40%,#070b16 78%);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263652;background:#080e1dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}
-nav a{color:#c8d5ec;text-decoration:none;margin-left:18px;font-size:13px}
-.hero{text-align:center;padding:75px 18px 45px}
-.tag{color:var(--blue);letter-spacing:4px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(36px,7vw,65px);margin:17px 0;background:linear-gradient(90deg,#fff,#7dcaff,#b19aff);background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.7}
-.actions{margin-top:27px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;padding:13px 20px;background:linear-gradient(100deg,#258eea,#7658e8);color:white;font-weight:bold;cursor:pointer}
-.btn.secondary{background:#17243b;border:1px solid #344765}
+body{margin:0;background:#080d1b;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#0c1425;border-bottom:1px solid #263956;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;letter-spacing:2px;font-size:21px}.logo span{color:#55c8ff}
+nav{display:flex;gap:18px}nav a{color:#cbd8ec;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:65px 20px 40px;background:radial-gradient(ellipse at top,#243b68,#080d1b 75%)}
+.tag{font-size:11px;letter-spacing:4px;color:#62caff;font-weight:bold}
+h1{font-size:clamp(36px,7vw,65px);margin:18px 0;background:linear-gradient(90deg,#fff,#69caff,#a78bfa);background-clip:text;color:transparent}
+.hero p{color:#aab8ce;line-height:1.7;max-width:650px;margin:auto}
 .container{max-width:1150px;margin:auto;padding:25px 20px 70px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0}
-.section-head h2{margin:0;font-size:23px}
-.section-head p{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#15223a,#0d1526);border:1px solid var(--line);border-radius:17px;padding:22px;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#5b9cde;box-shadow:0 12px 35px #0005}
-.symbol{font-size:30px;margin-bottom:16px}
-.card h3{margin:0 0 9px;font-size:18px}
-.card p{font-size:13px;line-height:1.6;color:var(--muted);min-height:42px}
-.card button{margin-top:12px;width:100%}
-.badge{font-size:10px;color:#8dcaff;background:#193653;padding:5px 9px;border-radius:20px;display:inline-block}
-.builder{margin-top:45px;background:linear-gradient(135deg,#14213a,#11162c);border:1px solid #354768;border-radius:20px;padding:24px}
-textarea,input,select{width:100%;padding:13px;border:1px solid #344765;border-radius:10px;background:#091326;color:white;margin:8px 0 14px;font:inherit}
-textarea{min-height:110px;resize:vertical}
-label{font-size:13px;color:#cbd7ec}
-.output{white-space:pre-wrap;background:#091326;padding:15px;border-radius:10px;color:#c7dcf7;line-height:1.6;min-height:55px;font-size:13px}
-.notice{font-size:12px;color:#9fadc4;line-height:1.6;margin-top:15px}
-footer{text-align:center;padding:28px;color:#8190aa;border-top:1px solid #263652;font-size:12px}
-@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:8px;font-size:11px}.hero{padding-top:55px}}
+h2{font-size:24px}
+.search{width:100%;padding:16px;background:#101d32;border:1px solid #304665;border-radius:12px;color:white;font-size:15px;margin:12px 0 20px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filter{padding:10px 14px;border:1px solid #344765;border-radius:25px;background:#111d32;color:#cbd8ec;cursor:pointer}
+.filter.active{background:#2366a0;border-color:#5ac6ff;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
+.card{padding:21px;border:1px solid #293c59;border-radius:16px;background:linear-gradient(145deg,#15233b,#0d1628);transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#5dbfff}
+.icon{font-size:30px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:18px}
+.card p{color:#aab8ce;font-size:13px;line-height:1.6;min-height:60px}
+.category{font-size:10px;color:#7bd1ff;letter-spacing:1px}
+.card button,.primary{border:0;border-radius:9px;padding:11px 15px;background:linear-gradient(100deg,#258fe9,#7657e7);color:white;font-weight:bold;cursor:pointer}
+.card button{width:100%;margin-top:10px}
+.panel{margin-top:42px;padding:25px;border:1px solid #334967;border-radius:18px;background:#101a2e}
+.panel p{color:#aab8ce;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:30px;border-top:1px solid #293c59;color:#9aaac3;font-size:12px}
+.empty{display:none;text-align:center;padding:30px;color:#aab8ce}
+@media(max-width:600px){header{padding:16px 5%}nav{gap:9px}nav a{font-size:11px}.hero{padding-top:50px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">KRAIZEN <span>AI LABS</span></div>
- <nav><a href="index.html">Home</a><a href="#tools">AI Tools</a><a href="#studio">Prompt Studio</a></nav>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="#directory">Directory</a>
+  <a href="#about">About</a>
+ </nav>
 </header>
 
 <section class="hero">
  <div class="tag">THE AI INNOVATION DIVISION</div>
- <h1>Build Beyond Limits.</h1>
- <p>Explore artificial intelligence, create digital experiences, research ideas and build smarter workflows with KRAIZEN AI Labs.</p>
- <div class="actions">
-  <button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore AI Tools</button>
-  <button class="btn secondary" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Open Prompt Studio</button>
- </div>
+ <h1>Discover. Create. Innovate.</h1>
+ <p>Explore AI tools, discover new technologies and find the right digital assistant for your next idea.</p>
 </section>
 
-<main class="container">
- <div class="section-head" id="tools">
-  <div><h2>AI Innovation Hub</h2><p>One destination. Multiple AI capabilities.</p></div>
-  <span class="badge">LABS DIRECTORY</span>
- </div>
- <div class="grid">
-  <div class="card"><div class="symbol">✦</div><h3>AI Chat Assistant</h3><p>Ask questions, understand concepts and generate ideas.</p><button class="btn" onclick="openAI('You are a helpful AI assistant. Help me with: ')">Launch Assistant ↗</button></div>
-  <div class="card"><div class="symbol">⌕</div><h3>AI Research Agent</h3><p>Prepare research plans, compare ideas and organize findings.</p><button class="btn" onclick="useTool('Research Agent')">Open Research Studio</button></div>
-  <div class="card"><div class="symbol">▣</div><h3>AI Website Builder</h3><p>Plan websites, page layouts and website code.</p><button class="btn" onclick="useTool('Website Builder')">Build a Website</button></div>
-  <div class="card"><div class="symbol">◈</div><h3>AI Image & Logo Studio</h3><p>Develop creative concepts, branding directions and image prompts.</p><button class="btn" onclick="useTool('Image and Logo Studio')">Open Design Studio</button></div>
-  <div class="card"><div class="symbol">▶</div><h3>AI Video Studio</h3><p>Plan video scripts, storyboards and production prompts.</p><button class="btn" onclick="useTool('Video Studio')">Create Video Plan</button></div>
-  <div class="card"><div class="symbol">⌘</div><h3>AI Coding Assistant</h3><p>Learn coding and get help understanding or improving code.</p><button class="btn" onclick="useTool('Coding Assistant')">Open Coding Studio</button></div>
-  <div class="card"><div class="symbol">⚙</div><h3>Business Automation</h3><p>Map repetitive tasks and plan approval-based workflows.</p><button class="btn" onclick="useTool('Business Automation')">Design Workflow</button></div>
-  <div class="card"><div class="symbol">▤</div><h3>AI Tools Directory</h3><p>Explore categories of AI tools and decide which tools fit a task.</p><button class="btn" onclick="useTool('AI Tools Directory')">Explore Directory</button></div>
- </div>
+<main class="container" id="directory">
+ <h2>AI Tools Directory</h2>
+ <p style="color:#aab8ce;font-size:13px">Explore tools by category or search for a capability.</p>
+ <input class="search" id="search" placeholder="Search AI tools..." oninput="render()">
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="tools"></div>
+ <div class="empty" id="empty">No tools found. Try another search.</div>
 
- <section class="builder" id="studio">
-  <div class="tag">KRAIZEN CREATIVE WORKSPACE</div>
-  <h2>AI Prompt Studio</h2>
-  <p style="color:var(--muted);font-size:13px">Describe your task. Generate a structured prompt to use with an AI assistant.</p>
-  <label>Choose your workspace</label>
-  <select id="category">
-   <option>General AI Assistant</option>
-   <option>Research Agent</option>
-   <option>Website Builder</option>
-   <option>Image and Logo Studio</option>
-   <option>Video Studio</option>
-   <option>Coding Assistant</option>
-   <option>Business Automation</option>
-  </select>
-  <label>Describe what you want to create</label>
-  <textarea id="task" placeholder="Example: Create a premium website for my business..."></textarea>
-  <button class="btn" onclick="generate()">Generate Prompt</button>
-  <div class="section-head"><h2 style="font-size:17px">Your AI Prompt</h2></div>
-  <div class="output" id="result">Your generated prompt will appear here.</div>
-  <div class="actions" style="justify-content:flex-start">
-   <button class="btn secondary" onclick="copyPrompt()">Copy Prompt</button>
-   <button class="btn" onclick="sendPrompt()">Continue with ChatGPT ↗</button>
-  </div>
-  <p class="notice">Note: Prompt Studio creates prompts in your browser. It does not itself run an AI model or connect to external AI services.</p>
+ <section class="panel" id="about">
+  <div class="tag">KRAIZEN KNOWLEDGE HUB</div>
+  <h2>One AI Innovation Ecosystem</h2>
+  <p>KRAIZEN AI Labs is a directory and workspace for exploring artificial intelligence. Tool availability, pricing and features can change. Always check the official provider website before using a service.</p>
+  <p><b>Our mission:</b> Make AI easier to discover, understand and use responsibly.</p>
+  <p>Some tools open external services. A few KRAIZEN sections are prototypes and do not yet have live AI connections.</p>
  </section>
 </main>
+
 <footer>
- <div style="font-weight:bold;letter-spacing:2px;color:#d8e7ff">KRAIZEN AI LABS</div>
+ <b>KRAIZEN AI LABS</b>
  <p>Create • Innovate • Inspire</p>
- India to the World · A KRAIZEN Division
+ India to the World
 </footer>
 
 <script>
-let currentPrompt="";
-function useTool(name){
- document.getElementById("category").value=name;
- document.getElementById("studio").scrollIntoView({behavior:"smooth"});
- document.getElementById("task").focus();
+const categories=[
+"All","Chat AI","Research","Website","Image & Design","Video","Coding","Automation","Business"
+];
+
+const data=[
+{n:"Chat Assistant",c:"Chat AI",i:"✦",d:"Ask questions, explain concepts and brainstorm ideas.",u:"https://chatgpt.com/"},
+{n:"Google Gemini",c:"Chat AI",i:"✧",d:"Explore Google's AI assistant and multimodal capabilities.",u:"https://gemini.google.com/"},
+{n:"Claude",c:"Chat AI",i:"◈",d:"Work with an AI assistant for writing and analysis.",u:"https://claude.ai/"},
+{n:"Perplexity",c:"Research",i:"⌕",d:"Explore web-based answers and source-linked research.",u:"https://www.perplexity.ai/"},
+{n:"NotebookLM",c:"Research",i:"▤",d:"Study and organize information from your own sources.",u:"https://notebooklm.google.com/"},
+{n:"Google Sites",c:"Website",i:"▣",d:"Create simple websites using a visual editor.",u:"https://sites.google.com/"},
+{n:"Canva",c:"Image & Design",i:"◉",d:"Create presentations, posters, graphics and designs.",u:"https://www.canva.com/"},
+{n:"Adobe Firefly",c:"Image & Design",i:"✺",d:"Explore AI-assisted image and creative design tools.",u:"https://firefly.adobe.com/"},
+{n:"Microsoft Designer",c:"Image & Design",i:"◇",d:"Create visual designs with AI-assisted features.",u:"https://designer.microsoft.com/"},
+{n:"CapCut",c:"Video",i:"▶",d:"Edit videos and explore creative editing features.",u:"https://www.capcut.com/"},
+{n:"Runway",c:"Video",i:"▻",d:"Explore AI-powered video creation and editing.",u:"https://runwayml.com/"},
+{n:"GitHub",c:"Coding",i:"⌘",d:"Host code, manage projects and collaborate on software.",u:"https://github.com/"},
+{n:"Replit",c:"Coding",i:"</>",d:"Build and experiment with code in an online workspace.",u:"https://replit.com/"},
+{n:"n8n",c:"Automation",i:"⚙",d:"Design workflows connecting apps and services.",u:"https://n8n.io/"},
+{n:"Zapier",c:"Automation",i:"⟳",d:"Connect apps and automate repetitive workflows.",u:"https://zapier.com/"},
+{n:"HubSpot",c:"Business",i:"▦",d:"Explore customer relationship and marketing tools.",u:"https://www.hubspot.com/"},
+{n:"Shopify",c:"Business",i:"◇",d:"Explore online store and e-commerce management.",u:"https://www.shopify.com/"}
+];
+
+let selected="All";
+
+function renderFilters(){
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="filter ${c===selected?"active":""}" onclick="choose('${c}')">${c}</button>`
+ ).join("");
 }
-function generate(){
- const category=document.getElementById("category").value;
- const task=document.getElementById("task").value.trim();
- if(!task){alert("Please describe your task first.");return;}
- currentPrompt="Act as a professional "+category+" for KRAIZEN AI Labs.\n\nTASK:\n"+task+"\n\nINSTRUCTIONS:\n1. Understand the goal.\n2. Ask for missing essential details if needed.\n3. Give a clear step-by-step solution.\n4. Explain limitations and assumptions.\n5. Do not invent facts or claim actions you have not performed.\n6. Present the final result in a useful format.";
- document.getElementById("result").textContent=currentPrompt;
+
+function choose(c){
+ selected=c;
+ render();
 }
-async function copyPrompt(){
- if(!currentPrompt){alert("Generate a prompt first.");return;}
- try{await navigator.clipboard.writeText(currentPrompt);alert("Prompt copied!");}
- catch(e){alert("Copy not available in this browser. Select and copy the prompt manually.");}
+
+function render(){
+ renderFilters();
+ const q=document.getElementById("search").value.toLowerCase();
+ const items=data.filter(t=>
+ (selected==="All"||t.c===selected)&&
+ (t.n.toLowerCase().includes(q)||t.c.toLowerCase().includes(q)||t.d.toLowerCase().includes(q))
+ );
+ document.getElementById("tools").innerHTML=items.map(t=>
+ `<article class="card">
+ <div class="icon">${t.i}</div>
+ <div class="category">${t.c.toUpperCase()}</div>
+ <h3>${t.n}</h3>
+ <p>${t.d}</p>
+ <button onclick="window.open('${t.u}','_blank','noopener')">Visit Official Website ↗</button>
+ </article>`
+ ).join("");
+ document.getElementById("empty").style.display=items.length?"none":"block";
 }
-function sendPrompt(){
- if(!currentPrompt){alert("Generate a prompt first.");return;}
- window.open("https://chatgpt.com/","_blank");
-}
-function openAI(prefix){
- document.getElementById("category").value="General AI Assistant";
- document.getElementById("task").value=prefix;
- document.getElementById("studio").scrollIntoView({behavior:"smooth"});
-}
+
+render();
 </script>
 </body>
 </html>
