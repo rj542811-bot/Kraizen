@@ -1,290 +1,646 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08091b">
-<title>KRAIZEN | Create • Innovate • Inspire</title>
-<meta name="description" content="KRAIZEN — Education, AI, technology, creativity, careers and worldwide opportunities.">
+<meta name="theme-color" content="#05091b">
+<meta name="description" content="KRAIZEN — Create, Innovate, Inspire. Education, AI, Creativity, Technology and Global Opportunities.">
+<title>KRAIZEN — The Future, Reimagined</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
---bg:#08091b;--panel:#11152d;--line:#292f50;
---text:#f5f6ff;--muted:#aab2cf;--cyan:#65e5ef;
---purple:#a78bfa;--gold:#e9cb82;
+  --bg:#05091b;
+  --bg2:#09132c;
+  --panel:#0b1733;
+  --panel2:#102047;
+  --blue:#2864ff;
+  --electric:#438cff;
+  --cyan:#45e4ff;
+  --gold:#d7b65d;
+  --gold2:#f4dfa0;
+  --white:#f5f8ff;
+  --muted:#a4b1ce;
+  --line:rgba(120,165,255,.17);
+  --glow:0 0 35px rgba(40,100,255,.22);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-margin:0;background:
-radial-gradient(ellipse at 10% 0%,#28204c,transparent 35%),
-radial-gradient(ellipse at 95% 25%,#153b4b,transparent 32%),var(--bg);
-color:var(--text);font-family:Arial,sans-serif;line-height:1.6
+  background:
+    radial-gradient(ellipse at 80% 5%,rgba(35,91,220,.19),transparent 35%),
+    radial-gradient(ellipse at 5% 45%,rgba(35,175,255,.09),transparent 35%),
+    var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-.container{width:min(1160px,92%);margin:auto}
+button{font:inherit}
+.container{width:min(1160px,91%);margin:auto}
+.gold{color:var(--gold2)}
+.blue-text{
+  background:linear-gradient(100deg,#fff 5%,#7ebaff 45%,#42e2ff 85%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.eyebrow{
+  color:var(--cyan);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:800;
+}
+.section{padding:100px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.section-head h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,5vw,48px);
+  margin:13px 0;
+  letter-spacing:-1.5px;
+}
+.section-head p{color:var(--muted);line-height:1.8}
+.gold-line{
+  width:64px;height:2px;margin:18px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* NAVIGATION */
 header{
-position:sticky;top:0;z-index:10;
-background:#08091bf2;backdrop-filter:blur(15px);
-border-bottom:1px solid var(--line)
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,9,27,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(215,182,93,.22);
 }
 .nav{
-min-height:72px;display:flex;align-items:center;
-justify-content:space-between;gap:18px;flex-wrap:wrap
+  min-height:78px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-.logo{
-font-size:25px;font-weight:900;letter-spacing:3px;
-background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));
-background-clip:text;color:transparent
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#347aff,#0c1d49);
+  border:1px solid rgba(244,223,160,.65);
+  box-shadow:0 0 22px rgba(40,100,255,.35);
+  color:white;font-family:'Space Grotesk';font-weight:800;font-size:20px;
 }
-.navlinks{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:var(--gold)}
-.hero{text-align:center;padding:90px 0 70px}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.08;margin:18px auto;max-width:950px}
-.gradient{
-background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));
-background-clip:text;color:transparent
+.brand-name{
+  font-family:'Space Grotesk';font-size:21px;
+  font-weight:800;letter-spacing:2px;
 }
-.hero p{color:var(--muted);max-width:720px;margin:20px auto;font-size:17px}
+.brand-tag{font-size:9px;color:var(--gold2);letter-spacing:2px;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:#c5d0e8;transition:.25s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{
+  padding:11px 19px;border:1px solid var(--gold);
+  border-radius:9px;color:var(--gold2)!important;
+  background:rgba(215,182,93,.07);
+}
+.menu-btn{
+  display:none;background:transparent;color:white;
+  border:1px solid var(--line);border-radius:9px;
+  width:42px;height:42px;font-size:21px;
+}
+
+/* HERO */
+.hero{position:relative;min-height:680px;display:flex;align-items:center;padding:90px 0 105px}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;
+  align-items:center;gap:45px;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:9px 14px;border:1px solid rgba(69,228,255,.25);
+  background:rgba(30,91,180,.12);border-radius:50px;
+  color:#b9eaff;font-size:11px;letter-spacing:1.4px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(48px,7vw,83px);
+  line-height:1.02;letter-spacing:-4px;
+  margin:25px 0 19px;
+}
+.hero h1 .brand-highlight{
+  display:block;
+  background:linear-gradient(100deg,#fff 0%,#6eafff 40%,#43e5ff 75%,#f1d995 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{
+  color:#b2bfd9;font-size:16px;line-height:1.9;
+  max-width:550px;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
 .btn{
-display:inline-block;padding:12px 20px;border-radius:11px;
-background:linear-gradient(110deg,var(--cyan),var(--purple));
-color:#101326;font-weight:bold;margin:7px;border:0;cursor:pointer
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;padding:15px 22px;border-radius:10px;
+  font-size:13px;font-weight:800;transition:.25s;
 }
-.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
-.section{padding:48px 0}
-.section-title{text-align:center;margin-bottom:28px}
-.section-title h2{font-size:32px;margin:7px}
-.section-title p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
-.card{
-background:linear-gradient(145deg,#191d3a,#101326);
-border:1px solid var(--line);border-radius:18px;padding:22px;
-transition:.2s;display:flex;flex-direction:column
+.btn-primary{
+  color:#071128;
+  background:linear-gradient(110deg,#f4dfa0,#d5ad4e);
+  box-shadow:0 8px 30px rgba(215,182,93,.16);
 }
-.card:hover{transform:translateY(-5px);border-color:#7772bb}
-.icon{font-size:34px}
-.card h3{margin:10px 0 5px}
-.card p{color:var(--muted);font-size:14px;flex:1}
-.card a{color:var(--cyan);font-weight:bold;font-size:13px;margin-top:12px}
-.banner{
-border:1px solid var(--line);border-radius:22px;padding:30px;
-background:linear-gradient(120deg,#191d3b,#101a30,#20203d)
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(215,182,93,.28)}
+.btn-secondary{
+  border:1px solid rgba(91,156,255,.5);
+  color:#dceaff;background:rgba(40,100,255,.1);
 }
-.searchbox{max-width:650px;margin:20px auto}
-input,select{
-width:100%;padding:14px;border-radius:11px;
-background:#0c1022;color:white;border:1px solid var(--line);font-size:15px
+.btn-secondary:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.hero-note{margin-top:30px;color:#8293b5;font-size:11px;letter-spacing:1px}
+
+/* HERO VISUAL */
+.hero-art{
+  min-height:410px;position:relative;
+  display:grid;place-items:center;
 }
-.course{background:#121630;border:1px solid var(--line);padding:18px;border-radius:15px}
-.course small{color:var(--gold)}
-.course h3{margin:8px 0}
-.course p{font-size:13px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:650px){
-.nav{padding:12px 0}
-.navlinks{gap:12px}
-.hero{padding:60px 0 45px}
-.section{padding:35px 0}
+.orbit{
+  width:min(390px,82vw);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(82,157,255,.3);
+  position:absolute;display:grid;place-items:center;
+  box-shadow:0 0 65px rgba(30,100,255,.11),inset 0 0 55px rgba(30,100,255,.08);
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(69,228,255,.2);
+}
+.orbit:before{inset:28px}
+.orbit:after{inset:58px;border-color:rgba(215,182,93,.23)}
+.core{
+  width:170px;height:170px;border-radius:36px;
+  transform:rotate(-12deg);
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#245bcb,#0a1537 70%);
+  border:1px solid rgba(244,223,160,.7);
+  box-shadow:0 0 55px rgba(42,115,255,.45),inset 0 0 35px rgba(69,228,255,.13);
+  position:relative;z-index:2;
+}
+.core span{
+  transform:rotate(12deg);
+  font-family:'Space Grotesk';font-size:68px;font-weight:700;
+  color:#fff;text-shadow:0 0 25px rgba(69,228,255,.8);
+}
+.float-label{
+  position:absolute;padding:12px 15px;border-radius:12px;
+  background:rgba(10,25,58,.85);backdrop-filter:blur(12px);
+  border:1px solid rgba(215,182,93,.38);
+  box-shadow:var(--glow);font-size:11px;color:#dceaff;
+}
+.float-label b{display:block;color:var(--gold2);font-size:13px;margin-bottom:4px}
+.label-one{top:12%;right:0}
+.label-two{bottom:13%;left:0}
+.label-three{bottom:3%;right:10%}
+.spark{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 17px var(--cyan);
+}
+.spark.s1{top:18%;left:20%}
+.spark.s2{right:15%;bottom:28%;background:var(--gold);box-shadow:0 0 15px var(--gold)}
+
+/* TRUST STRIP */
+.trust-strip{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(10,23,51,.58);padding:23px 0;
+}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center}
+.trust-item strong{font-family:'Space Grotesk';font-size:18px;color:var(--gold2)}
+.trust-item span{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+
+/* DIVISIONS */
+.divisions{background:linear-gradient(180deg,transparent,rgba(12,29,67,.32),transparent)}
+.division-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.division-card{
+  position:relative;overflow:hidden;min-height:225px;
+  padding:25px;border-radius:17px;
+  background:linear-gradient(145deg,rgba(17,37,79,.94),rgba(7,16,39,.96));
+  border:1px solid rgba(102,155,255,.2);
+  transition:.3s;
+}
+.division-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 100% 0%,rgba(49,116,255,.18),transparent 55%);
+}
+.division-card:after{
+  content:"";position:absolute;left:25px;right:25px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.65;
+}
+.division-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(69,228,255,.58);
+  box-shadow:0 15px 40px rgba(0,0,0,.24),0 0 25px rgba(40,100,255,.13);
+}
+.division-icon{
+  width:48px;height:48px;border-radius:13px;
+  display:grid;place-items:center;font-size:22px;
+  background:rgba(40,100,255,.15);
+  border:1px solid rgba(69,228,255,.3);
+  margin-bottom:20px;
+}
+.division-card h3{
+  font-family:'Space Grotesk';font-size:20px;margin-bottom:9px;
+  position:relative;z-index:1;
+}
+.division-card p{font-size:12px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
+.card-link{
+  display:inline-flex;gap:8px;margin-top:17px;
+  color:var(--gold2);font-size:11px;font-weight:800;
+  position:relative;z-index:1;
+}
+
+/* VISION */
+.vision-box{
+  position:relative;overflow:hidden;
+  padding:55px;border-radius:24px;
+  border:1px solid rgba(215,182,93,.32);
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(40,100,255,.25),transparent 40%),
+    linear-gradient(125deg,#0c1b40,#08112a);
+}
+.vision-box h2{
+  font-family:'Space Grotesk';font-size:clamp(30px,5vw,46px);
+  max-width:680px;line-height:1.15;margin:15px 0;
+}
+.vision-box p{max-width:700px;color:var(--muted);line-height:1.9;font-size:14px}
+.vision-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.vision-tags span{
+  padding:9px 13px;border-radius:30px;
+  border:1px solid rgba(69,228,255,.22);
+  color:#c4eaff;font-size:11px;background:rgba(40,100,255,.09);
+}
+
+/* EXPERIENCE */
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.experience-card{
+  padding:27px 23px;border-radius:16px;
+  background:rgba(11,23,51,.75);border:1px solid var(--line);
+}
+.experience-card .number{font-family:'Space Grotesk';font-size:30px;color:var(--gold2)}
+.experience-card h3{font-size:16px;margin:12px 0 8px}
+.experience-card p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* CTA */
+.final-cta{text-align:center;padding:90px 20px}
+.final-cta h2{
+  font-family:'Space Grotesk';font-size:clamp(32px,6vw,54px);
+  margin:15px 0;letter-spacing:-1.5px;
+}
+.final-cta p{color:var(--muted);margin:0 auto 27px;max-width:560px;line-height:1.8}
+
+/* FOOTER */
+footer{
+  border-top:1px solid rgba(215,182,93,.24);
+  background:#030716;padding:45px 0 22px;
+}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:32px}
+.footer-brand p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8;max-width:280px}
+.footer-links h4{color:var(--gold2);font-size:12px;letter-spacing:1px;margin-bottom:15px}
+.footer-links a{display:block;font-size:12px;color:var(--muted);margin:10px 0}
+.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:20px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  font-size:10px;color:#71809e;
+}
+.footer-bottom strong{color:var(--gold2);font-weight:600}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .nav-links{gap:14px}
+  .nav-links a{font-size:11px}
+  .hero-grid{gap:15px}
+  .division-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .nav{min-height:68px}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    padding:20px 5%;background:rgba(5,9,27,.98);
+    border-bottom:1px solid rgba(215,182,93,.3);
+    flex-direction:column;align-items:stretch;gap:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-cta{text-align:center;margin-top:12px}
+  .hero{padding:65px 0 70px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-copy{margin:auto;font-size:14px}
+  .hero-actions{justify-content:center}
+  .hero h1{letter-spacing:-2.5px}
+  .hero-art{min-height:340px;margin-top:12px}
+  .orbit{width:290px}
+  .core{width:135px;height:135px}
+  .core span{font-size:54px}
+  .float-label{font-size:9px;padding:9px 11px}
+  .label-one{right:0;top:8%}
+  .label-two{left:0;bottom:12%}
+  .label-three{right:3%;bottom:0}
+  .section{padding:72px 0}
+  .division-grid{grid-template-columns:1fr}
+  .division-card{min-height:190px}
+  .experience-grid{grid-template-columns:1fr}
+  .vision-box{padding:32px 23px}
+  .trust-grid{grid-template-columns:1fr;gap:20px}
+  .footer-top{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="container nav">
-<a class="logo" href="index.html">KRAIZEN</a>
-<nav class="navlinks">
-<a href="#home">Home</a>
-<a href="#divisions">Divisions</a>
-<a href="#courses">Courses</a>
-<a href="dashboard.html">University</a>
-<a href="ai-labs.html">AI Labs</a>
-<a href="careers.html">Careers</a>
-<a href="community.html">Community</a>
-</nav>
-</div>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">K</div>
+      <div>
+        <div class="brand-name">KRAIZEN</div>
+        <div class="brand-tag">CREATE • INNOVATE • INSPIRE</div>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#divisions">Divisions</a>
+      <a href="dashboard.html">University</a>
+      <a href="ai-labs.html">AI Labs</a>
+      <a href="careers.html">Careers</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="dashboard.html">Explore KRAIZEN ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero container" id="home">
-<div class="eyebrow">INDIA TO THE WORLD</div>
-<h1>Create. Innovate.<br><span class="gradient">Inspire.</span></h1>
-<p>
-Welcome to KRAIZEN — a growing digital ecosystem connecting
-education, artificial intelligence, creativity, technology,
-business and career opportunities.
-</p>
-<a class="btn" href="#divisions">Explore KRAIZEN</a>
-<a class="btn alt" href="dashboard.html">Start Learning</a>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-pill"><span class="live-dot"></span> A NEW ERA OF POSSIBILITIES</div>
+      <h1>Think Beyond.<span class="brand-highlight">Build The Future.</span></h1>
+      <p class="hero-copy">
+        Welcome to KRAIZEN — a growing digital ecosystem bringing
+        Education, Artificial Intelligence, Creativity, Technology
+        and Global Opportunities together under one vision.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="dashboard.html">Explore University <span>↗</span></a>
+        <a class="btn btn-secondary" href="#divisions">Discover Our World ↓</a>
+      </div>
+      <div class="hero-note">CREATE • INNOVATE • INSPIRE &nbsp; | &nbsp; INDIA TO THE WORLD</div>
+    </div>
+
+    <div class="hero-art" aria-label="KRAIZEN futuristic brand artwork">
+      <div class="orbit"></div>
+      <div class="core"><span>K</span></div>
+      <div class="float-label label-one"><b>INTELLIGENCE</b>AI & Innovation</div>
+      <div class="float-label label-two"><b>KNOWLEDGE</b>Learning & Growth</div>
+      <div class="float-label label-three"><b>CREATION</b>Ideas into Reality</div>
+      <i class="spark s1"></i>
+      <i class="spark s2"></i>
+    </div>
+  </div>
 </section>
 
-<section class="section container" id="divisions">
-<div class="section-title">
-<div class="eyebrow">OUR ECOSYSTEM</div>
-<h2>Explore Our Divisions</h2>
-<p>One platform. Multiple possibilities.</p>
+<div class="trust-strip">
+  <div class="container trust-grid">
+    <div class="trust-item"><strong>LEARN</strong><span>Knowledge Without Limits</span></div>
+    <div class="trust-item"><strong>CREATE</strong><span>Ideas Into Experiences</span></div>
+    <div class="trust-item"><strong>INNOVATE</strong><span>Build What Comes Next</span></div>
+  </div>
 </div>
 
-<div class="grid">
-<div class="card">
-<div class="icon">🎓</div>
-<h3>KRAIZEN University</h3>
-<p>School learning, subjects, study resources, practice and educational pathways.</p>
-<a href="dashboard.html">Explore University →</a>
-</div>
+<section class="section divisions" id="divisions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE KRAIZEN ECOSYSTEM</div>
+      <h2>One Vision. <span class="blue-text">Many Possibilities.</span></h2>
+      <div class="gold-line"></div>
+      <p>Explore the divisions of KRAIZEN — each built around a different part of learning, innovation and creation.</p>
+    </div>
 
-<div class="card">
-<div class="icon">🤖</div>
-<h3>KRAIZEN AI Labs</h3>
-<p>AI tools, prompt generator, business planner and website planning tools.</p>
-<a href="ai-labs.html">Explore AI Labs →</a>
-</div>
+    <div class="division-grid">
 
-<div class="card">
-<div class="icon">💼</div>
-<h3>KRAIZEN Agency</h3>
-<p>Digital services, creative solutions, business support and project planning.</p>
-<a href="agency.html">Explore Agency →</a>
-</div>
+      <a class="division-card reveal" href="dashboard.html">
+        <div class="division-icon">🎓</div>
+        <h3>Kraizen University</h3>
+        <p>Learning pathways, school education, skills, college and career exploration.</p>
+        <span class="card-link">EXPLORE UNIVERSITY ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">🎨</div>
-<h3>KRAIZEN Creations</h3>
-<p>Graphic design, video editing, animation and digital content creation.</p>
-<a href="creations.html">Explore Creations →</a>
-</div>
+      <a class="division-card reveal" href="ai-labs.html">
+        <div class="division-icon">✦</div>
+        <h3>Kraizen AI Labs</h3>
+        <p>Discover AI concepts, intelligent tools, prompts and future-focused projects.</p>
+        <span class="card-link">ENTER AI LABS ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">💻</div>
-<h3>KRAIZEN Technologies</h3>
-<p>Websites, applications, software, automation and technology solutions.</p>
-<a href="technologies.html">Explore Technologies →</a>
-</div>
+      <a class="division-card reveal" href="agency.html">
+        <div class="division-icon">◈</div>
+        <h3>Kraizen Agency</h3>
+        <p>Explore digital services, creative solutions and project workflows.</p>
+        <span class="card-link">EXPLORE AGENCY ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">🌍</div>
-<h3>KRAIZEN Global</h3>
-<p>Worldwide learning, languages, global collaboration and international awareness.</p>
-<a href="global.html">Explore Global →</a>
-</div>
+      <a class="division-card reveal" href="creations.html">
+        <div class="division-icon">✧</div>
+        <h3>Kraizen Creations</h3>
+        <p>Graphic design, video concepts, digital creativity and visual storytelling.</p>
+        <span class="card-link">DISCOVER CREATIONS ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">🛒</div>
-<h3>KRAIZEN Commerce</h3>
-<p>Discover digital products, learning resources and creative resources.</p>
-<a href="commerce.html">Explore Commerce →</a>
-</div>
+      <a class="division-card reveal" href="technologies.html">
+        <div class="division-icon">⌘</div>
+        <h3>Kraizen Technologies</h3>
+        <p>Web experiences, software concepts, automation and technology projects.</p>
+        <span class="card-link">EXPLORE TECHNOLOGY ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">👥</div>
-<h3>KRAIZEN Community</h3>
-<p>Learning groups, project ideas, challenges and educational activities.</p>
-<a href="community.html">Explore Community →</a>
-</div>
+      <a class="division-card reveal" href="global.html">
+        <div class="division-icon">◎</div>
+        <h3>Kraizen Global</h3>
+        <p>Global learning, languages, international ideas and worldwide opportunities.</p>
+        <span class="card-link">GO GLOBAL ↗</span>
+      </a>
 
-<div class="card">
-<div class="icon">🚀</div>
-<h3>KRAIZEN Careers</h3>
-<p>Explore career paths, practical skills and future opportunities.</p>
-<a href="careers.html">Explore Careers →</a>
-</div>
-</div>
+      <a class="division-card reveal" href="commerce.html">
+        <div class="division-icon">◇</div>
+        <h3>Kraizen Commerce</h3>
+        <p>Explore digital products, business ideas and future marketplace concepts.</p>
+        <span class="card-link">EXPLORE COMMERCE ↗</span>
+      </a>
+
+      <a class="division-card reveal" href="community.html">
+        <div class="division-icon">⌂</div>
+        <h3>Kraizen Community</h3>
+        <p>A space for ideas, projects, learning activities and collaboration.</p>
+        <span class="card-link">VISIT COMMUNITY ↗</span>
+      </a>
+
+      <a class="division-card reveal" href="careers.html">
+        <div class="division-icon">➤</div>
+        <h3>Kraizen Careers</h3>
+        <p>Explore career paths, professional skills and future possibilities.</p>
+        <span class="card-link">EXPLORE CAREERS ↗</span>
+      </a>
+
+    </div>
+  </div>
 </section>
 
-<section class="section container" id="courses">
-<div class="section-title">
-<div class="eyebrow">LEARN & GROW</div>
-<h2>Learning Categories</h2>
-<p>Explore different learning pathways.</p>
-</div>
-
-<div class="grid">
-<div class="card">
-<div class="icon">📚</div>
-<h3>School Education</h3>
-<p>Nursery to Class 12, boards, subjects and academic preparation.</p>
-<a href="dashboard.html">Explore Classes →</a>
-</div>
-<div class="card">
-<div class="icon">🏛️</div>
-<h3>College & Degrees</h3>
-<p>Explore degree pathways and higher education options.</p>
-<a href="dashboard.html">Explore College →</a>
-</div>
-<div class="card">
-<div class="icon">🧪</div>
-<h3>Competitive Exams</h3>
-<p>Explore exam information and preparation pathways.</p>
-<a href="dashboard.html">Explore Exams →</a>
-</div>
-<div class="card">
-<div class="icon">📈</div>
-<h3>Business & Skills</h3>
-<p>Explore accounting, business, technology and practical skills.</p>
-<a href="ai-labs.html">Explore Skills →</a>
-</div>
-<div class="card">
-<div class="icon">🗣️</div>
-<h3>Spoken English</h3>
-<p>Build communication skills and language confidence.</p>
-<a href="dashboard.html">Explore Learning →</a>
-</div>
-<div class="card">
-<div class="icon">🧠</div>
-<h3>AI & Technology</h3>
-<p>Discover AI tools, coding concepts and digital technology.</p>
-<a href="ai-labs.html">Explore AI →</a>
-</div>
-</div>
+<section class="section" id="about">
+  <div class="container">
+    <div class="vision-box reveal">
+      <div class="eyebrow">OUR VISION</div>
+      <h2>From <span class="blue-text">India</span> to the World.</h2>
+      <p>
+        KRAIZEN aims to bring learning, creativity, technology and
+        opportunity into one connected digital ecosystem. Our vision
+        is to make useful knowledge and innovative ideas more accessible
+        while building meaningful projects for the future.
+      </p>
+      <div class="vision-tags">
+        <span>Education</span><span>Artificial Intelligence</span>
+        <span>Creativity</span><span>Technology</span>
+        <span>Business</span><span>Global Opportunities</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section container">
-<div class="banner">
-<div class="eyebrow">OUR MISSION</div>
-<h2>Knowledge should create opportunities.</h2>
-<p style="color:var(--muted);max-width:750px">
-KRAIZEN aims to make useful education and practical skills
-more accessible, support learners and build opportunities
-through real knowledge and meaningful work.
-</p>
-<a class="btn" href="community.html">Join the Learning Community</a>
-</div>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE KRAIZEN EXPERIENCE</div>
+      <h2>Designed to <span class="blue-text">Move Forward.</span></h2>
+      <div class="gold-line"></div>
+      <p>A connected vision where curiosity becomes knowledge and knowledge inspires creation.</p>
+    </div>
+
+    <div class="experience-grid">
+      <div class="experience-card reveal">
+        <div class="number">01</div>
+        <h3>Learn With Purpose</h3>
+        <p>Explore subjects, skills and learning pathways that support continuous growth.</p>
+      </div>
+      <div class="experience-card reveal">
+        <div class="number">02</div>
+        <h3>Build With Creativity</h3>
+        <p>Turn ideas into designs, digital projects and practical experiences.</p>
+      </div>
+      <div class="experience-card reveal">
+        <div class="number">03</div>
+        <h3>Think Beyond Limits</h3>
+        <p>Discover emerging technologies and opportunities shaping tomorrow.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section container">
-<div class="section-title">
-<div class="eyebrow">START EXPLORING</div>
-<h2>Where will you begin?</h2>
-<p>Choose a division and start discovering.</p>
-</div>
-<div class="grid">
-<div class="card">
-<h3>🎓 Learn Something New</h3>
-<p>Explore educational resources and learning pathways.</p>
-<a href="dashboard.html">Start Learning →</a>
-</div>
-<div class="card">
-<h3>🤖 Explore AI</h3>
-<p>Discover AI tools and planning resources.</p>
-<a href="ai-labs.html">Open AI Labs →</a>
-</div>
-<div class="card">
-<h3>🌍 Think Worldwide</h3>
-<p>Explore global learning and collaboration.</p>
-<a href="global.html">Explore Global →</a>
-</div>
-</div>
+<section class="final-cta">
+  <div class="container reveal">
+    <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+    <h2>Welcome to <span class="blue-text">KRAIZEN.</span></h2>
+    <p>Explore the ecosystem. Discover new ideas. Take your next step towards the future.</p>
+    <a href="dashboard.html" class="btn btn-primary">Enter KRAIZEN ↗</a>
+  </div>
 </section>
 </main>
 
 <footer>
-<div class="logo">KRAIZEN</div>
-<p>Create • Innovate • Inspire</p>
-<p>India to the World</p>
-<p>Education • AI • Business • Creativity • Technology</p>
-<p>© 2026 KRAIZEN. All rights reserved.</p>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <div class="brand-mark">K</div>
+          <div>
+            <div class="brand-name">KRAIZEN</div>
+            <div class="brand-tag">CREATE • INNOVATE • INSPIRE</div>
+          </div>
+        </a>
+        <p>A vision for education, AI, creativity, technology and global opportunities.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="dashboard.html">University</a>
+        <a href="ai-labs.html">AI Labs</a>
+        <a href="agency.html">Agency</a>
+        <a href="creations.html">Creations</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>DISCOVER</h4>
+        <a href="technologies.html">Technologies</a>
+        <a href="global.html">Global</a>
+        <a href="commerce.html">Commerce</a>
+        <a href="community.html">Community</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>MORE</h4>
+        <a href="careers.html">Careers</a>
+        <a href="#about">Our Vision</a>
+        <a href="#home">Back to Top ↑</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> <strong>KRAIZEN</strong>. All rights reserved.</span>
+      <span>INDIA TO THE WORLD ✦</span>
+    </div>
+  </div>
 </footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
