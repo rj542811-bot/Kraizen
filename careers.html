@@ -2,167 +2,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRAIZEN Careers | Build Your Future</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b20">
+<title>KRAIZEN Careers | Career Exploration</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d1b;color:#f4f7ff;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.container{width:min(1100px,92%);margin:auto}
-header{padding:18px 0;border-bottom:1px solid #263653;background:#0b1428}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px}
-.logo span{color:#5ee7ff}
-nav{display:flex;gap:18px;font-size:13px;color:#bdcbe2}
-.btn{display:inline-block;padding:11px 17px;background:linear-gradient(110deg,#2678ed,#7559ef);border-radius:9px;color:white;font-weight:bold;font-size:13px}
-.hero{padding:75px 0;background:radial-gradient(ellipse at 80% 10%,#263d75,transparent 50%)}
-.tag{color:#5ee7ff;letter-spacing:3px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin:15px 0}
-.gradient{background:linear-gradient(90deg,#fff,#5ee7ff,#a58aff);color:transparent;background-clip:text}
-p{color:#aab8d0}
-.hero p{max-width:620px;margin:15px 0 25px}
-section{padding:55px 0}
-h2{font-size:32px;margin:8px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
-.card{padding:23px;background:linear-gradient(145deg,#14213b,#0d162b);border:1px solid #2b3d5d;border-radius:16px}
-.card:hover{border-color:#5ee7ff;transform:translateY(-3px)}
-.icon{font-size:28px;margin-bottom:12px}
-h3{font-size:18px;margin-bottom:8px}
-.card p{font-size:13px}
-.card a{display:inline-block;margin-top:14px;color:#5ee7ff;font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
-.step{background:#111e36;border:1px solid #2b3d5d;padding:18px;border-radius:12px}
-.step b{color:#5ee7ff;font-size:22px}
-form{margin-top:20px;display:grid;gap:12px;max-width:600px}
-input,select,textarea{padding:13px;border-radius:8px;border:1px solid #344968;background:#111e36;color:white;width:100%}
-textarea{min-height:90px}
-button{padding:13px;border:0;border-radius:8px;background:linear-gradient(110deg,#2678ed,#7559ef);color:white;font-weight:bold}
-.notice{font-size:12px;margin-top:12px}
-footer{padding:25px 0;border-top:1px solid #263653;color:#aab8d0;font-size:12px}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}nav{display:none}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{padding:50px 0}h2{font-size:27px}}
+:root{--bg:#050b20;--cyan:#38dcff;--gold:#d8b65c;--white:#f4f7ff;--muted:#aab8d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477,transparent 40%),var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d8b65c55;background:#050b20ed;position:sticky;top:0}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
+main{max-width:1150px;margin:auto;padding:60px 22px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p,.card p{color:var(--muted);line-height:1.7}.hero p{max-width:650px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px;margin-top:25px}.card{padding:23px;border-radius:16px;background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff55}.card:hover{border-color:var(--gold)}.symbol{font-size:30px}.card h3{margin:12px 0 7px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.panel{margin-top:40px;padding:25px;background:#0a1733;border:1px solid #d8b65c66;border-radius:17px}.panel input,.panel select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.panel label{font-size:13px;color:var(--muted)}.btn{padding:13px 19px;border:1px solid #65dfff66;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);color:white;font-weight:bold;cursor:pointer}#result{white-space:pre-wrap;color:var(--cyan);line-height:1.7;margin-top:16px}.notice{margin-top:22px;color:var(--muted);line-height:1.7;font-size:13px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;margin-top:50px}
 </style>
 </head>
 <body>
-<header>
-<div class="container nav">
-<a href="index.html"><div class="logo">KRAI<span>ZEN</span></div></a>
-<nav><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a></nav>
-<a class="btn" href="#career">Explore Careers</a>
-</div>
-</header>
-
+<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="global.html">Global</a><a href="ai-labs.html">AI Labs</a><a href="community.html">Community</a></nav></header>
 <main>
-<section class="hero">
-<div class="container">
-<div class="tag">KRAIZEN CAREERS • YOUR FUTURE STARTS HERE</div>
-<h1>Discover Your<br><span class="gradient">Career Direction.</span></h1>
-<p>Explore career paths, develop practical skills, prepare your portfolio and learn how to take your next step.</p>
-<a class="btn" href="#career">Explore Career Paths →</a>
-</div>
+<section class="hero"><div class="eyebrow">KRAIZEN CAREERS / EXPLORE YOUR FUTURE</div><h1>Discover Your <span>Direction.</span></h1><p>Explore education routes, professional fields and future skills. Compare pathways before making important study and career decisions.</p></section>
+<h2>Explore Career Fields</h2>
+<section class="grid">
+<article class="card"><div class="symbol">▤</div><div class="tag">01 / COMMERCE</div><h3>Finance & Accounting</h3><p>Explore accounting, finance, taxation, auditing and business operations.</p></article>
+<article class="card"><div class="symbol">⌘</div><div class="tag">02 / TECHNOLOGY</div><h3>Technology & IT</h3><p>Discover software, computer applications, data and technology careers.</p></article>
+<article class="card"><div class="symbol">✚</div><div class="tag">03 / HEALTH</div><h3>Healthcare</h3><p>Research healthcare professions, eligibility and recognized study routes.</p></article>
+<article class="card"><div class="symbol">⚖</div><div class="tag">04 / LAW</div><h3>Law & Governance</h3><p>Explore legal studies, public administration and governance careers.</p></article>
+<article class="card"><div class="symbol">◇</div><div class="tag">05 / BUSINESS</div><h3>Entrepreneurship</h3><p>Learn about business management, marketing and responsible enterprise.</p></article>
+<article class="card"><div class="symbol">✧</div><div class="tag">06 / CREATIVE</div><h3>Creative Industries</h3><p>Explore design, media, communication, animation and content careers.</p></article>
+<article class="card"><div class="symbol">◎</div><div class="tag">07 / PROFESSIONAL</div><h3>Management & Consulting</h3><p>Research management, strategy, operations and professional services.</p></article>
+<article class="card"><div class="symbol">☆</div><div class="tag">08 / PUBLIC SERVICE</div><h3>Government Careers</h3><p>Explore public service exams, eligibility rules and official notifications.</p></article>
 </section>
-
-<section id="career">
-<div class="container">
-<div class="tag">EXPLORE OPPORTUNITIES</div>
-<h2>Choose Your Direction</h2>
-<p>Start exploring different career areas and the skills they may require.</p>
-<div class="grid">
-<div class="card"><div class="icon">📊</div><h3>Commerce & Finance</h3><p>Accounting, finance, business operations and entrepreneurship.</p><a href="#planner">Explore path →</a></div>
-<div class="card"><div class="icon">🤖</div><h3>AI & Technology</h3><p>Artificial intelligence, programming, data and digital tools.</p><a href="#planner">Explore path →</a></div>
-<div class="card"><div class="icon">🎨</div><h3>Creative Careers</h3><p>Graphic design, video editing, animation and content creation.</p><a href="#planner">Explore path →</a></div>
-<div class="card"><div class="icon">💼</div><h3>Business & Management</h3><p>Marketing, operations, management and business development.</p><a href="#planner">Explore path →</a></div>
-<div class="card"><div class="icon">🌐</div><h3>Digital Careers</h3><p>Web development, digital services and online product creation.</p><a href="#planner">Explore path →</a></div>
-<div class="card"><div class="icon">📚</div><h3>Higher Education</h3><p>Explore further study options and professional qualifications.</p><a href="#planner">Explore path →</a></div>
-</div>
-</div>
-</section>
-
-<section>
-<div class="container">
-<div class="tag">BUILD YOUR SKILLS</div>
-<h2>Career Preparation</h2>
-<div class="grid">
-<div class="card"><div class="icon">🧠</div><h3>Skill Development</h3><p>Build communication, digital literacy, problem-solving and technical skills.</p></div>
-<div class="card"><div class="icon">📝</div><h3>Resume Preparation</h3><p>Learn how to present your education, projects and genuine experience.</p></div>
-<div class="card"><div class="icon">🎯</div><h3>Interview Preparation</h3><p>Practice explaining your skills, projects and career interests.</p></div>
-<div class="card"><div class="icon">🗂️</div><h3>Portfolio Builder</h3><p>Collect your original projects and work samples in one place.</p></div>
-<div class="card"><div class="icon">🔍</div><h3>Internship Awareness</h3><p>Learn how to evaluate opportunities, eligibility and safety.</p></div>
-<div class="card"><div class="icon">🚀</div><h3>Entrepreneurship</h3><p>Understand business ideas, customer needs and useful services.</p></div>
-</div>
-</div>
-</section>
-
-<section>
-<div class="container">
-<div class="tag">YOUR ACTION PLAN</div>
-<h2>Four Steps Forward</h2>
-<div class="steps">
-<div class="step"><b>01</b><h3>Discover</h3><p>Understand your interests.</p></div>
-<div class="step"><b>02</b><h3>Learn</h3><p>Build relevant skills.</p></div>
-<div class="step"><b>03</b><h3>Create</h3><p>Make genuine projects.</p></div>
-<div class="step"><b>04</b><h3>Prepare</h3><p>Build your portfolio.</p></div>
-</div>
-</div>
-</section>
-
-<section id="planner">
-<div class="container">
-<div class="tag">CAREER PLANNER</div>
-<h2>Start Your Career Plan</h2>
-<p>Fill this sample form to create a personal planning summary on this device.</p>
-<form id="careerForm">
-<input id="student" placeholder="Your first name (optional)">
-<select id="interest" required>
-<option value="">Select your career interest</option>
-<option>Commerce & Finance</option>
-<option>AI & Technology</option>
-<option>Creative Careers</option>
-<option>Business & Management</option>
-<option>Digital Careers</option>
-<option>Higher Education</option>
-</select>
-<select id="level" required>
-<option value="">Your current education level</option>
-<option>School Student</option>
-<option>College Student</option>
-<option>Graduate</option>
-<option>Learning Independently</option>
-</select>
-<textarea id="goal" placeholder="What would you like to learn or achieve?"></textarea>
-<button type="submit">Create My Plan</button>
-</form>
-<div id="result" class="card" style="display:none;margin-top:20px"></div>
-<p class="notice">Demo only: this planner does not save data to a server or submit applications. Never enter passwords, financial details or private contact information.</p>
-</div>
+<section class="panel">
+<div class="eyebrow">CAREER EXPLORATION TOOL</div><h2>Build Your Career Research Plan</h2>
+<label>Career field</label><select id="field"><option>Finance & Accounting</option><option>Technology & IT</option><option>Healthcare</option><option>Law & Governance</option><option>Entrepreneurship</option><option>Creative Industries</option><option>Management</option><option>Government Careers</option></select>
+<label>Current education stage</label><select id="stage"><option>School</option><option>Class 11–12</option><option>Undergraduate</option><option>Graduate</option><option>Exploring options</option></select>
+<label>Learning preference</label><select id="style"><option>Academic study</option><option>Professional qualification</option><option>Practical skills</option><option>Combination of these</option></select>
+<button class="btn" onclick="makePlan()">Create Research Plan</button>
+<button class="btn" onclick="copyPlan()" style="background:#14284c">Copy Plan</button>
+<div id="result"></div>
+<div class="notice">Career information is for exploration, not a guarantee of admission, employment or income. Always verify current eligibility, fees and exam rules through official institutions and authorities. Discuss major education decisions with a trusted adult.</div>
 </section>
 </main>
-
-<footer><div class="container">© 2026 KRAIZEN • Create • Innovate • Inspire • India to the World</div></footer>
-
+<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
 <script>
-document.getElementById("careerForm").addEventListener("submit",function(e){
-e.preventDefault();
-const name=document.getElementById("student").value.trim();
-const interest=document.getElementById("interest").value;
-const level=document.getElementById("level").value;
-const goal=document.getElementById("goal").value.trim();
-const result=document.getElementById("result");
-result.style.display="block";
-result.innerHTML="";
-const title=document.createElement("h3");
-title.textContent=(name?name+"'s":"Your")+" Career Plan";
-const p1=document.createElement("p");
-p1.textContent="Interest: "+interest;
-const p2=document.createElement("p");
-p2.textContent="Education: "+level;
-const p3=document.createElement("p");
-p3.textContent="Goal: "+(goal||"Explore this career area.");
-const note=document.createElement("p");
-note.textContent="Suggested next step: research this field, identify beginner skills and build one small original project.";
-result.append(title,p1,p2,p3,note);
-});
+function makePlan(){let f=document.getElementById('field').value,s=document.getElementById('stage').value,p=document.getElementById('style').value;document.getElementById('result').textContent='KRAIZEN CAREER RESEARCH PLAN\n\nCareer field: '+f+'\nEducation stage: '+s+'\nLearning preference: '+p+'\n\nRESEARCH CHECKLIST\n1. Understand the daily work in this field.\n2. Find recognized courses and qualifications.\n3. Check official eligibility and subject requirements.\n4. Compare course duration and total costs.\n5. Identify useful skills and beginner projects.\n6. Speak with teachers or qualified professionals.\n7. Make a realistic next-step plan.'}
+function copyPlan(){let t=document.getElementById('result').textContent;if(!t){alert('Create a plan first.');return}navigator.clipboard?.writeText(t).then(()=>alert('Plan copied!')).catch(()=>alert('Clipboard unavailable.'))}
 </script>
 </body>
 </html>
