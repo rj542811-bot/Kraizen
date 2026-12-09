@@ -1,46 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b20">
-<title>KRAIZEN Global | Worldwide Network</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Global</title>
 <style>
-:root{--bg:#050b20;--blue:#2868ff;--cyan:#38dcff;--gold:#d8b65c;--text:#f4f7ff;--muted:#aab8d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #d8b65c55;position:sticky;top:0;background:#050b20ef;backdrop-filter:blur(15px);z-index:5}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
-main{max-width:1150px;margin:auto;padding:65px 22px}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:bold}.hero{padding:35px 0 55px}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:680px}.btn{display:inline-block;padding:13px 20px;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);font-weight:bold;color:white;border:1px solid #65dfff66;cursor:pointer}.section-title{font-size:27px;margin:35px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}.card{background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff44;border-radius:17px;padding:23px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:var(--gold)}.symbol{font-size:28px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.planner{margin-top:45px;padding:25px;border:1px solid #d8b65c66;border-radius:18px;background:#0a1733}.planner input,.planner textarea,.planner select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.planner textarea{min-height:100px}.planner label{font-size:13px;color:var(--muted)}#output{white-space:pre-wrap;color:var(--cyan);line-height:1.7;margin-top:15px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;font-size:13px}
-@media(max-width:650px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:13px}main{padding-top:35px}}
-</style>
-</head>
-<body>
-<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="commerce.html">Marketplace</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">KRAIZEN GLOBAL / WORLDWIDE NETWORK</div><h1>Think Beyond <span>Borders.</span></h1><p>A worldwide vision for learning, innovation, collaboration and opportunity. Discover global perspectives and prepare ideas for an interconnected world.</p><a class="btn" href="#initiative">Plan an Initiative</a></section>
-<h2 class="section-title">Explore the Global Network</h2>
-<section class="grid">
-<article class="card"><div class="symbol">◎</div><div class="tag">01 / LEARNING</div><h3>Global Education</h3><p>Explore international learning systems, study pathways and knowledge resources.</p></article>
-<article class="card"><div class="symbol">文</div><div class="tag">02 / LANGUAGES</div><h3>Languages & Culture</h3><p>Discover languages, communication and cultural understanding.</p></article>
-<article class="card"><div class="symbol">◇</div><div class="tag">03 / PARTNERSHIPS</div><h3>Global Collaboration</h3><p>Learn how teams and organizations collaborate across countries.</p></article>
-<article class="card"><div class="symbol">↗</div><div class="tag">04 / ENTERPRISE</div><h3>International Business</h3><p>Explore global markets, business models and responsible entrepreneurship.</p></article>
-<article class="card"><div class="symbol">✧</div><div class="tag">05 / INNOVATION</div><h3>Global Innovation</h3><p>Understand emerging ideas, technology trends and problem-solving approaches.</p></article>
-<article class="card"><div class="symbol">☆</div><div class="tag">06 / CAREERS</div><h3>Career Awareness</h3><p>Research international career fields, skills and education requirements.</p></article>
-</section>
-<section class="planner" id="initiative">
-<div class="eyebrow">GLOBAL INITIATIVE PLANNER</div><h2>Shape an International Idea</h2>
-<label>Initiative name</label><input id="name" placeholder="e.g. Global student innovation project">
-<label>Focus area</label><select id="type"><option>Education</option><option>Languages & Culture</option><option>Collaboration</option><option>Business</option><option>Innovation</option><option>Career Awareness</option></select>
-<label>Describe your initiative</label><textarea id="idea" placeholder="What would you like to achieve?"></textarea>
-<button class="btn" onclick="generate()">Create Initiative Outline</button>
-<button class="btn" onclick="copyText()" style="background:#14284c">Copy Outline</button>
-<div id="output"></div>
-</section>
-</main>
-<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
-<script>
-function generate(){let n=name.value.trim(),t=type.value,i=idea.value.trim();if(!n||!i){alert('Please enter the initiative name and description.');return}output.textContent='KRAIZEN GLOBAL INITIATIVE\n\nName: '+n+'\nFocus: '+t+'\nIdea: '+i+'\n\nSUGGESTED PLAN\n1. Define the purpose.\n2. Identify the audience and regions.\n3. Research local needs and cultural context.\n4. Identify learning or collaboration partners.\n5. Set realistic milestones.\n6. Review impact, safety and privacy.\n\nThis is a planning draft, not an active partnership or global service.'}
-function copyText(){if(!output.textContent){alert('Create an outline first.');return}navigator.clipboard?.writeText(output.textContent).then(()=>alert('Copied!')).catch(()=>alert('Copy unavailable.'))}
-</script>
-</body>
-</html>
+:root{--bg:#07132d;--cyan:#42e8ff;--gold:#d9b76e;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:#f4f7ff;font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}main{max-width:1100px;margin:auto;padding:55px 5%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{padding:24px;border:1px solid #398aff55;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934)}.card h3{color:white}.card small{color:var(--gold)}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
+</style></head><body><header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
+<main><div class="eyebrow">KRAIZEN GLOBAL · INDIA TO THE WORLD</div><h1>Think Beyond Borders.</h1><p>A space to explore international learning, cultures, collaboration and worldwide opportunities.</p>
+<div class="grid">
+<div class="card"><h3>◎ Global Learning</h3><p>Explore international education systems and learning pathways.</p><small>LEARN WORLDWIDE</small></div>
+<div class="card"><h3>◇ Languages & Culture</h3><p>Discover languages, cultures and cross-cultural communication.</p><small>CONNECT CULTURES</small></div>
+<div class="card"><h3>✦ Global Business</h3><p>Understand international trade, entrepreneurship and markets.</p><small>BUSINESS INSIGHTS</small></div>
+<div class="card"><h3>♧ Collaboration</h3><p>Explore ideas for responsible global projects and partnerships.</p><small>WORK TOGETHER</small></div>
+<div class="card"><h3>➜ Global Careers</h3><p>Research career pathways and skills used around the world.</p><small>CAREER EXPLORATION</small></div>
+<div class="card"><h3>◈ Innovation</h3><p>Explore technology, sustainability and future-focused ideas.</p><small>FUTURE THINKING</small></div>
+</div>
+<h2>Our Vision</h2><p>Build meaningful opportunities through education, creativity, technology and responsible collaboration — from India to the world.</p>
+</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="careers.html">Careers</a> <a href="community.html">Community</a></footer></body></html>
