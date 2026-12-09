@@ -3,181 +3,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08091b">
-<title>KRAIZEN Technologies | Digital Innovation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b20">
+<title>KRAIZEN Global | Worldwide Network</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#08091b;--panel:#13162e;--line:#292e4d;--text:#f4f5ff;--muted:#a9afca;--gold:#e8ca80;--cyan:#68e1ed;--purple:#a78bfa}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#25204d,transparent 38%),radial-gradient(ellipse at 90% 15%,#153b4b,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:5;background:#08091bf0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
-.links{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.links a:hover{color:var(--gold)}
-.wrap{max-width:1150px;margin:auto;padding:0 20px}
-.hero{text-align:center;padding:80px 0 55px}
-.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}
-h1{font-size:clamp(38px,7vw,67px);line-height:1.1;margin:16px auto;max-width:900px}
-.gradient{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
-.hero p{max-width:700px;margin:20px auto;color:var(--muted);font-size:17px}
-.btn{display:inline-block;border:0;border-radius:11px;padding:12px 19px;margin:7px 4px;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#101326;font-weight:bold;cursor:pointer;font-size:14px}
-.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
-.section{padding:42px 0}
-.heading{text-align:center;margin-bottom:25px}
-.heading h2{font-size:30px;margin:5px}
-.heading p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);padding:22px;border-radius:18px;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#7773bb}
-.symbol{font-size:32px}
-.card h3{margin:10px 0 5px}
-.card p{font-size:14px;color:var(--muted)}
-.tag{display:inline-block;padding:4px 9px;border:1px solid #454568;border-radius:25px;font-size:11px;color:var(--gold);margin:3px}
-.panel{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);border-radius:20px;padding:24px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.step{padding:17px;border:1px solid var(--line);border-radius:14px;background:#0c1022}
-.step b{font-size:23px;color:var(--gold)}
-label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
-input,select,textarea{width:100%;padding:13px;background:#090c1e;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}
-textarea{min-height:100px}
-.result{display:none;white-space:pre-wrap;background:#090c1e;border:1px dashed #555477;padding:16px;border-radius:12px;margin-top:15px}
-.note{font-size:12px;color:var(--muted)}
-footer{text-align:center;padding:27px 15px;margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:600px){nav{align-items:flex-start;flex-direction:column}.hero{padding:55px 0 35px}}
+:root{--bg:#050b20;--blue:#2868ff;--cyan:#38dcff;--gold:#d8b65c;--text:#f4f7ff;--muted:#aab8d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #d8b65c55;position:sticky;top:0;background:#050b20ef;backdrop-filter:blur(15px);z-index:5}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
+main{max-width:1150px;margin:auto;padding:65px 22px}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:bold}.hero{padding:35px 0 55px}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:680px}.btn{display:inline-block;padding:13px 20px;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);font-weight:bold;color:white;border:1px solid #65dfff66;cursor:pointer}.section-title{font-size:27px;margin:35px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}.card{background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff44;border-radius:17px;padding:23px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:var(--gold)}.symbol{font-size:28px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.planner{margin-top:45px;padding:25px;border:1px solid #d8b65c66;border-radius:18px;background:#0a1733}.planner input,.planner textarea,.planner select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.planner textarea{min-height:100px}.planner label{font-size:13px;color:var(--muted)}#output{white-space:pre-wrap;color:var(--cyan);line-height:1.7;margin-top:15px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;font-size:13px}
+@media(max-width:650px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:13px}main{padding-top:35px}}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<a class="logo" href="index.html">KRAIZEN</a>
-<div class="links">
-<a href="index.html">Home</a>
-<a href="dashboard.html">University</a>
-<a href="ai-labs.html">AI Labs</a>
-<a href="creations.html">Creations</a>
-<a href="agency.html">Agency</a>
-<a href="careers.html">Careers</a>
-</div>
-</nav>
-</header>
-
+<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="commerce.html">Marketplace</a></nav></header>
 <main>
-<section class="hero wrap">
-<div class="eyebrow">KRAIZEN TECHNOLOGIES</div>
-<h1>Building the <span class="gradient">Digital Future.</span></h1>
-<p>Explore technology, software, applications and automation. Turn ideas into useful digital solutions through learning, research and practical projects.</p>
-<a class="btn" href="#departments">Explore Technologies</a>
-<a class="btn secondary" href="#planner">Plan a Project</a>
-<p class="note">Create • Innovate • Inspire | India to the World</p>
+<section class="hero"><div class="eyebrow">KRAIZEN GLOBAL / WORLDWIDE NETWORK</div><h1>Think Beyond <span>Borders.</span></h1><p>A worldwide vision for learning, innovation, collaboration and opportunity. Discover global perspectives and prepare ideas for an interconnected world.</p><a class="btn" href="#initiative">Plan an Initiative</a></section>
+<h2 class="section-title">Explore the Global Network</h2>
+<section class="grid">
+<article class="card"><div class="symbol">◎</div><div class="tag">01 / LEARNING</div><h3>Global Education</h3><p>Explore international learning systems, study pathways and knowledge resources.</p></article>
+<article class="card"><div class="symbol">文</div><div class="tag">02 / LANGUAGES</div><h3>Languages & Culture</h3><p>Discover languages, communication and cultural understanding.</p></article>
+<article class="card"><div class="symbol">◇</div><div class="tag">03 / PARTNERSHIPS</div><h3>Global Collaboration</h3><p>Learn how teams and organizations collaborate across countries.</p></article>
+<article class="card"><div class="symbol">↗</div><div class="tag">04 / ENTERPRISE</div><h3>International Business</h3><p>Explore global markets, business models and responsible entrepreneurship.</p></article>
+<article class="card"><div class="symbol">✧</div><div class="tag">05 / INNOVATION</div><h3>Global Innovation</h3><p>Understand emerging ideas, technology trends and problem-solving approaches.</p></article>
+<article class="card"><div class="symbol">☆</div><div class="tag">06 / CAREERS</div><h3>Career Awareness</h3><p>Research international career fields, skills and education requirements.</p></article>
 </section>
-
-<section class="section wrap" id="departments">
-<div class="heading">
-<div class="eyebrow">OUR TECHNOLOGY DEPARTMENTS</div>
-<h2>Explore Digital Innovation</h2>
-<p>Discover technology fields and build practical skills.</p>
-</div>
-<div class="grid">
-<div class="card"><div class="symbol">🌐</div><h3>Website Development</h3><p>Build websites, landing pages, portals and responsive web experiences.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-<div class="card"><div class="symbol">📱</div><h3>Android App Development</h3><p>Learn mobile app concepts, interfaces, testing and application design.</p><span class="tag">Android</span><span class="tag">Mobile UI</span></div>
-<div class="card"><div class="symbol">💻</div><h3>Software Development</h3><p>Explore programming, useful software tools and problem-solving systems.</p><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Software</span></div>
-<div class="card"><div class="symbol">🤖</div><h3>AI Solutions</h3><p>Explore AI assistants, responsible AI applications and intelligent workflows.</p><span class="tag">AI</span><span class="tag">Machine Learning</span></div>
-<div class="card"><div class="symbol">⚙️</div><h3>Automation Systems</h3><p>Understand workflows, integrations and repetitive-task automation.</p><span class="tag">n8n</span><span class="tag">APIs</span><span class="tag">Workflows</span></div>
-<div class="card"><div class="symbol">☁️</div><h3>Cloud & SaaS</h3><p>Learn cloud concepts, online software products and digital infrastructure.</p><span class="tag">Cloud</span><span class="tag">SaaS</span></div>
-<div class="card"><div class="symbol">🔐</div><h3>Cyber Safety</h3><p>Learn privacy, secure development practices and responsible digital safety.</p><span class="tag">Privacy</span><span class="tag">Security Basics</span></div>
-<div class="card"><div class="symbol">🧪</div><h3>Research & Innovation</h3><p>Explore prototypes, experiments, product concepts and technology research.</p><span class="tag">Research</span><span class="tag">Prototypes</span></div>
-</div>
-</section>
-
-<section class="section wrap">
-<div class="heading">
-<div class="eyebrow">BUILD YOUR SKILLS</div>
-<h2>From Beginner to Builder</h2>
-</div>
-<div class="steps">
-<div class="step"><b>01</b><h3>Learn</h3><p class="note">Understand basic concepts and tools.</p></div>
-<div class="step"><b>02</b><h3>Practice</h3><p class="note">Complete small exercises and experiments.</p></div>
-<div class="step"><b>03</b><h3>Build</h3><p class="note">Create an original working prototype.</p></div>
-<div class="step"><b>04</b><h3>Improve</h3><p class="note">Test, document and improve your project.</p></div>
-</div>
-</section>
-
-<section class="section wrap" id="planner">
-<div class="heading">
-<div class="eyebrow">KRAIZEN TECHNOLOGY STUDIO</div>
-<h2>Digital Project Planner</h2>
-<p>Create a basic plan for your technology idea.</p>
-</div>
-<div class="panel">
-<label for="name">Project name</label>
-<input id="name" placeholder="Example: Student Learning App">
-<label for="category">Technology category</label>
-<select id="category">
-<option>Website Development</option>
-<option>Android App Development</option>
-<option>Software Development</option>
-<option>AI Solution</option>
-<option>Automation System</option>
-<option>Cloud & SaaS</option>
-<option>Research & Innovation</option>
-</select>
-<label for="audience">Who will use it?</label>
-<input id="audience" placeholder="Example: Students and teachers">
-<label for="problem">What problem will it solve?</label>
-<textarea id="problem" placeholder="Describe your idea and the problem it solves..."></textarea>
-<button class="btn" type="button" onclick="generatePlan()">Generate Project Plan</button>
-<button class="btn secondary" type="button" onclick="clearPlan()">Clear</button>
-<div class="result" id="result"></div>
-<button class="btn secondary" id="copy" style="display:none" type="button" onclick="copyPlan()">Copy Plan</button>
-<p class="note">This is a browser-based planning demo. Your information is not sent to a server or saved to an account.</p>
-</div>
-</section>
-
-<section class="section wrap">
-<div class="panel">
-<div class="eyebrow">KRAIZEN VISION</div>
-<h2>Technology for Everyone.</h2>
-<p style="color:var(--muted)">Our goal is to make useful technology learning accessible, encourage original innovation and develop digital solutions that solve real problems.</p>
-<a class="btn secondary" href="dashboard.html">Explore University</a>
-<a class="btn secondary" href="ai-labs.html">Explore AI Labs</a>
-</div>
+<section class="planner" id="initiative">
+<div class="eyebrow">GLOBAL INITIATIVE PLANNER</div><h2>Shape an International Idea</h2>
+<label>Initiative name</label><input id="name" placeholder="e.g. Global student innovation project">
+<label>Focus area</label><select id="type"><option>Education</option><option>Languages & Culture</option><option>Collaboration</option><option>Business</option><option>Innovation</option><option>Career Awareness</option></select>
+<label>Describe your initiative</label><textarea id="idea" placeholder="What would you like to achieve?"></textarea>
+<button class="btn" onclick="generate()">Create Initiative Outline</button>
+<button class="btn" onclick="copyText()" style="background:#14284c">Copy Outline</button>
+<div id="output"></div>
 </section>
 </main>
-
-<footer>
-<div class="logo">KRAIZEN</div>
-<p>Create • Innovate • Inspire</p>
-<p>India to the World</p>
-<p>© 2026 KRAIZEN. All rights reserved.</p>
-</footer>
-
+<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
 <script>
-let savedPlan="";
-function generatePlan(){
- const n=document.getElementById("name").value.trim();
- const c=document.getElementById("category").value;
- const a=document.getElementById("audience").value.trim();
- const p=document.getElementById("problem").value.trim();
- if(!n||!a||!p){alert("Please fill in all fields.");return;}
- savedPlan="KRAIZEN TECHNOLOGY PROJECT PLAN\n\nProject: "+n+"\nCategory: "+c+"\nTarget Users: "+a+"\nProblem to Solve: "+p+"\n\nPROJECT STEPS\n1. Research the users and their needs.\n2. Write the main features and requirements.\n3. Design the interface or workflow.\n4. Build a small prototype.\n5. Test it and fix issues.\n6. Document the project and plan improvements.\n\nIMPORTANT: Protect user data, test carefully and never publish passwords or API keys in public code.";
- document.getElementById("result").textContent=savedPlan;
- document.getElementById("result").style.display="block";
- document.getElementById("copy").style.display="inline-block";
-}
-function clearPlan(){
- ["name","audience","problem"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("result").style.display="none";
- document.getElementById("copy").style.display="none";
- savedPlan="";
-}
-function copyPlan(){
- if(!savedPlan)return;
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(savedPlan).then(()=>alert("Project plan copied!")).catch(()=>alert("Copy is unavailable in this browser."));
- }else{alert("Clipboard is unavailable in this browser.");}
-}
+function generate(){let n=name.value.trim(),t=type.value,i=idea.value.trim();if(!n||!i){alert('Please enter the initiative name and description.');return}output.textContent='KRAIZEN GLOBAL INITIATIVE\n\nName: '+n+'\nFocus: '+t+'\nIdea: '+i+'\n\nSUGGESTED PLAN\n1. Define the purpose.\n2. Identify the audience and regions.\n3. Research local needs and cultural context.\n4. Identify learning or collaboration partners.\n5. Set realistic milestones.\n6. Review impact, safety and privacy.\n\nThis is a planning draft, not an active partnership or global service.'}
+function copyText(){if(!output.textContent){alert('Create an outline first.');return}navigator.clipboard?.writeText(output.textContent).then(()=>alert('Copied!')).catch(()=>alert('Copy unavailable.'))}
 </script>
 </body>
 </html>
