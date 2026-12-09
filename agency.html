@@ -3,297 +3,250 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05091b">
-<title>KRAIZEN Agency | Digital Innovation</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061329">
+<title>KRAIZEN Agency | Worldwide AI Solutions</title>
 <style>
-:root{
---bg:#05091b;--panel:#0c1b3a;--blue:#2864ff;
---cyan:#45e4ff;--gold:#d7b65d;--gold2:#f4dfa0;
---white:#f5f8ff;--muted:#a4b1ce;--line:rgba(120,165,255,.2);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(ellipse at 85% 5%,rgba(40,100,255,.2),transparent 35%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
-a{text-decoration:none;color:inherit}
-button,input,textarea,select{font:inherit}
-.container{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(5,9,27,.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(215,182,93,.25)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font:800 22px 'Space Grotesk';letter-spacing:2px}
-.brand span{color:var(--gold2)}
-.navlinks{display:flex;gap:23px;font-size:12px;color:#c5d0e8}
-.navlinks a:hover{color:var(--cyan)}
-.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:9px;border-radius:8px}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800}
-.blue{background:linear-gradient(100deg,#fff,#7ebaff,#45e4ff);background-clip:text;color:transparent}
-.hero{text-align:center;padding:85px 0 60px}
-.hero h1{font:700 clamp(42px,7vw,73px)/1.1 'Space Grotesk';letter-spacing:-3px;margin:20px auto;max-width:850px}
-.hero p{color:var(--muted);line-height:1.9;max-width:680px;margin:auto;font-size:14px}
-.btn{display:inline-block;padding:13px 19px;border:0;border-radius:9px;background:linear-gradient(110deg,#f4dfa0,#d5ad4e);color:#071128;font-size:12px;font-weight:800;cursor:pointer}
-.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
-.btn-blue{background:rgba(40,100,255,.15);border:1px solid rgba(69,228,255,.4);color:#e4f0ff}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:55px}
-.stat{padding:20px;border:1px solid var(--line);border-radius:13px;background:rgba(12,27,58,.7)}
-.stat strong{font:700 22px 'Space Grotesk';color:var(--gold2)}
-.stat p{font-size:10px;color:var(--muted);margin-top:6px;letter-spacing:1px}
-section{padding:65px 0}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font:700 clamp(28px,5vw,42px) 'Space Grotesk';margin:12px 0}
-.heading p{font-size:13px;color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{padding:24px;border-radius:16px;background:linear-gradient(145deg,#11254c,#08142e);border:1px solid var(--line);transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 12px 35px rgba(0,0,0,.2)}
-.icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(40,100,255,.17);border:1px solid rgba(69,228,255,.3);font-size:21px;margin-bottom:17px}
-.card h3{font:600 18px 'Space Grotesk';margin-bottom:9px}
-.card p{font-size:12px;color:var(--muted);line-height:1.8}
-.card small{display:block;color:var(--gold2);font-size:10px;margin-top:17px;font-weight:800}
-.workspace{padding:28px;border-radius:20px;background:linear-gradient(145deg,#10234a,#07132d);border:1px solid rgba(215,182,93,.3)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
-label{font-size:11px;color:#d9e7ff;font-weight:700}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#07132d;color:white;outline:none;font-size:13px}
-textarea{min-height:105px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
-.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.project-list{margin-top:25px;display:grid;gap:12px}
-.project{padding:16px;border-radius:11px;background:#07132d;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.project h4{font-size:13px}
-.project p{font-size:11px;color:var(--muted);margin-top:5px}
-.status{font-size:10px;color:var(--gold2);border:1px solid rgba(215,182,93,.4);padding:6px 9px;border-radius:30px}
-.notice{margin-top:18px;color:var(--muted);font-size:11px;line-height:1.8;padding:14px;border:1px solid var(--line);border-radius:10px}
-.cta{text-align:center;padding:75px 0}
-.cta h2{font:700 clamp(30px,5vw,48px) 'Space Grotesk';margin:14px}
-.cta p{font-size:13px;color:var(--muted);margin:0 auto 23px;max-width:550px;line-height:1.8}
-footer{padding:28px 0;border-top:1px solid rgba(215,182,93,.25);background:#030716;color:var(--muted);font-size:11px}
-.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:750px){
-.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#07132d;padding:20px;flex-direction:column}
-.navlinks.open{display:flex}.menu{display:block}
-.grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
-.hero{padding:65px 0 40px}.stats{gap:7px}
-.stat{padding:13px 5px}.stat strong{font-size:16px}
-.stat p{font-size:8px}.grid{grid-template-columns:1fr}
-.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}
-.workspace{padding:17px}
-}
+:root{--bg:#061329;--panel:#0c1d3a;--panel2:#10284e;--blue:#2878ff;--cyan:#36e4ff;--gold:#d9b66d;--white:#f3f7ff;--muted:#a8bad5;--line:#29466d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#14376b 0%,transparent 30%),linear-gradient(145deg,#040b19,#081a36 60%,#061329);color:var(--white);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#061329ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));background-clip:text;color:transparent}
+nav small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.links a{color:inherit;text-decoration:none}.links a:hover{color:var(--cyan)}
+main{max-width:1200px;margin:auto;padding:24px 18px 65px}
+.hero{padding:55px 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#163e7a,#0a1b37 75%);box-shadow:0 20px 60px #0005;position:relative;overflow:hidden}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.05;margin:17px 0}
+.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#8aaaff);background-clip:text;color:transparent}
+p{line-height:1.65}.hero p{max-width:700px;color:#c1d2e9}
+.btn{border:0;border-radius:9px;padding:12px 17px;background:linear-gradient(100deg,#1764e9,#20c9ee);color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.btn.gold{background:linear-gradient(100deg,#a9823c,#e5cf91);color:#142039}
+.btn.ghost{background:#142b4d;border:1px solid var(--line)}
+.section{margin-top:38px;scroll-margin-top:85px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+h2{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.tag{font-size:10px;letter-spacing:1px;color:var(--cyan);border:1px solid #36e4ff66;border-radius:30px;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#11294c,#091a34);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 12px 30px #0002}
+.card h3{font-size:17px;margin:9px 0}.card p{font-size:13px;color:var(--muted)}
+.ico{font-size:27px}
+label{display:block;font-size:12px;color:#c9d8ed;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #35527d;border-radius:9px;background:#07162e;color:white;outline:none;font:inherit}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#061329;border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:12px;color:#dceaff;font-size:13px;line-height:1.7;min-height:55px}
+.notice{padding:13px;background:#d9b66d12;border-left:3px solid var(--gold);border-radius:7px;color:#d8e3f3;font-size:12px;line-height:1.7}
+.stat{font-size:27px;font-weight:bold;color:var(--cyan);margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px;margin-top:40px}
+@media(max-width:600px){nav{align-items:flex-start;flex-direction:column}.hero{padding:35px 19px}main{padding-left:13px;padding-right:13px}}
 </style>
 </head>
 <body>
 <header>
-<div class="container nav">
-<a href="index.html" class="brand">KRAI<span>ZEN</span></a>
-<button class="menu" id="menu">☰</button>
-<nav class="navlinks" id="links">
-<a href="index.html">Home</a>
-<a href="dashboard.html">University</a>
-<a href="ai-labs.html">AI Labs</a>
-<a href="#services">Services</a>
-<a href="#planner">Project Planner</a>
-</nav>
+<nav>
+<div><div class="logo">KRAIZEN</div><small>GLOBAL AI AGENCY</small></div>
+<div class="links">
+<a href="#services">Services</a><a href="#clients">Clients</a><a href="#brief">Client Brief</a><a href="#pricing">Estimator</a><a href="#proposal">Proposal</a><a href="#delivery">Delivery</a>
 </div>
+</nav>
 </header>
 
 <main>
 <section class="hero">
-<div class="container">
-<div class="eyebrow">KRAIZEN DIGITAL INNOVATION DIVISION</div>
-<h1>Build Bold Ideas.<br><span class="blue">Create Digital Impact.</span></h1>
-<p>KRAIZEN Agency explores creative, technological and AI-powered digital solutions — bringing ideas into structured projects and meaningful experiences.</p>
-<div class="actions">
-<a class="btn" href="#services">Explore Services ↗</a>
-<a class="btn btn-blue" href="#planner">Create Project Brief ↓</a>
-</div>
-<div class="stats">
-<div class="stat"><strong>DESIGN</strong><p>CREATIVE EXPERIENCES</p></div>
-<div class="stat"><strong>DEVELOP</strong><p>DIGITAL SOLUTIONS</p></div>
-<div class="stat"><strong>INNOVATE</strong><p>SMARTER WORKFLOWS</p></div>
-</div>
-</div>
+<div class="eyebrow">KRAIZEN • WORLDWIDE DIGITAL SOLUTIONS</div>
+<h1>Ideas into <span class="gradient">Intelligent Solutions.</span></h1>
+<p>A unified workspace for planning AI services, websites, apps, automation, branding, creative production and worldwide client projects.</p>
+<a class="btn" href="#brief">Create Client Brief</a>
+<a class="btn gold" href="#services">Explore Services</a>
 </section>
 
-<section id="services">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">WHAT WE EXPLORE</div>
-<h2>Our <span class="blue">Digital Services.</span></h2>
-<p>Explore the service areas and the kinds of projects they can support.</p>
-</div>
+<section class="section">
+<div class="head"><div><h2>Agency Overview</h2><div class="sub">Your project planning dashboard.</div></div><span class="tag">CONTROL CENTER</span></div>
 <div class="grid">
-<div class="card"><div class="icon">⌘</div><h3>Website Development</h3><p>Responsive websites, landing pages, portfolios and digital platforms.</p><small>WEB EXPERIENCES ↗</small></div>
-<div class="card"><div class="icon">▣</div><h3>App Concepts</h3><p>Mobile app planning, user journeys and interface concepts.</p><small>MOBILE INNOVATION ↗</small></div>
-<div class="card"><div class="icon">✧</div><h3>Graphic Design</h3><p>Brand identities, social media creatives and visual communication.</p><small>VISUAL DESIGN ↗</small></div>
-<div class="card"><div class="icon">▶</div><h3>Video & Editing</h3><p>Video concepts, editing plans, motion graphics and storytelling.</p><small>CREATIVE MEDIA ↗</small></div>
-<div class="card"><div class="icon">✦</div><h3>AI Solutions</h3><p>AI workflow planning, prompt systems and practical AI applications.</p><small>INTELLIGENT TOOLS ↗</small></div>
-<div class="card"><div class="icon">⟳</div><h3>Automation</h3><p>Workflow mapping, process improvement and automation concepts.</p><small>SMART WORKFLOWS ↗</small></div>
-<div class="card"><div class="icon">◇</div><h3>Digital Strategy</h3><p>Project planning, content strategy and digital growth research.</p><small>STRATEGIC THINKING ↗</small></div>
-<div class="card"><div class="icon">◎</div><h3>Research & Analysis</h3><p>Organize research questions, market observations and project insights.</p><small>DISCOVERY ↗</small></div>
-<div class="card"><div class="icon">⬡</div><h3>Technology Consulting</h3><p>Explore technology choices, requirements and development roadmaps.</p><small>TECHNOLOGY PLANNING ↗</small></div>
-</div>
+<div class="card"><div class="sub">Service Categories</div><div class="stat">06</div><div class="sub">Core service divisions</div></div>
+<div class="card"><div class="sub">Project Pipeline</div><div class="stat" id="projectCount">00</div><div class="sub">Locally saved in this page session</div></div>
+<div class="card"><div class="sub">Briefs Created</div><div class="stat" id="briefCount">00</div><div class="sub">Client planning documents</div></div>
+<div class="card"><div class="sub">Proposal Drafts</div><div class="stat" id="proposalCount">00</div><div class="sub">Proposal documents prepared</div></div>
 </div>
 </section>
 
-<section id="planner">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">PROJECT WORKSPACE</div>
-<h2>Turn Ideas Into <span class="blue">Project Briefs.</span></h2>
-<p>Prepare a project outline and keep a local demo record on this device.</p>
-</div>
-<div class="workspace">
-<div class="formgrid">
-<div class="field">
-<label for="projectName">Project name</label>
-<input id="projectName" placeholder="Example: Business website">
-</div>
-<div class="field">
-<label for="category">Service category</label>
-<select id="category">
-<option>Website Development</option>
-<option>App Concepts</option>
-<option>Graphic Design</option>
-<option>Video & Editing</option>
-<option>AI Solutions</option>
-<option>Automation</option>
-<option>Digital Strategy</option>
-<option>Research & Analysis</option>
-</select>
-</div>
-<div class="field full">
-<label for="description">Project description</label>
-<textarea id="description" placeholder="Describe the idea, goal and expected result..."></textarea>
-</div>
-<div class="field">
-<label for="priority">Priority</label>
-<select id="priority"><option>Normal</option><option>High</option><option>Exploration</option></select>
-</div>
-<div class="field">
-<label for="stage">Initial stage</label>
-<select id="stage"><option>Idea</option><option>Planning</option><option>Awaiting Review</option></select>
-</div>
-</div>
-<div class="form-actions">
-<button class="btn" id="saveProject">Save Project Brief</button>
-<button class="btn btn-blue" id="exportProjects">Export Project Data</button>
-</div>
-<div class="project-list" id="projectList"></div>
-<div class="notice">
-<strong style="color:var(--gold2)">Demo limitation:</strong>
-Project briefs are stored only in this browser on this device. This is not a real client database, login system or multi-user approval service. Never enter private client information here.
-</div>
-</div>
-</div>
-</section>
-
-<section>
-<div class="container">
-<div class="heading">
-<div class="eyebrow">OUR WORK PRINCIPLES</div>
-<h2>Built Around <span class="blue">Trust & Clarity.</span></h2>
-</div>
+<section class="section" id="services">
+<div class="head"><div><h2>Our Service Divisions</h2><div class="sub">One agency. Multiple digital capabilities.</div></div><span class="tag">SERVICE DIRECTORY</span></div>
 <div class="grid">
-<div class="card"><div class="icon">01</div><h3>Understand</h3><p>Clarify the actual problem, audience and project requirements before building.</p></div>
-<div class="card"><div class="icon">02</div><h3>Plan</h3><p>Define the scope, milestones, responsibilities and review process.</p></div>
-<div class="card"><div class="icon">03</div><h3>Improve</h3><p>Test, review and improve the work before considering a launch.</p></div>
-</div>
+<div class="card"><div class="ico">🤖</div><h3>AI Solutions</h3><p>AI assistants, business workflows, knowledge systems and AI integration planning.</p></div>
+<div class="card"><div class="ico">🌐</div><h3>Website Development</h3><p>Business websites, landing pages, portfolios, educational platforms and web applications.</p></div>
+<div class="card"><div class="ico">📱</div><h3>App Development</h3><p>Mobile app concepts, UI planning, feature specifications and development briefs.</p></div>
+<div class="card"><div class="ico">⚙️</div><h3>Automation Services</h3><p>Workflow mapping, approval processes, data organisation and task automation planning.</p></div>
+<div class="card"><div class="ico">🎨</div><h3>Branding & Design</h3><p>Brand identity, graphic design, presentation systems and social media design.</p></div>
+<div class="card"><div class="ico">🎬</div><h3>Video & Documentary</h3><p>Video concepts, editing plans, explainers, documentary scripts and production planning.</p></div>
 </div>
 </section>
 
-<section class="cta">
-<div class="container">
-<div class="eyebrow">KRAIZEN AGENCY</div>
-<h2>Ideas Deserve <span class="blue">Great Execution.</span></h2>
-<p>Explore the KRAIZEN ecosystem and discover new ways to learn, create and innovate.</p>
-<a href="index.html" class="btn">Back to Main Website ↗</a>
+<section class="section" id="clients">
+<div class="head"><div><h2>Worldwide Client Project Planner</h2><div class="sub">Organise project information and next steps.</div></div><span class="tag">PROJECT MANAGER</span></div>
+<div class="card">
+<label>Project name</label><input id="projectName" placeholder="Example: Business website redesign">
+<label>Client / organisation label</label><input id="clientName" placeholder="Use a business name or internal reference">
+<label>Service</label><select id="projectService"><option>AI Solutions</option><option>Website Development</option><option>App Development</option><option>Automation Services</option><option>Branding & Design</option><option>Video & Documentary</option></select>
+<label>Project status</label><select id="projectStatus"><option>New enquiry</option><option>Planning</option><option>Awaiting approval</option><option>In progress</option><option>Review</option><option>Delivered</option></select>
+<label>Project notes</label><textarea id="projectNotes" placeholder="Requirements, deadlines, deliverables and notes..."></textarea>
+<button class="btn" onclick="saveProject()">Add Project</button>
+<div class="output" id="projectOut">Your project summary will appear here.</div>
 </div>
 </section>
-</main>
+
+<section class="section" id="brief">
+<div class="head"><div><h2>Professional Client Brief Generator</h2><div class="sub">Prepare a clear project requirements document.</div></div><span class="tag">CLIENT ONBOARDING</span></div>
+<div class="card">
+<label>Business / project name</label><input id="bName" placeholder="Business name">
+<label>Industry</label><input id="bIndustry" placeholder="Example: Education, retail, technology">
+<label>What does the client need?</label><textarea id="bNeed" placeholder="Describe the problem or project goal..."></textarea>
+<label>Target audience</label><input id="bAudience" placeholder="Who will use the service?">
+<label>Required features / deliverables</label><textarea id="bFeatures" placeholder="List requested features and deliverables..."></textarea>
+<label>Preferred timeline</label><input id="bTimeline" placeholder="Example: To be agreed after scope review">
+<label>Additional notes</label><textarea id="bNotes" placeholder="Constraints, references and special requirements..."></textarea>
+<button class="btn" onclick="makeBrief()">Generate Client Brief</button><button class="btn ghost" onclick="copyOutput('briefOut')">Copy Brief</button>
+<div class="output" id="briefOut">Your client brief will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="head"><div><h2>Project Cost Estimator</h2><div class="sub">Create an indicative planning estimate. Not a market price quote.</div></div><span class="tag">ESTIMATION TOOL</span></div>
+<div class="card">
+<label>Service type</label><select id="costService"><option>Website Development</option><option>App Development</option><option>AI Solutions</option><option>Automation Services</option><option>Branding & Design</option><option>Video & Documentary</option></select>
+<label>Estimated work hours</label><input id="costHours" type="number" min="1" max="10000" value="10">
+<label>Planning rate per hour (INR)</label><input id="costRate" type="number" min="0" value="500">
+<label>Additional expenses (INR)</label><input id="costExtra" type="number" min="0" value="0">
+<label>Contingency percentage</label><input id="costBuffer" type="number" min="0" max="100" value="10">
+<button class="btn" onclick="estimateCost()">Calculate Estimate</button>
+<div class="output" id="costOut">Your estimate will appear here.</div>
+<div class="notice">Estimates are illustrative only. Confirm scope, taxes, licensing, third-party fees, revisions and payment terms before making any real quote. Get appropriate adult guidance for contracts and payments.</div>
+</div>
+</section>
+
+<section class="section" id="proposal">
+<div class="head"><div><h2>Professional Proposal Generator</h2><div class="sub">Create a proposal draft from your project details.</div></div><span class="tag">PROPOSAL BUILDER</span></div>
+<div class="card">
+<label>Proposal title</label><input id="pTitle" placeholder="Example: Digital Transformation Proposal">
+<label>Client / project</label><input id="pClient" placeholder="Client or project reference">
+<label>Problem to solve</label><textarea id="pProblem" placeholder="Describe the client's current challenge..."></textarea>
+<label>Proposed solution</label><textarea id="pSolution" placeholder="Explain the recommended service and approach..."></textarea>
+<label>Deliverables</label><textarea id="pDeliver" placeholder="List deliverables..."></textarea>
+<label>Estimated timeline</label><input id="pTime" placeholder="To be confirmed after project scoping">
+<label>Estimate reference (INR)</label><input id="pPrice" type="number" min="0" placeholder="Optional planning estimate">
+<button class="btn" onclick="makeProposal()">Generate Proposal</button><button class="btn ghost" onclick="copyOutput('proposalOut')">Copy Proposal</button>
+<div class="output" id="proposalOut">Your proposal will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="delivery">
+<div class="head"><div><h2>Client Approval & Delivery Center</h2><div class="sub">Review the project before final handover.</div></div><span class="tag">QUALITY CONTROL</span></div>
+<div class="card">
+<div class="notice">This is a manual checklist. It does not send client approvals or publish files.</div>
+<div id="deliveryChecks"></div>
+<div class="stat" id="deliveryProgress">0 / 10</div>
+<button class="btn ghost" onclick="resetDelivery()">Reset Checklist</button>
+</div>
+</section>
+
+<section class="section">
+<div class="head"><div><h2>Agency Workflow</h2><div class="sub">A clear process from enquiry to delivery.</div></div><span class="tag">WORKFLOW</span></div>
+<div class="grid">
+<div class="card"><h3>01 · Discover</h3><p>Understand the client's goals, needs, audience and constraints.</p></div>
+<div class="card"><h3>02 · Define</h3><p>Prepare scope, deliverables, timeline and a written estimate.</p></div>
+<div class="card"><h3>03 · Approve</h3><p>Obtain clear written approval before beginning agreed work.</p></div>
+<div class="card"><h3>04 · Create</h3><p>Develop, test and document the agreed solution.</p></div>
+<div class="card"><h3>05 · Review</h3><p>Collect feedback and complete agreed revisions.</p></div>
+<div class="card"><h3>06 · Deliver</h3><p>Hand over approved files and explain ongoing support.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="notice"><b>Important:</b> This page is a frontend agency planning workspace. It does not create real client accounts, send emails, accept payments, execute AI services, store projects in a cloud database or guarantee client results. Do not publish private client information here. Real client work requires secure systems, clear permissions, appropriate supervision and verified service delivery.</div>
+</section>
 
 <footer>
-<div class="container footerrow">
-<span>© <span id="year"></span> KRAIZEN Agency</span>
-<span>CREATE • INNOVATE • INSPIRE — INDIA TO THE WORLD</span>
-</div>
+<div class="logo">KRAIZEN</div>
+<p>Create • Innovate • Inspire</p>
+<p>India to the World</p>
+<p>Global AI Agency · Planning Workspace</p>
 </footer>
+</main>
 
 <script>
-const menu=document.getElementById("menu");
-const links=document.getElementById("links");
-menu.addEventListener("click",()=>{
-links.classList.toggle("open");
-});
-links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
-document.getElementById("year").textContent=new Date().getFullYear();
-
-const KEY="kraizen_agency_demo_projects_v1";
-function getProjects(){
-try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}
+let projects=0,briefs=0,proposals=0;
+const $=id=>document.getElementById(id);
+const v=id=>($(id)?.value||"").trim();
+const set=(id,s)=>{if($(id))$(id).textContent=s};
+const safe=(s,f="Not provided")=>s||f;
+function copyOutput(id){
+const s=$(id)?.textContent||"";
+if(!s||s.includes("will appear here")){alert("Generate the content first.");return}
+if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>alert("Copied!")).catch(()=>copyFallback(s));
+else copyFallback(s);
 }
-function renderProjects(){
-const list=document.getElementById("projectList");
-const projects=getProjects();
-list.innerHTML="";
-if(!projects.length){
-list.innerHTML='<p style="font-size:12px;color:#a4b1ce">No project briefs saved yet.</p>';
-return;
+function copyFallback(s){
+const t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();
+try{document.execCommand("copy");alert("Copied!")}catch(e){alert("Please copy manually.")}
+t.remove();
 }
-projects.forEach((p,index)=>{
-const item=document.createElement("div");
-item.className="project";
-const details=document.createElement("div");
-const title=document.createElement("h4");
-title.textContent=p.name;
-const desc=document.createElement("p");
-desc.textContent=p.category+" · "+p.priority+" priority · "+p.stage;
-details.append(title,desc);
-const status=document.createElement("span");
-status.className="status";
-status.textContent="DEMO PROJECT";
-item.append(details,status);
-list.append(item);
+function saveProject(){
+if(!v("projectName")){alert("Enter a project name first.");return}
+projects++;set("projectCount",String(projects).padStart(2,"0"));
+set("projectOut",`PROJECT SUMMARY\nName: ${v("projectName")}\nClient reference: ${safe(v("clientName"))}\nService: ${v("projectService")}\nStatus: ${v("projectStatus")}\nNotes: ${safe(v("projectNotes"))}\n\nPlanning entry created in this page session. It is not saved to a cloud database.`);
+}
+function makeBrief(){
+if(!v("bName")){alert("Enter a business or project name.");return}
+briefs++;set("briefCount",String(briefs).padStart(2,"0"));
+set("briefOut",`KRAIZEN — CLIENT PROJECT BRIEF\n================================\nBusiness / Project: ${v("bName")}\nIndustry: ${safe(v("bIndustry"))}\n\nCLIENT NEED\n${safe(v("bNeed"))}\n\nTARGET AUDIENCE\n${safe(v("bAudience"))}\n\nREQUIRED DELIVERABLES\n${safe(v("bFeatures"))}\n\nPREFERRED TIMELINE\n${safe(v("bTimeline"))}\n\nADDITIONAL NOTES\n${safe(v("bNotes"))}\n\nNEXT STEPS\n1. Confirm requirements.\n2. Define project scope.\n3. Review feasibility and estimate.\n4. Obtain written approval before work begins.`);
+}
+function estimateCost(){
+const h=Number(v("costHours")),r=Number(v("costRate")),e=Number(v("costExtra")),b=Number(v("costBuffer"));
+if(!Number.isFinite(h)||!Number.isFinite(r)||!Number.isFinite(e)||!Number.isFinite(b)||h<=0||r<0||e<0||b<0||b>100){alert("Please enter valid non-negative values. Hours must be above zero and contingency must be 0–100.");return}
+const base=h*r+e,buffer=base*b/100,total=base+buffer;
+set("costOut",`PROJECT ESTIMATE\nService: ${v("costService")}\nEstimated hours: ${h}\nRate per hour: ₹${r.toLocaleString("en-IN")}\nAdditional expenses: ₹${e.toLocaleString("en-IN")}\nBase estimate: ₹${base.toLocaleString("en-IN",{maximumFractionDigits:2})}\nContingency (${b}%): ₹${buffer.toLocaleString("en-IN",{maximumFractionDigits:2})}\n\nINDICATIVE TOTAL: ₹${total.toLocaleString("en-IN",{maximumFractionDigits:2})}\n\nThis is a planning calculation, not a confirmed quote.`);
+}
+function makeProposal(){
+if(!v("pTitle")){alert("Enter a proposal title.");return}
+proposals++;set("proposalCount",String(proposals).padStart(2,"0"));
+const price=v("pPrice");
+set("proposalOut",`KRAIZEN — PROJECT PROPOSAL\n================================\nTITLE: ${v("pTitle")}\nCLIENT / PROJECT: ${safe(v("pClient"))}\n\n1. UNDERSTANDING THE CHALLENGE\n${safe(v("pProblem"))}\n\n2. PROPOSED SOLUTION\n${safe(v("pSolution"))}\n\n3. DELIVERABLES\n${safe(v("pDeliver"))}\n\n4. ESTIMATED TIMELINE\n${safe(v("pTime"))}\n\n5. PLANNING ESTIMATE\n${price?"₹"+Number(price).toLocaleString("en-IN"):"To be confirmed after scope review"}\n\n6. APPROVAL & NEXT STEPS\nConfirm scope, deliverables, timeline, costs, revisions and written terms before work begins.\n\nPrepared using KRAIZEN Agency planning workspace. This draft is not a signed contract or binding offer.`);
+}
+const tasks=[
+"Client requirements are documented",
+"Project scope is confirmed",
+"Deliverables are clearly listed",
+"Timeline is agreed",
+"Estimate and terms are reviewed",
+"Required approvals are received",
+"Work has been tested",
+"Client feedback is reviewed",
+"Final files are checked",
+"Handover and support notes are prepared"
+];
+function setupChecks(){
+const root=$("deliveryChecks");
+tasks.forEach((task)=>{
+const row=document.createElement("label");row.style.display="flex";row.style.alignItems="center";row.style.gap="10px";row.style.padding="9px 0";row.style.borderBottom="1px solid #ffffff12";
+const c=document.createElement("input");c.type="checkbox";c.style.width="17px";c.style.flex="0 0 17px";c.addEventListener("change",updateChecks);
+const text=document.createElement("span");text.textContent=task;text.style.fontSize="13px";
+row.append(c,text);root.append(row);
 });
 }
-document.getElementById("saveProject").addEventListener("click",()=>{
-const name=document.getElementById("projectName").value.trim();
-const description=document.getElementById("description").value.trim();
-if(!name||!description){
-alert("Please enter a project name and description.");
-return;
+function updateChecks(){
+const all=[...$("deliveryChecks").querySelectorAll("input")],done=all.filter(x=>x.checked).length;
+set("deliveryProgress",`${done} / ${all.length} completed`);
 }
-const projects=getProjects();
-projects.unshift({
-name,
-description,
-category:document.getElementById("category").value,
-priority:document.getElementById("priority").value,
-stage:document.getElementById("stage").value,
-createdAt:new Date().toISOString()
-});
-try{
-localStorage.setItem(KEY,JSON.stringify(projects));
-document.getElementById("projectName").value="";
-document.getElementById("description").value="";
-renderProjects();
-alert("Project brief saved on this device.");
-}catch(e){
-alert("Could not save. Browser storage may be unavailable.");
+function resetDelivery(){
+$("deliveryChecks").querySelectorAll("input").forEach(x=>x.checked=false);updateChecks();
 }
-});
-document.getElementById("exportProjects").addEventListener("click",()=>{
-const data=JSON.stringify(getProjects(),null,2);
-const blob=new Blob([data],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="kraizen-agency-projects.json";
-a.click();
-URL.revokeObjectURL(url);
-});
-renderProjects();
+setupChecks();
 </script>
 </body>
 </html>
