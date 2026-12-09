@@ -1,18 +1,119 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Marketplace</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07142d">
+<title>KRAIZEN Commerce | Digital Marketplace</title>
 <style>
-:root{--bg:#07132d;--cyan:#42e8ff;--gold:#d9b76e;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:#f4f7ff;font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}main{max-width:1100px;margin:auto;padding:55px 5%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{padding:24px;border:1px solid #398aff55;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934)}.card h3{color:white}.card small{color:var(--gold)}input{width:100%;padding:14px;background:#08172f;border:1px solid #398aff66;border-radius:9px;color:white;margin:15px 0}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
-</style></head><body><header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
-<main><div class="eyebrow">KRAIZEN COMMERCE · DIGITAL MARKETPLACE</div><h1>Discover. Explore. Create.</h1><p>Explore digital product categories, creative resources and future marketplace ideas.</p>
-<input id="search" placeholder="Search categories..." oninput="filterCards()">
-<div class="grid" id="items">
-<div class="card"><h3>▣ Digital Products</h3><p>Templates, planners, guides and digital resources.</p><small>DIGITAL COLLECTION</small></div>
-<div class="card"><h3>✧ Creative Assets</h3><p>Design resources, graphics and creative concepts.</p><small>CREATIVE COLLECTION</small></div>
-<div class="card"><h3>⌘ Software & Tools</h3><p>Software concepts, productivity tools and utilities.</p><small>TECH COLLECTION</small></div>
-<div class="card"><h3>🎓 Learning Resources</h3><p>Study materials, skill guides and educational resources.</p><small>LEARNING COLLECTION</small></div>
-<div class="card"><h3>◈ Business Resources</h3><p>Business planning resources and startup templates.</p><small>BUSINESS COLLECTION</small></div>
-<div class="card"><h3>◎ Creator Store</h3><p>A future space for original creator products.</p><small>CREATOR COLLECTION</small></div>
-</div><p id="notice">This is a catalogue demo. Checkout, seller accounts and payments are not connected.</p>
-</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="creations.html">Creations</a> <a href="community.html">Community</a></footer>
-<script>function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#items .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none')}</script></body></html>
+:root{--blue:#176bff;--cyan:#39e5ff;--gold:#d8b66a;--white:#f4f8ff;--muted:#a9bad5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123b78,transparent 42%),linear-gradient(145deg,#050b19,#091a38 65%,#071126);color:var(--white);font-family:Arial,sans-serif}.wrap{width:min(1120px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:#061126ed;border-bottom:1px solid #d8b66a55;backdrop-filter:blur(12px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}a{color:inherit;text-decoration:none}.links a:hover{color:var(--cyan)}.hero{text-align:center;padding:72px 0 45px}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);margin:18px auto;background:linear-gradient(90deg,#fff,#65caff,#d8b66a);background-clip:text;color:transparent}.hero p,.sub{color:var(--muted);line-height:1.7;max-width:730px}.hero p{margin:0 auto 20px}.btn{display:inline-block;border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(110deg,#176bff,#21c8ee);color:white;font-weight:bold;cursor:pointer;margin:5px}.btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}.section{padding:34px 0}.section h2{font-size:29px;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(145deg,#11284b,#09162d);border:1px solid #4b8cff55;border-radius:16px;padding:21px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}.card h3{margin:10px 0}.card p{font-size:14px;color:var(--muted);line-height:1.6}.icon{font-size:29px}.panel{background:#0d2040;border:1px solid #4b8cff55;border-radius:16px;padding:22px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:13px;border-radius:9px;background:#07152c;border:1px solid #41639a;color:white;font:inherit}.field textarea{min-height:90px}.result{white-space:pre-wrap;background:#061126;border:1px dashed #4b8cff;padding:15px;border-radius:10px;min-height:100px;line-height:1.6;color:#dceaff}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.notice{font-size:12px;color:var(--muted);line-height:1.6}.price{font-size:23px;color:var(--cyan);font-weight:bold}.pill{font-size:11px;color:var(--gold);border:1px solid #d8b66a66;padding:5px 9px;border-radius:20px;display:inline-block}footer{text-align:center;border-top:1px solid #d8b66a55;padding:28px;color:var(--muted);font-size:13px;margin-top:40px}@media(max-width:650px){.two{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="logo" href="index.html">KRAI<span>ZEN</span></a>
+<div class="links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="agency.html">Agency</a><a href="global.html">Global</a><a href="community.html">Community</a></div>
+</nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">KRAIZEN COMMERCE • DIGITAL MARKETPLACE</div>
+<h1>Discover. Create. Trade.</h1>
+<p>A concept marketplace for digital products, creative services, learning resources and future business ideas.</p>
+<a class="btn" href="#categories">Explore Categories</a>
+<a class="btn alt" href="#seller">Create Seller Listing</a>
+</section>
+
+<section class="section" id="categories">
+<h2>Marketplace Categories</h2>
+<p class="sub">Explore possible categories for the KRAIZEN commerce ecosystem.</p>
+<div class="grid">
+<div class="card"><div class="icon">📚</div><h3>Digital Learning</h3><p>Study resources, templates, learning guides and educational material.</p><span class="pill">EDUCATION</span></div>
+<div class="card"><div class="icon">🎨</div><h3>Creative Products</h3><p>Design concepts, graphics, creative templates and digital assets.</p><span class="pill">CREATIVE</span></div>
+<div class="card"><div class="icon">💻</div><h3>Technology</h3><p>Software concepts, website services and digital solutions.</p><span class="pill">TECH</span></div>
+<div class="card"><div class="icon">🤖</div><h3>AI Resources</h3><p>Prompt collections, workflow guides and AI learning resources.</p><span class="pill">AI</span></div>
+<div class="card"><div class="icon">🎬</div><h3>Media Services</h3><p>Video editing, content planning and production services.</p><span class="pill">MEDIA</span></div>
+<div class="card"><div class="icon">🧩</div><h3>Business Tools</h3><p>Planning templates, productivity resources and business guides.</p><span class="pill">BUSINESS</span></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Marketplace Concept Products</h2>
+<p class="sub">Sample cards demonstrate how listings could look. These are not real products for sale.</p>
+<div class="grid">
+<div class="card"><div class="icon">📘</div><h3>Study Planner Template</h3><p>Organise subjects, weekly goals and revision tasks.</p><div class="price">Sample listing</div></div>
+<div class="card"><div class="icon">🎨</div><h3>Social Media Design Pack</h3><p>Creative layout concepts for digital content.</p><div class="price">Sample listing</div></div>
+<div class="card"><div class="icon">📊</div><h3>Business Planning Kit</h3><p>Idea validation and project planning templates.</p><div class="price">Sample listing</div></div>
+</div>
+</section>
+
+<section class="section" id="seller">
+<h2>Seller Listing Planner</h2>
+<p class="sub">Draft a product or service listing locally in your browser.</p>
+<div class="two">
+<div class="panel">
+<div class="field"><label>Listing title</label><input id="title" maxlength="80" placeholder="Your product or service name"></div>
+<div class="field"><label>Category</label><select id="category"><option>Digital Learning</option><option>Creative Products</option><option>Technology</option><option>AI Resources</option><option>Media Services</option><option>Business Tools</option></select></div>
+<div class="field"><label>Listing type</label><select id="kind"><option>Digital Product</option><option>Service</option><option>Learning Resource</option><option>Creative Asset</option></select></div>
+<div class="field"><label>Description</label><textarea id="description" maxlength="500" placeholder="Explain what the listing includes..."></textarea></div>
+<div class="field"><label>Indicative price (₹)</label><input id="price" type="number" min="0" max="1000000" placeholder="Optional"></div>
+<button class="btn" onclick="makeListing()">Generate Listing Preview</button>
+<button class="btn alt" onclick="resetForm()">Reset</button>
+</div>
+<div class="panel">
+<h3>Listing Preview</h3>
+<div class="result" id="result">Your listing preview will appear here.</div>
+<button class="btn" onclick="copyListing()">Copy Listing</button>
+<p class="notice">This does not publish a listing, collect payments, store seller accounts or connect buyers. Never publish personal contact details.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Commerce Trust Principles</h2>
+<div class="grid">
+<div class="card"><h3>🔐 Secure by Design</h3><p>Protect account information and payment data through appropriate secure systems.</p></div>
+<div class="card"><h3>📋 Clear Listings</h3><p>Describe products honestly and state limitations clearly.</p></div>
+<div class="card"><h3>🤝 Fair Trade</h3><p>Use transparent terms, pricing and support policies.</p></div>
+<div class="card"><h3>⚖️ Responsible Operations</h3><p>Follow applicable laws, platform rules and age requirements.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Explore KRAIZEN</h2>
+<div class="grid">
+<a class="card" href="agency.html"><div class="icon">💼</div><h3>Agency</h3><p>Digital service planning.</p></a>
+<a class="card" href="creations.html"><div class="icon">🎬</div><h3>Creations</h3><p>Creative studio.</p></a>
+<a class="card" href="global.html"><div class="icon">🌍</div><h3>Global</h3><p>Worldwide vision.</p></a>
+<a class="card" href="community.html"><div class="icon">👥</div><h3>Community</h3><p>Ideas and learning.</p></a>
+</div>
+</section>
+</main>
+<footer>KRAIZEN — Create • Innovate • Inspire<br>India to the World<br><br>Marketplace concept and local listing planner. © 2026 KRAIZEN.</footer>
+<script>
+function makeListing(){
+const title=document.getElementById('title').value.trim()||'Untitled Listing';
+const category=document.getElementById('category').value;
+const kind=document.getElementById('kind').value;
+const description=document.getElementById('description').value.trim()||'Description to be added';
+const price=document.getElementById('price').value;
+const priceText=price!==''&&Number(price)>=0?'₹'+Number(price).toLocaleString('en-IN'):'Not specified';
+const listing=`KRAIZEN MARKETPLACE LISTING\n\nTitle: ${title}\nCategory: ${category}\nType: ${kind}\nIndicative price: ${priceText}\n\nDESCRIPTION\n${description}\n\nSELLER CHECKLIST\n1. Confirm you have rights to offer this product or service.\n2. Describe exactly what is included.\n3. State delivery method and expected timelines.\n4. Explain support and refund terms clearly.\n5. Check applicable laws and platform requirements.\n6. Protect customer information.\n\nSTATUS: DRAFT PREVIEW — NOT PUBLISHED`;
+document.getElementById('result').textContent=listing;
+}
+function copyListing(){
+const t=document.getElementById('result').textContent;
+if(t.startsWith('Your listing')){alert('Generate the listing first.');return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Listing copied!')).catch(()=>alert('Select and copy the text manually.'));}
+else alert('Select and copy the text manually.');
+}
+function resetForm(){
+['title','description','price'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('category').selectedIndex=0;
+document.getElementById('kind').selectedIndex=0;
+document.getElementById('result').textContent='Your listing preview will appear here.';
+}
+</script>
+</body>
+</html>
