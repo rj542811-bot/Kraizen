@@ -2,188 +2,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08091b">
-<title>KRAIZEN Community | Learn Together</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b20">
+<title>KRAIZEN Community | Ideas & Collaboration</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#08091b;--panel:#151831;--line:#2c3150;--text:#f5f6ff;--muted:#aab0ca;--gold:#e8ca80;--cyan:#68e1ed;--purple:#a78bfa}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#28204b,transparent 38%),radial-gradient(ellipse at 90% 15%,#173b4b,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:5;background:#08091bf0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
-.links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.links a:hover{color:var(--gold)}
-.wrap{max-width:1150px;margin:auto;padding:0 20px}
-.hero{text-align:center;padding:78px 0 52px}
-.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin:16px auto;max-width:900px}
-.gradient{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--gold));background-clip:text;color:transparent}
-.hero p{max-width:720px;margin:20px auto;color:var(--muted);font-size:17px}
-.btn{display:inline-block;border:0;border-radius:11px;padding:12px 19px;margin:7px 4px;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#101326;font-weight:bold;cursor:pointer}
-.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
-.section{padding:42px 0}
-.heading{text-align:center;margin-bottom:25px}
-.heading h2{font-size:30px;margin:5px}
-.heading p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);padding:21px;border-radius:18px;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#7773bb}
-.symbol{font-size:31px}
-.card h3{margin:10px 0 5px}
-.card p{font-size:14px;color:var(--muted)}
-.tag{display:inline-block;padding:4px 9px;border:1px solid #454568;border-radius:25px;font-size:11px;color:var(--gold);margin:3px}
-.panel{background:linear-gradient(145deg,#191c38,#101326);border:1px solid var(--line);border-radius:20px;padding:24px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.step{padding:17px;border:1px solid var(--line);border-radius:14px;background:#0c1022}
-.step b{font-size:23px;color:var(--gold)}
-label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
-input,select,textarea{width:100%;padding:13px;background:#090c1e;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}
-textarea{min-height:100px}
-.result{display:none;white-space:pre-wrap;background:#090c1e;border:1px dashed #555477;padding:16px;border-radius:12px;margin-top:15px}
-.note{font-size:12px;color:var(--muted)}
-footer{text-align:center;padding:27px 15px;margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.notice{padding:15px;border:1px solid #6d5d36;border-radius:12px;background:#241f16;color:#f5dfaa;font-size:13px}
-@media(max-width:600px){nav{align-items:flex-start;flex-direction:column}.hero{padding:55px 0 35px}}
+:root{--bg:#050b20;--blue:#2868ff;--cyan:#38dcff;--gold:#d8b65c;--white:#f4f7ff;--muted:#aab8d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477,transparent 40%),var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d8b65c55;background:#050b20ed;position:sticky;top:0}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
+main{max-width:1100px;margin:auto;padding:60px 22px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p,.card p{color:var(--muted);line-height:1.7}.hero p{max-width:650px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:28px}.card{padding:23px;border-radius:16px;background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff55}.card:hover{border-color:var(--gold)}.symbol{font-size:30px}.card h3{margin:12px 0 7px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.panel{margin-top:40px;padding:25px;background:#0a1733;border:1px solid #d8b65c66;border-radius:17px}.panel input,.panel textarea,.panel select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.panel textarea{min-height:100px}.panel label{font-size:13px;color:var(--muted)}.btn{padding:13px 19px;border:1px solid #65dfff66;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);color:white;font-weight:bold;cursor:pointer}#result{white-space:pre-wrap;color:var(--cyan);line-height:1.7;margin-top:16px}.notice{margin-top:25px;color:var(--muted);line-height:1.7;font-size:13px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;margin-top:50px}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<a class="logo" href="index.html">KRAIZEN</a>
-<div class="links">
-<a href="index.html">Home</a>
-<a href="dashboard.html">University</a>
-<a href="ai-labs.html">AI Labs</a>
-<a href="creations.html">Creations</a>
-<a href="technologies.html">Technologies</a>
-<a href="global.html">Global</a>
-<a href="commerce.html">Commerce</a>
-<a href="careers.html">Careers</a>
-</div>
-</nav>
-</header>
-
+<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="creations.html">Creations</a><a href="global.html">Global</a><a href="careers.html">Careers</a></nav></header>
 <main>
-<section class="hero wrap">
-<div class="eyebrow">KRAIZEN LEARNING COMMUNITY</div>
-<h1>Learn Together. <span class="gradient">Grow Together.</span></h1>
-<p>A place for learners to explore ideas, build projects, share knowledge and discover opportunities through collaboration.</p>
-<a class="btn" href="#community-areas">Explore Community</a>
-<a class="btn secondary" href="#project-studio">Plan a Project</a>
-<p class="note">Create • Innovate • Inspire | India to the World</p>
+<section class="hero"><div class="eyebrow">KRAIZEN COMMUNITY / CONNECT & COLLABORATE</div><h1>One Community. <span>Many Ideas.</span></h1><p>A future space for learners, creators and innovators to explore ideas, build projects and learn together.</p></section>
+<h2>Community Spaces</h2>
+<section class="grid">
+<article class="card"><div class="symbol">✧</div><div class="tag">01 / IDEAS</div><h3>Ideas & Discussions</h3><p>Explore questions, share constructive ideas and learn from different perspectives.</p></article>
+<article class="card"><div class="symbol">◇</div><div class="tag">02 / BUILD</div><h3>Student Projects</h3><p>Plan useful projects and document what you learn while building them.</p></article>
+<article class="card"><div class="symbol">☆</div><div class="tag">03 / CHALLENGES</div><h3>Learning Challenges</h3><p>Practice skills through safe, educational and creative challenges.</p></article>
+<article class="card"><div class="symbol">◎</div><div class="tag">04 / GROUPS</div><h3>Learning Groups</h3><p>Discover subject-based and interest-based collaboration opportunities.</p></article>
+<article class="card"><div class="symbol">▦</div><div class="tag">05 / EVENTS</div><h3>Events & Workshops</h3><p>A future directory for learning events, workshops and project showcases.</p></article>
+<article class="card"><div class="symbol">↗</div><div class="tag">06 / SHOWCASE</div><h3>Creator Showcase</h3><p>Highlight original work with suitable privacy and moderation safeguards.</p></article>
 </section>
-
-<section class="section wrap" id="community-areas">
-<div class="heading">
-<div class="eyebrow">COMMUNITY SPACES</div>
-<h2>Explore & Participate</h2>
-<p>Discover learning and collaboration spaces.</p>
-</div>
-<div class="grid">
-<div class="card"><div class="symbol">👨‍🎓</div><h3>Student Community</h3><p>Share learning goals, celebrate progress and exchange study ideas.</p><span class="tag">Students</span><span class="tag">Learning</span></div>
-<div class="card"><div class="symbol">💡</div><h3>Ideas & Discussions</h3><p>Explore thoughtful discussions, questions and original ideas.</p><span class="tag">Ideas</span><span class="tag">Discussion</span></div>
-<div class="card"><div class="symbol">🚀</div><h3>Student Projects</h3><p>Showcase original school, coding, design and innovation projects.</p><span class="tag">Projects</span><span class="tag">Portfolio</span></div>
-<div class="card"><div class="symbol">🏆</div><h3>Challenges</h3><p>Practice skills through learning challenges and creative activities.</p><span class="tag">Practice</span><span class="tag">Creativity</span></div>
-<div class="card"><div class="symbol">📚</div><h3>Learning Groups</h3><p>Explore subject-focused groups for study and knowledge sharing.</p><span class="tag">Accounts</span><span class="tag">Science</span><span class="tag">Technology</span></div>
-<div class="card"><div class="symbol">🎯</div><h3>Events & Activities</h3><p>Discover educational events, workshops and community activities.</p><span class="tag">Events</span><span class="tag">Workshops</span></div>
-</div>
-</section>
-
-<section class="section wrap">
-<div class="heading">
-<div class="eyebrow">COMMUNITY VALUES</div>
-<h2>Build a Positive Learning Space</h2>
-</div>
-<div class="steps">
-<div class="step"><b>01</b><h3>Be Respectful</h3><p class="note">Respect different ideas, backgrounds and opinions.</p></div>
-<div class="step"><b>02</b><h3>Share Original Work</h3><p class="note">Give credit and never claim someone else's work as yours.</p></div>
-<div class="step"><b>03</b><h3>Help Each Other</h3><p class="note">Share useful knowledge and constructive feedback.</p></div>
-<div class="step"><b>04</b><h3>Stay Safe</h3><p class="note">Protect personal information and report inappropriate conduct.</p></div>
-</div>
-</section>
-
-<section class="section wrap" id="project-studio">
-<div class="heading">
-<div class="eyebrow">COMMUNITY PROJECT STUDIO</div>
-<h2>Project Idea Planner</h2>
-<p>Prepare an idea before presenting it to the community.</p>
-</div>
-<div class="panel">
-<label for="name">Project name</label>
-<input id="name" placeholder="Example: Student Study Helper">
-<label for="type">Project category</label>
-<select id="type">
-<option>Education</option>
-<option>Technology & Coding</option>
-<option>Graphic Design</option>
-<option>Video & Animation</option>
-<option>Business & Innovation</option>
-<option>Social Impact</option>
-</select>
-<label for="audience">Who can benefit?</label>
-<input id="audience" placeholder="Example: Class 11 students">
-<label for="idea">Describe your idea</label>
-<textarea id="idea" placeholder="What problem does your project solve?"></textarea>
-<button class="btn" type="button" onclick="generatePlan()">Generate Project Plan</button>
-<button class="btn secondary" type="button" onclick="clearPlan()">Clear</button>
-<div class="result" id="result"></div>
-<button class="btn secondary" id="copy" type="button" style="display:none" onclick="copyPlan()">Copy Plan</button>
-<p class="note">This is a local planning demo. It does not publish projects or send information to other users.</p>
-</div>
-</section>
-
-<section class="section wrap">
-<div class="notice">
-<strong>Community safety:</strong> Public posts, direct messages, accounts and group discussions are not active on this demo page. Before launching a real community, KRAIZEN needs secure accounts, privacy controls, reporting, moderation and clear safety rules. Young users must not share personal contact details or private information publicly.
-</div>
-</section>
-
-<section class="section wrap">
-<div class="panel">
-<div class="eyebrow">OUR COMMUNITY VISION</div>
-<h2>Knowledge Creates Opportunity.</h2>
-<p style="color:var(--muted)">We want to build a positive environment where learners can discover their strengths, practice useful skills and help each other grow.</p>
-<a class="btn secondary" href="dashboard.html">Explore University</a>
-<a class="btn secondary" href="careers.html">Explore Careers</a>
-</div>
+<section class="panel">
+<div class="eyebrow">PRIVATE IDEA PLANNER</div><h2>Plan a Community Project</h2>
+<label>Project title</label><input id="title" placeholder="Enter a project title">
+<label>Project category</label><select id="category"><option>Education</option><option>Technology</option><option>Creative Arts</option><option>Business Idea</option><option>Social Innovation</option></select>
+<label>Project description</label><textarea id="description" placeholder="Describe your idea and what you want to learn"></textarea>
+<button class="btn" onclick="createPlan()">Generate Project Plan</button>
+<button class="btn" onclick="copyPlan()" style="background:#14284c">Copy Plan</button>
+<div id="result"></div>
+<div class="notice">This planner runs only in your browser. It does not publish posts or connect users. A real community needs secure accounts, moderation, reporting, privacy controls and adult oversight before launch. Never share passwords, home addresses or private contact details.</div>
 </section>
 </main>
-
-<footer>
-<div class="logo">KRAIZEN</div>
-<p>Create • Innovate • Inspire</p>
-<p>India to the World</p>
-<p>© 2026 KRAIZEN. All rights reserved.</p>
-</footer>
-
+<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
 <script>
-let planText="";
-function generatePlan(){
-const n=document.getElementById("name").value.trim();
-const t=document.getElementById("type").value;
-const a=document.getElementById("audience").value.trim();
-const i=document.getElementById("idea").value.trim();
-if(!n||!a||!i){alert("Please fill in all fields.");return;}
-planText="KRAIZEN COMMUNITY PROJECT PLAN\n\nProject: "+n+"\nCategory: "+t+"\nBeneficiaries: "+a+"\nIdea: "+i+"\n\nNEXT STEPS\n1. Define the problem and purpose.\n2. Research who may benefit.\n3. Prepare a small project prototype.\n4. Check originality, privacy and safety.\n5. Collect constructive feedback.\n6. Improve and document the project.";
-document.getElementById("result").textContent=planText;
-document.getElementById("result").style.display="block";
-document.getElementById("copy").style.display="inline-block";
-}
-function clearPlan(){
-["name","audience","idea"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("result").style.display="none";
-document.getElementById("copy").style.display="none";
-planText="";
-}
-function copyPlan(){
-if(!planText)return;
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(planText).then(()=>alert("Project plan copied!")).catch(()=>alert("Copy unavailable."));
-}else{alert("Clipboard unavailable in this browser.");}
-}
+function createPlan(){let t=document.getElementById('title').value.trim(),c=document.getElementById('category').value,d=document.getElementById('description').value.trim();if(!t||!d){alert('Enter a title and description first.');return}document.getElementById('result').textContent='KRAIZEN PROJECT PLAN\n\nTitle: '+t+'\nCategory: '+c+'\nDescription: '+d+'\n\nNEXT STEPS\n1. Define the learning goal.\n2. Break the idea into small tasks.\n3. Identify tools and resources.\n4. Create a first draft or prototype.\n5. Review the result and improve it.\n6. Prepare a safe presentation.'}
+function copyPlan(){let t=document.getElementById('result').textContent;if(!t){alert('Generate a plan first.');return}navigator.clipboard?.writeText(t).then(()=>alert('Plan copied!')).catch(()=>alert('Clipboard unavailable.'))}
 </script>
 </body>
 </html>
