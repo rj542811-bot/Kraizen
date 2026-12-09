@@ -1,34 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b20">
-<title>KRAIZEN Commerce | Digital Marketplace</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Marketplace</title>
 <style>
-:root{--bg:#050b20;--panel:#0d1b3a;--blue:#2868ff;--cyan:#38dcff;--gold:#d8b65c;--white:#f4f7ff;--muted:#aab8d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477,transparent 40%),var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d8b65c55;background:#050b20ed;position:sticky;top:0}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
-main{max-width:1150px;margin:auto;padding:60px 22px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,72px);margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p,.card p{color:var(--muted);line-height:1.7}.hero p{max-width:650px;font-size:17px}.section{margin-top:48px}.section h2{font-size:27px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}.card{padding:23px;border-radius:16px;background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff55;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}.symbol{font-size:30px}.card h3{margin:12px 0 7px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.btn{border:1px solid #65dfff66;border-radius:9px;padding:12px 17px;background:linear-gradient(100deg,#245dff,#13bde9);color:white;font-weight:bold;cursor:pointer}.notice{margin-top:28px;padding:17px;border:1px solid #d8b65c77;border-radius:12px;color:var(--muted);line-height:1.7}.search{width:100%;padding:14px;background:#071127;border:1px solid #34517f;border-radius:9px;color:white;margin:12px 0 20px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;margin-top:50px}
-</style>
-</head>
-<body>
-<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="community.html">Community</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">KRAIZEN COMMERCE / DIGITAL MARKETPLACE</div><h1>Discover. Create. <span>Exchange.</span></h1><p>A planned marketplace for useful digital resources, creative assets, learning materials and productivity tools.</p></section>
-<section class="section"><h2>Explore Categories</h2><input class="search" id="search" placeholder="Search marketplace categories..." oninput="filterCards()">
-<div class="grid" id="products">
-<article class="card"><div class="symbol">▤</div><div class="tag">01 / LEARNING</div><h3>Study Resources</h3><p>Revision notes, practice worksheets, study planners and learning guides.</p></article>
-<article class="card"><div class="symbol">✦</div><div class="tag">02 / CREATIVE</div><h3>Design Assets</h3><p>Presentation templates, design resources and creative project assets.</p></article>
-<article class="card"><div class="symbol">⌘</div><div class="tag">03 / DIGITAL</div><h3>Website Templates</h3><p>Starter layouts, UI concepts and website design resources.</p></article>
-<article class="card"><div class="symbol">◎</div><div class="tag">04 / BUSINESS</div><h3>Business Tools</h3><p>Planning templates, checklists and productivity resources.</p></article>
-<article class="card"><div class="symbol">▶</div><div class="tag">05 / MEDIA</div><h3>Video & Media Packs</h3><p>Original video assets, editing resources and content planning tools.</p></article>
-<article class="card"><div class="symbol">✧</div><div class="tag">06 / AI</div><h3>AI Prompt Resources</h3><p>Prompt collections, workflow guides and responsible AI learning resources.</p></article>
-</div></section>
-<div class="notice"><strong style="color:var(--gold)">Marketplace preview:</strong> Product listings, checkout and payments are not active yet. No payment is collected on this demo page. Only publish content you own or have permission to distribute.</div>
-</main>
-<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
-<script>
-function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#products .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')}
-</script>
-</body>
-</html>
+:root{--bg:#07132d;--cyan:#42e8ff;--gold:#d9b76e;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:#f4f7ff;font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}main{max-width:1100px;margin:auto;padding:55px 5%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{padding:24px;border:1px solid #398aff55;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934)}.card h3{color:white}.card small{color:var(--gold)}input{width:100%;padding:14px;background:#08172f;border:1px solid #398aff66;border-radius:9px;color:white;margin:15px 0}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
+</style></head><body><header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
+<main><div class="eyebrow">KRAIZEN COMMERCE · DIGITAL MARKETPLACE</div><h1>Discover. Explore. Create.</h1><p>Explore digital product categories, creative resources and future marketplace ideas.</p>
+<input id="search" placeholder="Search categories..." oninput="filterCards()">
+<div class="grid" id="items">
+<div class="card"><h3>▣ Digital Products</h3><p>Templates, planners, guides and digital resources.</p><small>DIGITAL COLLECTION</small></div>
+<div class="card"><h3>✧ Creative Assets</h3><p>Design resources, graphics and creative concepts.</p><small>CREATIVE COLLECTION</small></div>
+<div class="card"><h3>⌘ Software & Tools</h3><p>Software concepts, productivity tools and utilities.</p><small>TECH COLLECTION</small></div>
+<div class="card"><h3>🎓 Learning Resources</h3><p>Study materials, skill guides and educational resources.</p><small>LEARNING COLLECTION</small></div>
+<div class="card"><h3>◈ Business Resources</h3><p>Business planning resources and startup templates.</p><small>BUSINESS COLLECTION</small></div>
+<div class="card"><h3>◎ Creator Store</h3><p>A future space for original creator products.</p><small>CREATOR COLLECTION</small></div>
+</div><p id="notice">This is a catalogue demo. Checkout, seller accounts and payments are not connected.</p>
+</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="creations.html">Creations</a> <a href="community.html">Community</a></footer>
+<script>function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#items .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none')}</script></body></html>
