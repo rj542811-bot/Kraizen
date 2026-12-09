@@ -4,749 +4,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05091b">
-<meta name="description" content="KRAIZEN AI Labs — Explore artificial intelligence, creative tools and innovation.">
-<title>KRAIZEN AI Labs — Intelligence Meets Imagination</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#071329">
+<title>KRAIZEN AI Labs — Advanced Command Center</title>
+<meta name="description" content="KRAIZEN AI Labs — Explore AI tools, prompts, research, coding and automation.">
 <style>
 :root{
---bg:#05091b;
---bg2:#09152f;
---panel:#0c1b3a;
---panel2:#11254c;
---blue:#2864ff;
---electric:#438cff;
---cyan:#45e4ff;
---gold:#d7b65d;
---gold2:#f4dfa0;
---white:#f5f8ff;
---muted:#a4b1ce;
---line:rgba(120,165,255,.19);
+  --bg:#061126;--panel:#0c1c38;--panel2:#10264a;
+  --blue:#287bff;--cyan:#42e8ff;--gold:#d9b76a;
+  --text:#eef5ff;--muted:#9db0ce;--line:rgba(112,164,255,.2);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-background:
-radial-gradient(ellipse at 85% 5%,rgba(40,100,255,.2),transparent 35%),
-radial-gradient(ellipse at 5% 45%,rgba(30,180,255,.08),transparent 35%),
-var(--bg);
-color:var(--white);
-font-family:'DM Sans',sans-serif;
+ margin:0;background:
+ radial-gradient(ellipse at 15% 0%,rgba(27,103,255,.2),transparent 38%),
+ radial-gradient(ellipse at 90% 25%,rgba(25,215,255,.09),transparent 30%),
+ var(--bg);color:var(--text);
+ font-family:Inter,system-ui,Arial,sans-serif;
 }
-a{text-decoration:none;color:inherit}
-button,input,select,textarea{font:inherit}
-.container{width:min(1150px,92%);margin:auto}
-.blue-text{
-background:linear-gradient(100deg,#fff,#7ebaff,#45e4ff);
--webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.gold{color:var(--gold2)}
-.eyebrow{
-color:var(--cyan);font-size:11px;font-weight:800;
-letter-spacing:3px;text-transform:uppercase;
-}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 header{
-position:sticky;top:0;z-index:50;
-background:rgba(5,9,27,.88);backdrop-filter:blur(18px);
-border-bottom:1px solid rgba(215,182,93,.24);
+ position:sticky;top:0;z-index:10;
+ background:rgba(5,15,34,.92);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+ padding:13px 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-mark{
-height:42px;width:42px;border-radius:13px;
-display:grid;place-items:center;
-background:linear-gradient(145deg,#347aff,#0c1d49);
-border:1px solid var(--gold);font-size:21px;font-weight:800;
-box-shadow:0 0 22px rgba(40,100,255,.35);
-}
-.brand-name{font:800 21px 'Space Grotesk';letter-spacing:2px}
-.brand-tag{font-size:9px;color:var(--gold2);letter-spacing:1.5px;margin-top:3px}
-.nav-links{display:flex;align-items:center;gap:23px}
-.nav-links a{font-size:12px;color:#c5d0e8}
-.nav-links a:hover{color:var(--cyan)}
-.nav-button{
-padding:11px 17px;border:1px solid var(--gold);
-border-radius:9px;color:var(--gold2)!important;
-}
-.menu-btn{
-display:none;background:transparent;color:white;
-border:1px solid var(--line);border-radius:8px;
-width:42px;height:42px;font-size:20px;
-}
-
-/* HERO */
-.hero{padding:90px 0 65px;text-align:center;position:relative;overflow:hidden}
-.hero:before{
-content:"";position:absolute;width:420px;height:420px;
-border-radius:50%;border:1px solid rgba(69,228,255,.09);
-left:50%;top:15px;transform:translateX(-50%);
-box-shadow:0 0 100px rgba(40,100,255,.1),inset 0 0 80px rgba(40,100,255,.08);
-pointer-events:none;
-}
-.hero-content{position:relative;z-index:1}
-.hero-pill{
-display:inline-flex;align-items:center;gap:9px;
-padding:9px 15px;border-radius:30px;
-border:1px solid rgba(69,228,255,.28);
-background:rgba(40,100,255,.1);
-font-size:11px;letter-spacing:1.5px;color:#c8edff;
-}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.hero h1{
-font:700 clamp(43px,7vw,78px)/1.08 'Space Grotesk';
-letter-spacing:-3px;margin:27px auto 18px;max-width:900px;
-}
-.hero p{max-width:680px;margin:auto;color:var(--muted);line-height:1.9;font-size:15px}
-.hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:29px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.toplinks{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.toplinks a:hover{color:var(--cyan)}
+.wrap{width:min(1180px,92%);margin:auto}
+.hero{padding:65px 0 35px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font-size:clamp(34px,7vw,65px);line-height:1.05;margin:17px 0}
+.gradient{background:linear-gradient(90deg,#fff,#59b5ff,#48efff);background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:700px;margin:15px auto;line-height:1.8}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
 .btn{
-display:inline-flex;align-items:center;justify-content:center;
-padding:14px 21px;border-radius:10px;font-size:12px;font-weight:800;
-cursor:pointer;transition:.25s;border:0;
+ border:1px solid rgba(76,190,255,.5);border-radius:12px;
+ padding:12px 18px;background:linear-gradient(120deg,#1763d9,#0d9acb);
+ color:white;font-weight:750;display:inline-block;
 }
-.btn-gold{background:linear-gradient(110deg,#f4dfa0,#d5ad4e);color:#071128}
-.btn-blue{background:rgba(40,100,255,.13);color:#e4f0ff;border:1px solid rgba(69,228,255,.4)}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.hero-stats{
-display:flex;justify-content:center;gap:55px;flex-wrap:wrap;
-margin-top:55px;padding-top:25px;border-top:1px solid var(--line);
-}
-.stat strong{font:700 21px 'Space Grotesk';color:var(--gold2)}
-.stat span{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:1px}
-
-/* SECTION */
-.section{padding:75px 0}
-.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
-.section-head h2{font:700 clamp(29px,5vw,43px) 'Space Grotesk';margin:12px 0}
-.section-head p{font-size:13px;color:var(--muted);line-height:1.8}
-.gold-line{width:65px;height:2px;margin:17px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-
-/* TOOLS */
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tool-card{
-padding:25px;border-radius:17px;min-height:225px;
-background:linear-gradient(145deg,rgba(17,37,79,.94),rgba(7,16,39,.96));
-border:1px solid var(--line);position:relative;overflow:hidden;
-transition:.3s;
-}
-.tool-card:after{
-content:"";position:absolute;bottom:0;left:22px;right:22px;height:1px;
-background:linear-gradient(90deg,transparent,var(--gold),transparent);
-}
-.tool-card:hover{transform:translateY(-6px);border-color:rgba(69,228,255,.55);box-shadow:0 15px 35px rgba(0,0,0,.25)}
-.tool-icon{
-width:49px;height:49px;border-radius:14px;display:grid;place-items:center;
-font-size:22px;margin-bottom:18px;
-background:rgba(40,100,255,.15);border:1px solid rgba(69,228,255,.3);
-}
-.tool-card h3{font:600 19px 'Space Grotesk';margin-bottom:9px}
-.tool-card p{font-size:12px;line-height:1.8;color:var(--muted);min-height:45px}
-.tool-link{display:inline-block;margin-top:16px;color:var(--gold2);font-size:11px;font-weight:800}
-
-/* WORKSPACE */
-.workspace{
-background:linear-gradient(145deg,rgba(15,34,73,.95),rgba(6,15,37,.98));
-border:1px solid rgba(215,182,93,.32);
-border-radius:22px;padding:30px;
-box-shadow:0 20px 65px rgba(0,0,0,.2);
-}
-.workspace-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
-.tab{
-border:1px solid var(--line);background:rgba(40,100,255,.08);
-color:#c8d9f7;padding:11px 15px;border-radius:9px;
-font-size:11px;font-weight:700;cursor:pointer;
-}
-.tab.active{background:linear-gradient(110deg,#2864ff,#1644b4);border-color:var(--cyan);color:white}
-.generator-panel{display:none}
-.generator-panel.active{display:block}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;color:#d8e5ff;font-weight:700}
-.field input,.field select,.field textarea{
-width:100%;padding:13px 14px;border-radius:9px;
-border:1px solid rgba(120,165,255,.25);
-background:#07132d;color:white;outline:none;font-size:13px;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-border-color:var(--cyan);box-shadow:0 0 0 3px rgba(69,228,255,.08);
-}
-.field select option{background:#09152f}
-.field textarea{min-height:110px;resize:vertical;line-height:1.6}
-.generate-row{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.output-wrap{margin-top:25px;display:none}
-.output-wrap.show{display:block}
-.output-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
-.output-head strong{font:600 15px 'Space Grotesk';color:var(--gold2)}
-.output{
-white-space:pre-wrap;overflow-wrap:anywhere;
-padding:18px;border-radius:12px;background:#030a1b;
-border:1px solid rgba(69,228,255,.23);
-color:#cbdcff;font-size:12px;line-height:1.8;min-height:130px;
-}
-.small-btn{
-padding:9px 13px;border-radius:8px;
-border:1px solid rgba(215,182,93,.5);
-background:rgba(215,182,93,.08);color:var(--gold2);
-font-size:10px;font-weight:800;cursor:pointer;
-}
-.small-btn:hover{background:rgba(215,182,93,.17)}
+.btn.secondary{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
 .notice{
-margin-top:20px;padding:14px 16px;border-radius:10px;
-background:rgba(40,100,255,.08);border:1px solid var(--line);
-font-size:11px;line-height:1.7;color:var(--muted);
+ border:1px solid rgba(217,183,106,.4);border-radius:13px;
+ background:rgba(217,183,106,.07);padding:13px 16px;
+ color:#e8d6ad;font-size:13px;line-height:1.6;margin:22px auto;
 }
-
-/* PRINCIPLES */
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.principle{
-padding:23px;border:1px solid var(--line);
-border-radius:15px;background:rgba(11,23,51,.7);
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat,.card,.workspace{
+ background:linear-gradient(145deg,rgba(17,41,77,.95),rgba(8,23,47,.96));
+ border:1px solid var(--line);border-radius:18px;padding:20px;
+ box-shadow:0 12px 35px rgba(0,0,0,.15);
 }
-.principle b{font:600 16px 'Space Grotesk';color:var(--gold2)}
-.principle p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:9px}
-
-/* FOOTER */
-footer{border-top:1px solid rgba(215,182,93,.24);background:#030716;padding:35px 0 22px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-row p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:9px}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a{font-size:11px;color:var(--muted)}
-.footer-links a:hover{color:var(--cyan)}
-.copyright{border-top:1px solid rgba(255,255,255,.08);margin-top:25px;padding-top:18px;color:#71809e;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-
-@media(max-width:850px){
-.tools-grid{grid-template-columns:repeat(2,1fr)}
-.nav-links{gap:12px}
-.nav-links a{font-size:10px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--cyan)}
+.stat small{color:var(--muted)}
+section{padding:28px 0;scroll-margin-top:85px}
+.sectionhead{margin-bottom:18px}
+.sectionhead h2{font-size:26px;margin:0 0 8px}
+.sectionhead p{color:var(--muted);margin:0;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{transition:.2s}
+.card:hover{border-color:rgba(66,232,255,.55);transform:translateY(-3px)}
+.card .ico{font-size:27px}
+.card h3{margin:12px 0 7px}
+.card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.tag{font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:800}
+.smallbtn{
+ background:#123765;color:#dff8ff;border:1px solid var(--line);
+ border-radius:9px;padding:9px 12px;margin-top:8px;
 }
-@media(max-width:650px){
-.nav{height:68px}
-.menu-btn{display:block}
-.nav-links{
-display:none;position:absolute;top:68px;left:0;right:0;
-background:rgba(5,9,27,.98);padding:15px 5%;
-flex-direction:column;align-items:stretch;
-border-bottom:1px solid var(--gold);
+.smallbtn:hover{border-color:var(--cyan)}
+.workspace{margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+input,textarea,select{
+ width:100%;background:#07162e;border:1px solid var(--line);
+ color:var(--text);padding:12px;border-radius:10px;outline:none;
 }
-.nav-links.open{display:flex}
-.nav-links a{padding:12px 3px;font-size:13px}
-.nav-button{text-align:center;margin-top:8px}
-.hero{padding:70px 0 45px}
-.hero h1{letter-spacing:-2px}
-.hero p{font-size:13px}
-.hero-stats{gap:22px}
-.section{padding:60px 0}
-.tools-grid,.principles{grid-template-columns:1fr}
-.workspace{padding:19px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.output-head{align-items:flex-start;flex-direction:column}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+.output{
+ background:#061329;border:1px solid var(--line);border-radius:12px;
+ padding:14px;min-height:65px;margin-top:12px;
+ color:#c6dcfa;white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.7;font-size:13px;
+}
+.toolsearch{margin:14px 0}
+.pillnav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.pillnav a{padding:9px 13px;border:1px solid var(--line);border-radius:30px;color:#c8dcfa;font-size:12px}
+.pillnav a:hover{border-color:var(--cyan);color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+ header{padding:12px 4%}.toplinks{gap:10px}
+ .hero{padding-top:45px}.stat{padding:14px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container nav">
-<a href="index.html" class="brand">
-<div class="brand-mark">K</div>
-<div>
-<div class="brand-name">KRAIZEN</div>
-<div class="brand-tag">AI LABS • INNOVATION DIVISION</div>
-</div>
-</a>
-<button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-<nav class="nav-links" id="navLinks">
-<a href="index.html">Home</a>
-<a href="dashboard.html">University</a>
-<a href="#tools">AI Tools</a>
-<a href="#studio">Prompt Studio</a>
-<a href="agency.html">Agency</a>
-<a href="index.html" class="nav-button">Main Website ↗</a>
-</nav>
-</div>
+ <a class="logo" href="index.html">KRAIZEN<span>.</span></a>
+ <nav class="toplinks">
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="agency.html">Agency</a>
+  <a href="creations.html">Creations</a>
+ </nav>
 </header>
 
-<main>
-<section class="hero">
-<div class="container hero-content">
-<div class="hero-pill"><span class="dot"></span> EXPLORE THE POWER OF INTELLIGENCE</div>
-<h1>Where Ideas Meet <span class="blue-text">Artificial Intelligence.</span></h1>
-<p>
-Welcome to KRAIZEN AI Labs — explore AI concepts, create smarter prompts,
-plan digital projects and discover new possibilities with intelligent technology.
-</p>
-<div class="hero-actions">
-<a href="#studio" class="btn btn-gold">Launch Prompt Studio ↗</a>
-<a href="#tools" class="btn btn-blue">Explore AI Tools ↓</a>
-</div>
-<div class="hero-stats">
-<div class="stat"><strong>CREATE</strong><span>SMARTER IDEAS</span></div>
-<div class="stat"><strong>EXPLORE</strong><span>NEW POSSIBILITIES</span></div>
-<div class="stat"><strong>INNOVATE</strong><span>BUILD THE FUTURE</span></div>
-</div>
-</div>
-</section>
+<main class="wrap">
+ <div class="hero">
+  <div class="eyebrow">CREATE • INNOVATE • INSPIRE</div>
+  <h1><span class="gradient">KRAIZEN AI LABS</span></h1>
+  <h2>Advanced AI Command Center</h2>
+  <p class="sub">One workspace for AI exploration, prompt creation, research planning, coding practice and automation ideas.</p>
+  <div class="actions">
+   <a class="btn" href="#workspace">Open AI Workspace</a>
+   <a class="btn secondary" href="#tools">Explore AI Tools</a>
+  </div>
+  <div class="notice">
+   <strong>Demo mode:</strong> This page provides working local tools and interface demos.
+   It is not yet connected to a live AI model, image generator, video generator, cloud database or external automation service.
+  </div>
+ </div>
 
-<section class="section" id="tools">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">AI TOOL DIRECTORY</div>
-<h2>Explore Your <span class="blue-text">AI Workspace.</span></h2>
-<div class="gold-line"></div>
-<p>Practical planning tools to help you organize ideas, write better prompts and design your next project.</p>
-</div>
+ <div class="stats">
+  <div class="stat"><strong>9</strong><small>AI Workspaces</small></div>
+  <div class="stat"><strong>∞</strong><small>Ideas to Explore</small></div>
+  <div class="stat"><strong>01</strong><small>Unified Command Center</small></div>
+ </div>
 
-<div class="tools-grid">
-<a href="#studio" class="tool-card">
-<div class="tool-icon">✦</div>
-<h3>AI Prompt Studio</h3>
-<p>Turn a simple idea into a structured prompt for an AI assistant.</p>
-<span class="tool-link">OPEN PROMPT STUDIO ↗</span>
-</a>
-<a href="#studio" class="tool-card" onclick="selectTab('business')">
-<div class="tool-icon">◈</div>
-<h3>AI Business Planner</h3>
-<p>Organize a business idea, audience, services and first steps.</p>
-<span class="tool-link">PLAN YOUR IDEA ↗</span>
-</a>
-<a href="#studio" class="tool-card" onclick="selectTab('website')">
-<div class="tool-icon">⌘</div>
-<h3>AI Website Planner</h3>
-<p>Create a structured website brief with pages and key features.</p>
-<span class="tool-link">PLAN A WEBSITE ↗</span>
-</a>
-<a href="#studio" class="tool-card" onclick="selectTab('content')">
-<div class="tool-icon">✧</div>
-<h3>Content Idea Builder</h3>
-<p>Generate a content brief for educational, creative or business topics.</p>
-<span class="tool-link">CREATE CONTENT IDEAS ↗</span>
-</a>
-<a href="#principles" class="tool-card">
-<div class="tool-icon">⬡</div>
-<h3>AI Learning Hub</h3>
-<p>Understand AI basics, responsible use and practical applications.</p>
-<span class="tool-link">EXPLORE LEARNING ↗</span>
-</a>
-<a href="research-agent.html" class="tool-card">
-<div class="tool-icon">◎</div>
-<h3>Research Workspace</h3>
-<p>Organize a research question, key topics and a research brief.</p>
-<span class="tool-link">OPEN WORKSPACE ↗</span>
-</a>
-</div>
-</div>
-</section>
+ <div class="pillnav">
+  <a href="#workspace">AI Chat</a><a href="#tools">Tools</a>
+  <a href="#prompts">Prompts</a><a href="#image">Image Studio</a>
+  <a href="#video">Video Studio</a><a href="#coding">Coding Lab</a>
+  <a href="#automation">Automation</a><a href="#research">Research</a>
+  <a href="#master">Master AI</a>
+ </div>
 
-<section class="section" id="studio">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
-<h2>AI <span class="blue-text">Prompt Studio.</span></h2>
-<div class="gold-line"></div>
-<p>Choose a workspace, enter your idea and generate a ready-to-copy prompt or planning brief.</p>
-</div>
+ <section id="workspace">
+  <div class="sectionhead">
+   <h2>01 / AI Chat Workspace</h2>
+   <p>Write an idea or question and prepare it for an AI assistant.</p>
+  </div>
+  <div class="workspace">
+   <label for="chatInput">Your message</label>
+   <textarea id="chatInput" placeholder="Example: Explain artificial intelligence in simple Hinglish..."></textarea>
+   <div class="actions" style="justify-content:flex-start">
+    <button class="btn" onclick="prepareChat()">Prepare Request</button>
+    <button class="btn secondary" onclick="copyText('chatOutput')">Copy Request</button>
+   </div>
+   <div class="output" id="chatOutput">Your prepared request will appear here.</div>
+   <p class="tag">LOCAL DEMO — NO LIVE AI CONNECTION</p>
+  </div>
+ </section>
 
-<div class="workspace">
-<div class="workspace-tabs">
-<button class="tab active" data-tab="prompt">✦ Prompt Builder</button>
-<button class="tab" data-tab="business">◈ Business Planner</button>
-<button class="tab" data-tab="website">⌘ Website Planner</button>
-<button class="tab" data-tab="content">✧ Content Builder</button>
-</div>
+ <section id="tools">
+  <div class="sectionhead">
+   <h2>02 / AI Tools Directory</h2>
+   <p>Explore popular platforms. Check their current features and age requirements before using them.</p>
+  </div>
+  <input class="toolsearch" id="toolSearch" oninput="filterTools()" placeholder="Search AI tools...">
+  <div class="grid" id="toolGrid">
+   <article class="card tool" data-name="google gemini research assistant">
+    <div class="ico">✦</div><span class="tag">AI ASSISTANT</span>
+    <h3>Google Gemini</h3><p>Explore AI assistance, learning and creative workflows.</p>
+    <a class="smallbtn" href="https://gemini.google.com/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+   <article class="card tool" data-name="canva design graphics presentation">
+    <div class="ico">◈</div><span class="tag">DESIGN</span>
+    <h3>Canva</h3><p>Explore graphic design, presentations and visual content.</p>
+    <a class="smallbtn" href="https://www.canva.com/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+   <article class="card tool" data-name="github coding development">
+    <div class="ico">⌘</div><span class="tag">DEVELOPMENT</span>
+    <h3>GitHub</h3><p>Learn coding, version control and project collaboration.</p>
+    <a class="smallbtn" href="https://github.com/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+   <article class="card tool" data-name="adobe creative design">
+    <div class="ico">▣</div><span class="tag">CREATIVE</span>
+    <h3>Adobe</h3><p>Discover creative tools for design and digital media.</p>
+    <a class="smallbtn" href="https://www.adobe.com/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+   <article class="card tool" data-name="hugging face machine learning">
+    <div class="ico">🤗</div><span class="tag">AI COMMUNITY</span>
+    <h3>Hugging Face</h3><p>Explore machine learning projects and open models.</p>
+    <a class="smallbtn" href="https://huggingface.co/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+   <article class="card tool" data-name="openai learning ai">
+    <div class="ico">◎</div><span class="tag">AI RESEARCH</span>
+    <h3>OpenAI</h3><p>Explore AI research, products and learning resources.</p>
+    <a class="smallbtn" href="https://openai.com/" target="_blank" rel="noopener">Explore platform ↗</a>
+   </article>
+  </div>
+ </section>
 
-<!-- PROMPT BUILDER -->
-<div class="generator-panel active" id="panel-prompt">
-<div class="form-grid">
-<div class="field">
-<label for="promptRole">AI role</label>
-<select id="promptRole">
-<option>Expert Teacher</option>
-<option>Business Consultant</option>
-<option>Website Designer</option>
-<option>Creative Director</option>
-<option>Research Assistant</option>
-<option>Marketing Strategist</option>
-<option>General AI Assistant</option>
-</select>
-</div>
-<div class="field">
-<label for="promptLanguage">Response language</label>
-<select id="promptLanguage">
-<option>Simple English</option>
-<option>Hindi</option>
-<option>Hinglish</option>
-<option>Professional English</option>
-</select>
-</div>
-<div class="field full">
-<label for="promptGoal">What do you want AI to do?</label>
-<textarea id="promptGoal" placeholder="Example: Explain Class 11 Accountancy journal entries with examples..."></textarea>
-</div>
-<div class="field">
-<label for="promptLevel">Level</label>
-<select id="promptLevel">
-<option>Beginner</option><option>Intermediate</option><option>Advanced</option>
-</select>
-</div>
-<div class="field">
-<label for="promptStyle">Output style</label>
-<select id="promptStyle">
-<option>Step-by-step explanation</option>
-<option>Detailed report</option>
-<option>Short and clear answer</option>
-<option>Practical action plan</option>
-<option>Creative ideas</option>
-</select>
-</div>
-</div>
-<div class="generate-row">
-<button class="btn btn-gold" onclick="generatePrompt()">Generate Prompt ✦</button>
-<button class="btn btn-blue" onclick="clearPanel('prompt')">Clear</button>
-</div>
-<div class="output-wrap" id="output-prompt">
-<div class="output-head"><strong>Your AI Prompt</strong><button class="small-btn" onclick="copyOutput('result-prompt')">COPY PROMPT</button></div>
-<div class="output" id="result-prompt"></div>
-</div>
-</div>
+ <section id="prompts">
+  <div class="sectionhead">
+   <h2>03 / Prompt Engineering Studio</h2>
+   <p>Create structured prompts for your projects.</p>
+  </div>
+  <div class="workspace">
+   <div class="row">
+    <div><label for="promptRole">AI role</label><input id="promptRole" placeholder="e.g. Business mentor"></div>
+    <div><label for="promptTask">Task</label><input id="promptTask" placeholder="e.g. Create a business plan"></div>
+   </div>
+   <p><label for="promptDetails">Extra instructions</label></p>
+   <textarea id="promptDetails" placeholder="Mention audience, language, format and limitations..."></textarea>
+   <button class="btn" onclick="makePrompt()">Generate Prompt</button>
+   <button class="smallbtn" onclick="copyText('promptOutput')">Copy</button>
+   <div class="output" id="promptOutput">Your prompt will appear here.</div>
+  </div>
+ </section>
 
-<!-- BUSINESS PLANNER -->
-<div class="generator-panel" id="panel-business">
-<div class="form-grid">
-<div class="field full">
-<label for="businessIdea">Business idea</label>
-<textarea id="businessIdea" placeholder="Example: A digital learning platform for students..."></textarea>
-</div>
-<div class="field">
-<label for="businessAudience">Target audience</label>
-<input id="businessAudience" placeholder="Example: Students, small businesses">
-</div>
-<div class="field">
-<label for="businessBudget">Starting budget</label>
-<select id="businessBudget">
-<option>Zero or very low budget</option>
-<option>Small budget</option>
-<option>Medium budget</option>
-<option>Not decided yet</option>
-</select>
-</div>
-<div class="field">
-<label for="businessGoal">Main goal</label>
-<select id="businessGoal">
-<option>Validate the idea</option>
-<option>Build a first prototype</option>
-<option>Understand the market</option>
-<option>Create a business plan</option>
-</select>
-</div>
-<div class="field">
-<label for="businessMarket">Market</label>
-<select id="businessMarket">
-<option>India</option><option>Worldwide</option><option>Local community</option><option>Not decided</option>
-</select>
-</div>
-</div>
-<div class="generate-row">
-<button class="btn btn-gold" onclick="generateBusiness()">Generate Business Brief ✦</button>
-<button class="btn btn-blue" onclick="clearPanel('business')">Clear</button>
-</div>
-<div class="output-wrap" id="output-business">
-<div class="output-head"><strong>Your Business Planning Brief</strong><button class="small-btn" onclick="copyOutput('result-business')">COPY BRIEF</button></div>
-<div class="output" id="result-business"></div>
-</div>
-</div>
+ <section id="image">
+  <div class="sectionhead">
+   <h2>04 / AI Image Studio</h2>
+   <p>Build a detailed image-generation prompt.</p>
+  </div>
+  <div class="workspace">
+   <input id="imageSubject" placeholder="What should the image show?">
+   <div class="row" style="margin-top:10px">
+    <select id="imageStyle"><option>Futuristic cinematic</option><option>3D cartoon</option><option>Photorealistic</option><option>Minimal premium</option><option>Digital illustration</option></select>
+    <select id="imageRatio"><option>16:9 landscape</option><option>1:1 square</option><option>9:16 portrait</option><option>4:3 landscape</option></select>
+   </div>
+   <button class="btn" style="margin-top:12px" onclick="makeImagePrompt()">Build Image Prompt</button>
+   <button class="smallbtn" onclick="copyText('imageOutput')">Copy</button>
+   <div class="output" id="imageOutput">Your image prompt will appear here.</div>
+   <p class="tag">PROMPT BUILDER ONLY — DOES NOT GENERATE AN IMAGE</p>
+  </div>
+ </section>
 
-<!-- WEBSITE PLANNER -->
-<div class="generator-panel" id="panel-website">
-<div class="form-grid">
-<div class="field full">
-<label for="websiteIdea">Website or app idea</label>
-<textarea id="websiteIdea" placeholder="Describe the website or app you want to build..."></textarea>
-</div>
-<div class="field">
-<label for="websiteType">Project type</label>
-<select id="websiteType">
-<option>Business website</option><option>Education platform</option>
-<option>AI tools platform</option><option>Portfolio website</option>
-<option>E-commerce concept</option><option>Community platform</option>
-</select>
-</div>
-<div class="field">
-<label for="websiteStyle">Design style</label>
-<select id="websiteStyle">
-<option>Luxury futuristic</option><option>Minimal professional</option>
-<option>Colourful creative</option><option>Modern technology</option>
-</select>
-</div>
-<div class="field">
-<label for="websiteDevice">Main device</label>
-<select id="websiteDevice">
-<option>Mobile and desktop</option><option>Mobile first</option><option>Desktop first</option>
-</select>
-</div>
-<div class="field">
-<label for="websiteFeatures">Important features</label>
-<input id="websiteFeatures" placeholder="Example: Dashboard, courses, search">
-</div>
-</div>
-<div class="generate-row">
-<button class="btn btn-gold" onclick="generateWebsite()">Generate Website Brief ✦</button>
-<button class="btn btn-blue" onclick="clearPanel('website')">Clear</button>
-</div>
-<div class="output-wrap" id="output-website">
-<div class="output-head"><strong>Your Website Planning Brief</strong><button class="small-btn" onclick="copyOutput('result-website')">COPY BRIEF</button></div>
-<div class="output" id="result-website"></div>
-</div>
-</div>
+ <section id="video">
+  <div class="sectionhead">
+   <h2>05 / AI Video Studio</h2>
+   <p>Plan a short video with scenes and narration ideas.</p>
+  </div>
+  <div class="workspace">
+   <input id="videoTopic" placeholder="Video topic">
+   <div class="row" style="margin-top:10px">
+    <select id="videoLength"><option>30 seconds</option><option>60 seconds</option><option>2 minutes</option><option>5 minutes</option></select>
+    <select id="videoStyle"><option>3D educational animation</option><option>Cinematic explainer</option><option>Cartoon storytelling</option><option>Professional presentation</option></select>
+   </div>
+   <button class="btn" style="margin-top:12px" onclick="makeVideoPlan()">Create Video Plan</button>
+   <button class="smallbtn" onclick="copyText('videoOutput')">Copy</button>
+   <div class="output" id="videoOutput">Your video plan will appear here.</div>
+   <p class="tag">VIDEO PLANNER — NOT A VIDEO GENERATOR</p>
+  </div>
+ </section>
 
-<!-- CONTENT BUILDER -->
-<div class="generator-panel" id="panel-content">
-<div class="form-grid">
-<div class="field full">
-<label for="contentTopic">Content topic</label>
-<textarea id="contentTopic" placeholder="Example: How students can use AI responsibly..."></textarea>
-</div>
-<div class="field">
-<label for="contentPlatform">Platform</label>
-<select id="contentPlatform">
-<option>YouTube</option><option>Instagram</option><option>Blog</option>
-<option>Educational notes</option><option>LinkedIn</option>
-</select>
-</div>
-<div class="field">
-<label for="contentFormat">Format</label>
-<select id="contentFormat">
-<option>Short video concept</option><option>Long-form outline</option>
-<option>Carousel outline</option><option>Educational article</option>
-<option>Presentation outline</option>
-</select>
-</div>
-<div class="field">
-<label for="contentAudience">Audience</label>
-<input id="contentAudience" placeholder="Example: Beginners, students">
-</div>
-<div class="field">
-<label for="contentTone">Tone</label>
-<select id="contentTone">
-<option>Educational and clear</option><option>Professional</option>
-<option>Friendly and engaging</option><option>Creative and inspiring</option>
-</select>
-</div>
-</div>
-<div class="generate-row">
-<button class="btn btn-gold" onclick="generateContent()">Generate Content Brief ✦</button>
-<button class="btn btn-blue" onclick="clearPanel('content')">Clear</button>
-</div>
-<div class="output-wrap" id="output-content">
-<div class="output-head"><strong>Your Content Brief</strong><button class="small-btn" onclick="copyOutput('result-content')">COPY BRIEF</button></div>
-<div class="output" id="result-content"></div>
-</div>
-</div>
+ <section id="coding">
+  <div class="sectionhead">
+   <h2>06 / AI Coding Lab</h2>
+   <p>Turn a project idea into a coding task brief.</p>
+  </div>
+  <div class="workspace">
+   <input id="codingIdea" placeholder="e.g. Build a student study planner website">
+   <select id="codingLevel" style="margin-top:10px">
+    <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+   </select>
+   <button class="btn" style="margin-top:12px" onclick="makeCodingPlan()">Create Coding Brief</button>
+   <button class="smallbtn" onclick="copyText('codingOutput')">Copy</button>
+   <div class="output" id="codingOutput">Your coding brief will appear here.</div>
+  </div>
+ </section>
 
-<div class="notice">
-<strong class="gold">Important:</strong> These tools create structured prompts and planning briefs in your browser. They do not connect to a live AI model yet. You can copy the result into an AI assistant for further help.
-</div>
-</div>
-</div>
-</section>
+ <section id="automation">
+  <div class="sectionhead">
+   <h2>07 / AI Automation Lab</h2>
+   <p>Plan a workflow before connecting any real services.</p>
+  </div>
+  <div class="workspace">
+   <input id="autoGoal" placeholder="e.g. Organize incoming student enquiries">
+   <div class="row" style="margin-top:10px">
+    <input id="autoTrigger" placeholder="Trigger — e.g. New form submitted">
+    <input id="autoResult" placeholder="Result — e.g. Save enquiry in a list">
+   </div>
+   <button class="btn" style="margin-top:12px" onclick="makeAutomation()">Build Workflow Plan</button>
+   <button class="smallbtn" onclick="copyText('automationOutput')">Copy</button>
+   <div class="output" id="automationOutput">Your workflow plan will appear here.</div>
+   <p class="tag">PLANNING ONLY — NO AUTOMATION IS RUNNING</p>
+  </div>
+ </section>
 
-<section class="section" id="principles">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">INTELLIGENCE WITH RESPONSIBILITY</div>
-<h2>Build a Better <span class="blue-text">AI Future.</span></h2>
-<div class="gold-line"></div>
-<p>Learn to use AI as a tool for thinking, creating and solving problems responsibly.</p>
-</div>
-<div class="principles">
-<div class="principle"><b>01 · Learn</b><p>Understand the basics of AI, how prompts work and where AI can be useful.</p></div>
-<div class="principle"><b>02 · Verify</b><p>Check important facts and calculations. AI can make mistakes and should not replace your judgment.</p></div>
-<div class="principle"><b>03 · Create</b><p>Use AI to support original ideas, learning and meaningful digital projects.</p></div>
-</div>
-</div>
-</section>
+ <section id="research">
+  <div class="sectionhead">
+   <h2>08 / AI Research Lab</h2>
+   <p>Structure a research brief and identify what needs verification.</p>
+  </div>
+  <div class="workspace">
+   <input id="researchTopic" placeholder="Research topic">
+   <textarea id="researchQuestion" style="margin-top:10px" placeholder="What do you want to find out?"></textarea>
+   <button class="btn" onclick="makeResearch()">Prepare Research Brief</button>
+   <button class="smallbtn" onclick="copyText('researchOutput')">Copy</button>
+   <div class="output" id="researchOutput">Your research brief will appear here.</div>
+  </div>
+ </section>
 
-<section class="section" style="padding-top:10px">
-<div class="container" style="text-align:center">
-<div class="eyebrow">KRAIZEN AI LABS</div>
-<h2 style="font:700 clamp(30px,5vw,46px) 'Space Grotesk';margin:14px 0">Imagine. <span class="blue-text">Explore. Create.</span></h2>
-<p style="color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:24px">Ideas are the beginning. Responsible innovation turns them into possibilities.</p>
-<a href="index.html" class="btn btn-gold">Return to KRAIZEN ↗</a>
-</div>
-</section>
+ <section id="master">
+  <div class="sectionhead">
+   <h2>09 / KRAIZEN Master AI</h2>
+   <p>Your future unified AI command system.</p>
+  </div>
+  <div class="grid">
+   <article class="card"><div class="ico">🧠</div><h3>Intelligence Hub</h3><p>Central workspace for connected AI services and approved tasks.</p></article>
+   <article class="card"><div class="ico">🔐</div><h3>Permission Center</h3><p>Important actions should require clear user approval.</p></article>
+   <article class="card"><div class="ico">📊</div><h3>Project Control</h3><p>Organize projects, tasks, progress and reports.</p></article>
+  </div>
+  <div class="notice">
+   Master AI is currently a planned interface, not an active autonomous agent.
+   A secure backend, authentication, approved integrations and server-side API key storage are required before real actions can run.
+  </div>
+ </section>
+
+ <section>
+  <div class="sectionhead">
+   <h2>What's next?</h2>
+   <p>Build the secure technology behind this interface.</p>
+  </div>
+  <div class="grid">
+   <article class="card"><h3>Backend Connection</h3><p>Secure server and real AI model integration.</p></article>
+   <article class="card"><h3>User Accounts</h3><p>Secure sign-in, user permissions and data protection.</p></article>
+   <article class="card"><h3>Cloud Workspace</h3><p>Saved projects, prompt history and cross-device access.</p></article>
+  </div>
+ </section>
 </main>
 
 <footer>
-<div class="container">
-<div class="footer-row">
-<div>
-<a href="index.html" class="brand">
-<div class="brand-mark">K</div>
-<div><div class="brand-name">KRAIZEN</div><div class="brand-tag">AI LABS</div></div>
-</a>
-<p>Intelligence meets imagination.<br>India to the World.</p>
-</div>
-<div class="footer-links">
-<a href="index.html">Home</a>
-<a href="dashboard.html">University</a>
-<a href="agency.html">Agency</a>
-<a href="research-agent.html">Research</a>
-</div>
-</div>
-<div class="copyright">
-<span>© <span id="year"></span> KRAIZEN. All rights reserved.</span>
-<span>CREATE • INNOVATE • INSPIRE</span>
-</div>
-</div>
+ <div class="logo">KRAIZEN<span>.</span></div>
+ <p>Create • Innovate • Inspire</p>
+ <p>India to the World</p>
+ <p>© 2026 KRAIZEN AI Labs. All rights reserved.</p>
 </footer>
 
 <script>
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",()=>{
-const open=navLinks.classList.toggle("open");
-menuBtn.setAttribute("aria-expanded",String(open));
-menuBtn.textContent=open?"✕":"☰";
-});
-
-navLinks.querySelectorAll("a").forEach(a=>{
-a.addEventListener("click",()=>{
-navLinks.classList.remove("open");
-menuBtn.setAttribute("aria-expanded","false");
-menuBtn.textContent="☰";
-});
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-function selectTab(name){
-const tab=document.querySelector('[data-tab="'+name+'"]');
-if(tab) tab.click();
+function val(id){return document.getElementById(id).value.trim()}
+function put(id,text){document.getElementById(id).textContent=text}
+function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text || text.startsWith("Your ")) return alert("First create some content.");
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
 }
-
-document.querySelectorAll(".tab").forEach(tab=>{
-tab.addEventListener("click",()=>{
-document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-document.querySelectorAll(".generator-panel").forEach(p=>p.classList.remove("active"));
-tab.classList.add("active");
-document.getElementById("panel-"+tab.dataset.tab).classList.add("active");
-});
-});
-
-function value(id){
-return document.getElementById(id).value.trim();
+function fallbackCopy(text){
+ const t=document.createElement("textarea");t.value=text;
+ document.body.appendChild(t);t.select();
+ try{document.execCommand("copy");alert("Copied!")}
+ catch(e){alert("Copy not supported. Please select and copy manually.")}
+ t.remove();
 }
-function putOutput(name,text){
-document.getElementById("result-"+name).textContent=text;
-document.getElementById("output-"+name).classList.add("show");
+function prepareChat(){
+ const q=val("chatInput");
+ if(!q)return alert("Enter your message first.");
+ put("chatOutput","KRAIZEN AI REQUEST — DEMO\n\nUser request:\n"+q+
+ "\n\nInstruction:\nAnswer clearly, accurately and step by step. Mention uncertainty and verify important facts.\n\nStatus: Prepared locally. Not sent to a live AI model.");
 }
-function generatePrompt(){
-const goal=value("promptGoal");
-if(!goal){alert("Please enter what you want AI to do.");return;}
-const result=
-"ROLE: "+value("promptRole")+"\n\n"+
-"OBJECTIVE:\n"+goal+"\n\n"+
-"LANGUAGE: "+value("promptLanguage")+"\n"+
-"LEVEL: "+value("promptLevel")+"\n"+
-"OUTPUT STYLE: "+value("promptStyle")+"\n\n"+
-"INSTRUCTIONS:\n"+
-"1. Understand the objective before answering.\n"+
-"2. Give accurate, clear and well-organized information.\n"+
-"3. Explain unfamiliar terms in simple language.\n"+
-"4. Use examples where they improve understanding.\n"+
-"5. Clearly mention uncertainty instead of inventing facts.\n"+
-"6. Finish with practical next steps when relevant.";
-putOutput("prompt",result);
+function makePrompt(){
+ const role=val("promptRole"),task=val("promptTask"),details=val("promptDetails");
+ if(!role||!task)return alert("Enter the AI role and task.");
+ put("promptOutput","Act as: "+role+
+ "\n\nYour task: "+task+
+ "\n\nAdditional instructions: "+(details||"Use clear and useful explanations.")+
+ "\n\nRequirements:\n1. Be accurate.\n2. Organize the response.\n3. Explain assumptions.\n4. Do not invent facts.\n5. Give practical next steps.");
 }
-function generateBusiness(){
-const idea=value("businessIdea");
-if(!idea){alert("Please describe your business idea.");return;}
-const result=
-"BUSINESS PLANNING BRIEF\n\n"+
-"IDEA:\n"+idea+"\n\n"+
-"TARGET AUDIENCE: "+(value("businessAudience")||"To be researched")+"\n"+
-"STARTING BUDGET: "+value("businessBudget")+"\n"+
-"MAIN GOAL: "+value("businessGoal")+"\n"+
-"MARKET: "+value("businessMarket")+"\n\n"+
-"ASK THE AI TO PREPARE:\n"+
-"1. A clear explanation of the business idea.\n"+
-"2. Customer problem and proposed solution.\n"+
-"3. Target audience and competitor research questions.\n"+
-"4. A simple, low-risk validation plan.\n"+
-"5. Essential skills and resources required.\n"+
-"6. A realistic first 30-day action plan.\n"+
-"7. Potential risks, costs and ethical considerations.\n\n"+
-"IMPORTANT: Do not promise guaranteed income. Identify assumptions that need real-world testing.";
-putOutput("business",result);
+function makeImagePrompt(){
+ const s=val("imageSubject");if(!s)return alert("Enter an image subject.");
+ put("imageOutput","Create an image showing: "+s+
+ "\nVisual style: "+val("imageStyle")+
+ "\nAspect ratio: "+val("imageRatio")+
+ "\nQuality: Detailed composition, coherent lighting, clean visual hierarchy, professional finish.");
 }
-function generateWebsite(){
-const idea=value("websiteIdea");
-if(!idea){alert("Please describe your website or app idea.");return;}
-const result=
-"WEBSITE / APP PROJECT BRIEF\n\n"+
-"PROJECT IDEA:\n"+idea+"\n\n"+
-"PROJECT TYPE: "+value("websiteType")+"\n"+
-"DESIGN DIRECTION: "+value("websiteStyle")+"\n"+
-"DEVICE PRIORITY: "+value("websiteDevice")+"\n"+
-"IMPORTANT FEATURES: "+(value("websiteFeatures")||"Recommend essential features")+"\n\n"+
-"ASK THE AI TO CREATE:\n"+
-"1. Project purpose and target audience.\n"+
-"2. Sitemap and page-by-page structure.\n"+
-"3. Homepage layout and visual design direction.\n"+
-"4. Mobile-responsive user experience.\n"+
-"5. Feature requirements and user journeys.\n"+
-"6. Accessibility, privacy and security considerations.\n"+
-"7. A development roadmap from prototype to launch.\n\n"+
-"TECHNICAL NOTE: Identify which features need a secure backend, database or external API. Never expose secret API keys in frontend code.";
-putOutput("website",result);
+function makeVideoPlan(){
+ const s=val("videoTopic");if(!s)return alert("Enter a video topic.");
+ put("videoOutput","VIDEO PLAN — DEMO\nTopic: "+s+
+ "\nDuration: "+val("videoLength")+
+ "\nStyle: "+val("videoStyle")+
+ "\n\nScene 1: Hook and introduce the topic.\nScene 2: Explain the first key idea.\nScene 3: Show a clear example.\nScene 4: Summarize the main lesson.\nScene 5: End with a useful takeaway.\n\nAdd narration, captions and suitable visuals to each scene.");
 }
-function generateContent(){
-const topic=value("contentTopic");
-if(!topic){alert("Please enter a content topic.");return;}
-const result=
-"CONTENT CREATION BRIEF\n\n"+
-"TOPIC:\n"+topic+"\n\n"+
-"PLATFORM: "+value("contentPlatform")+"\n"+
-"FORMAT: "+value("contentFormat")+"\n"+
-"AUDIENCE: "+(value("contentAudience")||"General audience")+"\n"+
-"TONE: "+value("contentTone")+"\n\n"+
-"ASK THE AI TO CREATE:\n"+
-"1. A clear central message.\n"+
-"2. An engaging opening idea.\n"+
-"3. A logical content structure.\n"+
-"4. Useful examples and key takeaways.\n"+
-"5. A suitable closing section.\n"+
-"6. Suggestions for original visuals.\n"+
-"7. A fact-checking checklist.\n\n"+
-"Keep the content original, useful, accurate and appropriate for the intended audience.";
-putOutput("content",result);
+function makeCodingPlan(){
+ const s=val("codingIdea");if(!s)return alert("Enter your project idea.");
+ put("codingOutput","CODING PROJECT BRIEF\nProject: "+s+
+ "\nLevel: "+val("codingLevel")+
+ "\n\n1. Define the main user problem.\n2. List essential features.\n3. Plan the page structure.\n4. Choose suitable technologies.\n5. Build one feature at a time.\n6. Test on mobile and desktop.\n7. Review security and accessibility.\n\nDo not publish secrets, passwords or API keys in frontend code.");
 }
-function clearPanel(name){
-const panel=document.getElementById("panel-"+name);
-panel.querySelectorAll("input,textarea").forEach(el=>el.value="");
-panel.querySelectorAll("select").forEach(el=>el.selectedIndex=0);
-document.getElementById("output-"+name).classList.remove("show");
+function makeAutomation(){
+ const goal=val("autoGoal"),trigger=val("autoTrigger"),result=val("autoResult");
+ if(!goal||!trigger||!result)return alert("Fill in the goal, trigger and result.");
+ put("automationOutput","WORKFLOW PLAN — NOT EXECUTED\nGoal: "+goal+
+ "\n\nTrigger: "+trigger+
+ "\n\nProposed steps:\n1. Receive the trigger.\n2. Validate the input.\n3. Check permission before sensitive actions.\n4. Process the approved task.\n5. Record the outcome.\n\nExpected result: "+result+
+ "\n\nBefore implementation: test safely, protect personal data and add error handling.");
 }
-async function copyOutput(id){
-const text=document.getElementById(id).textContent;
-try{
-await navigator.clipboard.writeText(text);
-alert("Copied successfully!");
-}catch(e){
-const area=document.createElement("textarea");
-area.value=text;
-document.body.appendChild(area);
-area.select();
-const copied=document.execCommand("copy");
-area.remove();
-alert(copied?"Copied successfully!":"Copy not available. Please select and copy the text.");
-}
-}
-</script>
-</body>
-</html>
+function makeResearch(){
+ const topic=val("researchTopic"),question=val("researchQuestion");
+ if(!topic||!question)return alert("Enter a topic and research question.");
+ put("researchOutput","RESEARCH BRIEF\nTopic: "+topic+
+ "\nResearch question: "+question+
+ "\n\nResearch steps:\n1. Define the scope.\n2. Find reliable primary sources.\n3. Compare multiple sources.\n4. Record publication dates.\n5. Separate facts from opinions.\n6. N
