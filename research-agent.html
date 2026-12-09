@@ -1,19 +1,343 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Research Agent</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071329">
+<title>KRAIZEN Research Agent</title>
 <style>
-:root{--bg:#07132d;--cyan:#42e8ff;--gold:#d9b76e;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:#f4f7ff;font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}main{max-width:1000px;margin:auto;padding:55px 5%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.panel{padding:24px;border:1px solid #398aff66;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934);margin:22px 0}input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#08172f;border:1px solid #398aff66;border-radius:8px;color:white}.btn{padding:12px 18px;background:linear-gradient(110deg,#1764e9,#24b9ef);color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}#result{white-space:pre-wrap;color:#e4f5ff;line-height:1.8}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
-</style></head><body><header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
-<main><div class="eyebrow">KRAIZEN RESEARCH AGENT · THINK DEEPER</div><h1>Turn Questions Into Research.</h1><p>Organise a research topic, define useful questions and create a structured research brief.</p>
-<div class="panel"><h2>Research Brief Builder</h2><form onsubmit="event.preventDefault();makeBrief()">
-<input id="topic" placeholder="Enter your research topic" required>
-<select id="purpose"><option>Learning and education</option><option>Business research</option><option>Technology research</option><option>Creative project</option><option>Career exploration</option></select>
-<textarea id="question" rows="4" placeholder="What do you want to understand?" required></textarea>
-<button class="btn">Generate Research Brief</button></form></div>
-<div class="panel"><h2>Your Research Brief</h2><p id="result">Your generated brief will appear here.</p><button class="btn" onclick="copyBrief()">Copy Brief</button></div>
-<p>Important: this page creates a local structured draft. It does not perform live internet research or connect to an AI model. Verify facts with reliable sources.</p>
-</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="ai-labs.html">AI Labs</a> <a href="global.html">Global</a></footer>
+:root{
+  --bg:#061126;--panel:#0c1d3b;--panel2:#10264a;
+  --blue:#2678ff;--cyan:#39e5ff;--gold:#d9b66f;
+  --text:#eef5ff;--muted:#9eb2d0;--line:rgba(80,153,255,.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(ellipse at 15% 0%,#123b78 0,transparent 36%),
+  radial-gradient(ellipse at 90% 20%,#073b59 0,transparent 30%),var(--bg);
+}
+header{
+  padding:18px 6%;display:flex;justify-content:space-between;
+  align-items:center;gap:15px;border-bottom:1px solid var(--line);
+  background:rgba(5,15,34,.8);position:sticky;top:0;z-index:5;
+  backdrop-filter:blur(14px)
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--cyan)}
+main{max-width:1150px;margin:auto;padding:35px 20px 70px}
+.hero{padding:35px 0 25px}
+.tag{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:14px 0}
+h1 span{color:var(--cyan)}
+p{color:var(--muted);line-height:1.7}
+.hero p{max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px;margin:24px 0}
+.card{
+  background:linear-gradient(145deg,rgba(17,42,80,.94),rgba(8,24,49,.94));
+  border:1px solid var(--line);border-radius:18px;padding:21px;
+  box-shadow:0 12px 35px rgba(0,0,0,.18)
+}
+.card h3{margin:8px 0;color:#fff}
+.icon{font-size:25px}
+.small{font-size:12px;color:var(--muted)}
+section{margin-top:35px}
+.section-title{font-size:25px;margin-bottom:7px}
+label{display:block;font-size:13px;color:#c9d9f2;margin:14px 0 7px}
+input,textarea,select{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid var(--line);background:#07162f;color:white;
+  outline:none;font:inherit
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+button{
+  border:0;border-radius:10px;padding:12px 18px;
+  background:linear-gradient(100deg,var(--blue),#087fbd);
+  color:white;font-weight:bold;cursor:pointer;margin-top:14px
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#18345e;border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.output{
+  white-space:pre-wrap;background:#061329;border:1px solid var(--line);
+  border-radius:12px;padding:16px;margin-top:15px;min-height:80px;
+  color:#dceaff;line-height:1.7
+}
+.checklist{display:grid;gap:12px;margin-top:15px}
+.checklist label{display:flex;align-items:flex-start;gap:10px;margin:0}
+.checklist input{width:auto;margin-top:2px;accent-color:#25c8ee}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+.gold{color:var(--gold)}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KRAIZEN<span>.</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="ai-labs.html">AI Labs</a>
+    <a href="creations.html">Creations</a>
+    <a href="global.html">Global</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="tag">KRAIZEN INTELLIGENCE DIVISION</div>
+    <h1>Research <span>Agent.</span></h1>
+    <p>Turn questions into structured research projects. Organise ideas, plan investigations, verify sources and prepare professional reports in one workspace.</p>
+    <div class="actions">
+      <a href="#workspace"><button>Start Research</button></a>
+      <a href="#verification"><button class="secondary">Verification Center</button></a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🔎</div>
+      <h3>Research Planner</h3>
+      <p class="small">Define your question, subject and research scope.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Source Verification</h3>
+      <p class="small">Record sources and check their reliability.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Idea & Findings Log</h3>
+      <p class="small">Organise evidence, observations and open questions.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📄</div>
+      <h3>Report Builder</h3>
+      <p class="small">Create a clear outline for your final report.</p>
+    </div>
+  </div>
+
+  <section id="workspace">
+    <div class="tag">01 / WORKSPACE</div>
+    <h2 class="section-title">Create a Research Project</h2>
+    <p>Enter your topic and build a research brief.</p>
+    <div class="card">
+      <label for="topic">Research topic</label>
+      <input id="topic" placeholder="Example: How artificial intelligence is changing education">
+      <label for="subject">Research category</label>
+      <select id="subject">
+        <option>Education</option>
+        <option>Artificial Intelligence</option>
+        <option>Business & Economics</option>
+        <option>Science & Technology</option>
+        <option>History & Society</option>
+        <option>Environment</option>
+        <option>Other</option>
+      </select>
+      <label for="scope">Research objective</label>
+      <textarea id="scope" placeholder="What exactly do you want to understand?"></textarea>
+      <label for="audience">Who is this research for?</label>
+      <select id="audience">
+        <option>Students</option>
+        <option>General audience</option>
+        <option>Business professionals</option>
+        <option>Teachers and educators</option>
+        <option>Personal learning</option>
+      </select>
+      <div class="actions">
+        <button onclick="buildBrief()">Generate Research Brief</button>
+        <button class="secondary" onclick="clearWorkspace()">Clear</button>
+      </div>
+      <div class="output" id="brief">Your research brief will appear here.</div>
+      <button class="secondary" onclick="copyText('brief')">Copy Brief</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">02 / FINDINGS</div>
+    <h2 class="section-title">Research Findings Log</h2>
+    <p>Record what you discover and where the information came from.</p>
+    <div class="card">
+      <label for="finding">Finding or observation</label>
+      <textarea id="finding" placeholder="Write a finding in your own words..."></textarea>
+      <label for="source">Source name or URL</label>
+      <input id="source" placeholder="Enter the source you consulted">
+      <label for="reliability">Source status</label>
+      <select id="reliability">
+        <option>Not checked yet</option>
+        <option>Verified from multiple sources</option>
+        <option>Primary source</option>
+        <option>Needs further verification</option>
+      </select>
+      <button onclick="addFinding()">Add Finding</button>
+      <div id="findings" class="output">No findings added yet.</div>
+      <button class="secondary" onclick="copyText('findings')">Copy Findings</button>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="tag">03 / QUALITY CONTROL</div>
+    <h2 class="section-title">Source Verification Center</h2>
+    <p>Use this checklist before relying on information.</p>
+    <div class="card checklist">
+      <label><input type="checkbox"> I identified the author or organisation.</label>
+      <label><input type="checkbox"> I checked the publication date.</label>
+      <label><input type="checkbox"> I checked the original source where possible.</label>
+      <label><input type="checkbox"> I compared important claims with another reliable source.</label>
+      <label><input type="checkbox"> I separated facts from opinions.</label>
+      <label><input type="checkbox"> I recorded sources for important claims.</label>
+      <label><input type="checkbox"> I checked for missing context or possible bias.</label>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">04 / REPORT BUILDER</div>
+    <h2 class="section-title">Create a Report Outline</h2>
+    <div class="card">
+      <label for="reportTitle">Report title</label>
+      <input id="reportTitle" placeholder="Enter report title">
+      <label for="keyQuestion">Main research question</label>
+      <textarea id="keyQuestion" placeholder="What question should the report answer?"></textarea>
+      <label for="keyPoints">Important points to include</label>
+      <textarea id="keyPoints" placeholder="Add your main findings and supporting points"></textarea>
+      <button onclick="buildReport()">Build Report Outline</button>
+      <div class="output" id="report">Your report outline will appear here.</div>
+      <button class="secondary" onclick="copyText('report')">Copy Report Outline</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">05 / RESEARCH PRINCIPLES</div>
+    <h2 class="section-title">Research with Integrity</h2>
+    <div class="grid">
+      <div class="card"><h3 class="gold">Accuracy</h3><p class="small">Do not present unverified claims as facts.</p></div>
+      <div class="card"><h3 class="gold">Transparency</h3><p class="small">Keep track of sources, assumptions and limitations.</p></div>
+      <div class="card"><h3 class="gold">Originality</h3><p class="small">Use your own analysis and credit other people's work.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">KRAIZEN<span>.</span></div>
+  <p>Create • Innovate • Inspire</p>
+  <p class="small">India to the World · Research Workspace</p>
+  <p class="small">This page organises your work locally. It does not independently browse the internet or verify claims.</p>
+</footer>
+
 <script>
-function makeBrief(){let t=document.getElementById('topic').value;let p=document.getElementById('purpose').value;let q=document.getElementById('question').value;document.getElementById('result').textContent='RESEARCH TOPIC: '+t+'\nPURPOSE: '+p+'\nMAIN QUESTION: '+q+'\n\nRESEARCH STEPS:\n1. Define the scope and key terms.\n2. Find reliable and relevant sources.\n3. Compare evidence from multiple sources.\n4. Record findings and source links.\n5. Summarise conclusions and limitations.'}
-function copyBrief(){let s=document.getElementById('result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>alert('Brief copied.')).catch(()=>alert('Please select and copy the brief manually.'))}else{alert('Please select and copy the brief manually.')}}
-</script></body></html>
+function val(id){return document.getElementById(id).value.trim()}
+
+function buildBrief(){
+  const topic=val("topic");
+  if(!topic){alert("Please enter a research topic.");return}
+  const text=
+`KRAIZEN RESEARCH BRIEF
+======================
+
+TOPIC
+${topic}
+
+CATEGORY
+${val("subject")}
+
+OBJECTIVE
+${val("scope")||"Objective to be defined."}
+
+TARGET AUDIENCE
+${val("audience")}
+
+RESEARCH PLAN
+1. Define the main research question.
+2. Identify reliable primary and secondary sources.
+3. Collect relevant evidence.
+4. Compare information from multiple sources.
+5. Record limitations and unanswered questions.
+6. Prepare a structured report.
+
+IMPORTANT
+Verify every important claim before using it.`;
+  document.getElementById("brief").textContent=text;
+}
+
+function clearWorkspace(){
+  ["topic","scope"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("brief").textContent="Your research brief will appear here.";
+}
+
+let entries=[];
+function addFinding(){
+  const finding=val("finding");
+  if(!finding){alert("Please enter a finding first.");return}
+  entries.push({
+    finding,
+    source:val("source")||"Source not provided",
+    status:val("reliability")
+  });
+  document.getElementById("findings").textContent=entries.map((e,i)=>
+    `${i+1}. FINDING\n${e.finding}\nSOURCE: ${e.source}\nSTATUS: ${e.status}`
+  ).join("\n\n--------------------\n\n");
+  document.getElementById("finding").value="";
+  document.getElementById("source").value="";
+}
+
+function buildReport(){
+  const title=val("reportTitle")||"Research Report";
+  const question=val("keyQuestion")||"Add your research question.";
+  const points=val("keyPoints")||"Add your verified findings.";
+  document.getElementById("report").textContent=
+`${title.toUpperCase()}
+${"=".repeat(Math.min(title.length,50))}
+
+1. INTRODUCTION
+Introduce the topic and explain why it matters.
+
+2. RESEARCH QUESTION
+${question}
+
+3. BACKGROUND
+Explain the context and important definitions.
+
+4. KEY FINDINGS
+${points}
+
+5. ANALYSIS
+Explain what the evidence means and compare different viewpoints.
+
+6. LIMITATIONS
+Mention gaps, uncertainties and limitations.
+
+7. CONCLUSION
+Summarise the evidence-based answer.
+
+8. REFERENCES
+List the sources you actually consulted.`;
+}
+
+function copyText(id){
+  const text=document.getElementById(id).textContent;
+  if(!text || text.includes("will appear here") || text.includes("No findings")){
+    alert("There is no content to copy yet.");return;
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert("Copied successfully!"))
+      .catch(()=>fallbackCopy(text));
+  }else{fallbackCopy(text)}
+}
+function fallbackCopy(text){
+  const area=document.createElement("textarea");
+  area.value=text;document.body.appendChild(area);
+  area.select();
+  try{document.execCommand("copy");alert("Copied successfully!")}
+  catch(e){alert("Please select and copy the text manually.")}
+  area.remove();
+}
+</script>
+</body>
+</html>
