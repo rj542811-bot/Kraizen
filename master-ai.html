@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061126">
+<title>KRAIZEN Master AI</title>
+<style>
+:root{--bg:#061126;--panel:#0c1d3b;--blue:#2678ff;--cyan:#39e5ff;--gold:#d9b66f;--white:#f1f6ff;--muted:#a3b6d2;--line:rgba(75,151,255,.23)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#123b78,transparent 35%),radial-gradient(ellipse at 90% 25%,#06445a,transparent 30%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#061329ed;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:22px;letter-spacing:3px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:12px;color:var(--muted)}
+nav a:hover{color:var(--cyan)}
+main{width:min(1150px,90%);margin:auto}
+.hero{padding:55px 0 35px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:15px 0}
+.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#5790ff);color:transparent;background-clip:text}
+p{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#10284b,#091a34);margin-bottom:15px}
+.card h3{margin:9px 0}
+.icon{font-size:26px}
+.small{font-size:12px;color:var(--muted)}
+section{padding:28px 0}
+label{display:block;margin:13px 0 7px;font-size:13px;color:#d4e2f7}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;background:#071831;color:white;border:1px solid var(--line);font:inherit;outline:none}
+textarea{min-height:95px;resize:vertical}
+button{padding:12px 17px;border:0;border-radius:9px;background:linear-gradient(100deg,#2678ff,#087eaf);color:white;font-weight:bold;cursor:pointer;margin-top:13px}
+button.secondary{background:#10264a;border:1px solid var(--line);color:var(--cyan)}
+button:hover{filter:brightness(1.15)}
+.output{white-space:pre-wrap;background:#061329;border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:14px;line-height:1.7;color:#dceaff;min-height:65px}
+.status{display:inline-block;padding:5px 9px;border:1px solid #d9b66f66;color:var(--gold);border-radius:20px;font-size:10px}
+.task{padding:13px;margin-top:9px;background:#071831;border:1px solid var(--line);border-radius:10px}
+.task strong{display:block;margin-bottom:5px}
+footer{text-align:center;padding:30px;border-top:1px solid var(--line);margin-top:35px;color:var(--muted);font-size:12px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}nav{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">KRAIZEN<span>.</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="dashboard.html">DASHBOARD</a>
+<a href="ai-labs.html">AI LABS</a>
+<a href="agency.html">AGENCY</a>
+<a href="research-agent.html">RESEARCH</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="kicker">KRAIZEN INTELLIGENCE SYSTEM</div>
+<h1>Master <span class="gradient">AI.</span></h1>
+<p>A central workspace to organise AI ideas, plan projects, coordinate workflows and review actions before approval.</p>
+<span class="status">PROTOTYPE · LOCAL WORKSPACE</span>
+</section>
+
+<section>
+<div class="kicker">01 / CONTROL CENTER</div>
+<h2>AI Workspace</h2>
+<div class="grid">
+<div class="card"><div class="icon">🧠</div><h3>AI Planning</h3><p class="small">Turn an idea into a structured project plan.</p></div>
+<div class="card"><div class="icon">🔬</div><h3>Research</h3><p class="small">Organise research questions and source checks.</p><a href="research-agent.html">Open Research →</a></div>
+<div class="card"><div class="icon">🎬</div><h3>Creative Studio</h3><p class="small">Plan scripts, videos and creative projects.</p><a href="creations.html">Open Creations →</a></div>
+<div class="card"><div class="icon">💻</div><h3>Technology</h3><p class="small">Prepare software and automation project briefs.</p><a href="technologies.html">Open Technologies →</a></div>
+<div class="card"><div class="icon">🌐</div><h3>Agency Operations</h3><p class="small">Organise service ideas and project proposals.</p><a href="agency.html">Open Agency →</a></div>
+<div class="card"><div class="icon">🎓</div><h3>Education</h3><p class="small">Plan learning projects and study workflows.</p><a href="university.html">Open University →</a></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">02 / PROJECT COMMAND</div>
+<h2>Create a New AI Project</h2>
+<div class="card">
+<label for="project">Project name</label>
+<input id="project" placeholder="Example: Educational video production">
+<label for="type">Project category</label>
+<select id="type">
+<option>Education</option><option>Research</option><option>Video & Documentary</option><option>Business</option><option>Technology</option><option>Marketing</option><option>Other</option>
+</select>
+<label for="goal">What should this project achieve?</label>
+<textarea id="goal" placeholder="Describe the goal in simple words..."></textarea>
+<label for="priority">Priority</label>
+<select id="priority"><option>Normal</option><option>High</option><option>Low</option></select>
+<button onclick="createProject()">Create Project Plan</button>
+<div class="output" id="projectOutput">Your project plan will appear here.</div>
+<button class="secondary" onclick="copyOutput('projectOutput')">Copy Plan</button>
+</div>
+</section>
+
+<section>
+<div class="kicker">03 / APPROVAL CENTER</div>
+<h2>Human Approval Workflow</h2>
+<p>Important actions should be reviewed by an authorised person before anything is executed.</p>
+<div class="card">
+<label for="action">Describe the proposed action</label>
+<textarea id="action" placeholder="Example: Prepare a draft announcement for review."></textarea>
+<label for="risk">Action type</label>
+<select id="risk">
+<option>Draft or planning only</option>
+<option>External communication</option>
+<option>Account or data change</option>
+<option>Payment or purchase</option>
+<option>Public publishing</option>
+</select>
+<button onclick="addApproval()">Add to Review Queue</button>
+<div id="approvalList" class="output">No actions in the review queue.</div>
+<p class="small">This queue is only a local demonstration. It does not approve, execute or send real actions.</p>
+</div>
+</section>
+
+<section>
+<div class="kicker">04 / WORKFLOW BUILDER</div>
+<h2>Plan a Workflow</h2>
+<div class="card">
+<label for="workflowName">Workflow name</label>
+<input id="workflowName" placeholder="Example: Weekly educational content">
+<label for="steps">Workflow steps</label>
+<textarea id="steps" placeholder="1. Research topic&#10;2. Prepare outline&#10;3. Review content&#10;4. Publish after approval"></textarea>
+<button onclick="buildWorkflow()">Generate Workflow Outline</button>
+<div class="output" id="workflowOutput">Your workflow outline will appear here.</div>
+<button class="secondary" onclick="copyOutput('workflowOutput')">Copy Workflow</button>
+</div>
+</section>
+
+<section>
+<div class="kicker">05 / SYSTEM PRINCIPLES</div>
+<div class="grid">
+<div class="card"><h3 class="gradient">Human Control</h3><p class="small">Keep people in control of important decisions.</p></div>
+<div class="card"><h3 class="gradient">Privacy First</h3><p class="small">Do not place passwords, private keys or sensitive personal data in project notes.</p></div>
+<div class="card"><h3 class="gradient">Verify Results</h3><p class="small">Review AI-generated information before relying on it.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">KRAIZEN<span>.</span></div>
+<p>Create • Innovate • Inspire</p>
+<p>India to the World</p>
+<p>Master AI frontend prototype. No live AI model, external integrations or automatic execution is connected.</p>
+</footer>
+
+<script>
+let approvals=[];
+function createProject(){
+const name=document.getElementById("project").value.trim();
+const goal=document.getElementById("goal").value.trim();
+if(!name||!goal){alert("Enter a project name and goal first.");return}
+const category=document.getElementById("type").value;
+const priority=document.getElementById("priority").value;
+document.getElementById("projectOutput").textContent=
+"KRAIZEN MASTER AI — PROJECT PLAN\n"+
+"================================\n\n"+
+"PROJECT: "+name+"\n"+
+"CATEGORY: "+category+"\n"+
+"PRIORITY: "+priority+"\n\n"+
+"PROJECT GOAL\n"+goal+"\n\n"+
+"PROPOSED STEPS\n"+
+"1. Understand the project requirements.\n"+
+"2. Break the goal into smaller tasks.\n"+
+"3. Identify required tools and resources.\n"+
+"4. Prepare a draft result.\n"+
+"5. Review accuracy, privacy and quality.\n"+
+"6. Request human approval before important actions.\n"+
+"7. Record the final outcome.";
+}
+function addApproval(){
+const action=document.getElementById("action").value.trim();
+if(!action){alert("Describe the proposed action first.");return}
+approvals.push({action,type:document.getElementById("risk").value});
+document.getElementById("action").value="";
+renderApprovals();
+}
+function renderApprovals(){
+document.getElementById("approvalList").textContent=approvals.map((a,i)=>
+"ITEM "+(i+1)+"\nACTION: "+a.action+"\nTYPE: "+a.type+"\nSTATUS: Awaiting human review"
+).join("\n\n------------------\n\n");
+}
+function buildWorkflow(){
+const name=document.getElementById("workflowName").value.trim();
+const steps=document.getElementById("steps").value.trim();
+if(!name||!steps){alert("Enter a workflow name and steps.");return}
+document.getElementById("workflowOutput").textContent=
+"WORKFLOW: "+name+"\n"+
+"====================\n\n"+
+steps+"\n\n"+
+"FINAL CHECK\n"+
+"• Review every step.\n"+
+"• Check privacy and permissions.\n"+
+"• Obtain approval before external actions.\n"+
+"• Verify the final result.";
+}
+function copyOutput(id){
+const text=document.getElementById(id).textContent;
+if(!text||text.includes("will appear here")||text.includes("No actions")){alert("Create some content first.");return}
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text));
+}else{fallbackCopy(text)}
+}
+function fallbackCopy(text){
+const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+try{document.execCommand("copy");alert("Copied!")}catch(e){alert("Please copy manually.")}
+t.remove();
+}
+</script>
+</body>
+</html>
