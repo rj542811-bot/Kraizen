@@ -1,46 +1,20 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b20">
-<title>KRAIZEN Creations | Creative Studio</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Creations</title>
 <style>
-:root{--bg:#050b20;--panel:#0c1938;--blue:#2868ff;--cyan:#38dcff;--gold:#d8b65c;--text:#f4f7ff;--muted:#aab8d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #d8b65c55;position:sticky;top:0;background:#050b20eF;backdrop-filter:blur(15px);z-index:5}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
-main{max-width:1150px;margin:auto;padding:65px 22px}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:bold}.hero{padding:35px 0 55px}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:650px}.btn{display:inline-block;padding:13px 20px;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);font-weight:bold;color:white;border:1px solid #65dfff66;cursor:pointer}.section-title{font-size:27px;margin:35px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}.card{background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff44;border-radius:17px;padding:23px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 35px #1264ff22}.symbol{font-size:28px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.workspace{margin-top:45px;padding:25px;border:1px solid #d8b65c66;border-radius:18px;background:#0a1733}.workspace input,.workspace textarea,.workspace select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.workspace textarea{min-height:100px}.workspace label{font-size:13px;color:var(--muted)}#output{white-space:pre-wrap;color:var(--cyan);line-height:1.7;margin-top:15px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;font-size:13px}
-@media(max-width:650px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:13px}main{padding-top:35px}}
-</style>
-</head>
-<body>
-<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="technologies.html">Technologies</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">KRAIZEN CREATIONS / CREATIVE STUDIO</div><h1>Ideas into <span>Impact.</span></h1><p>A creative space for design, video, digital storytelling and visual experiences. Explore creative disciplines and plan your next project.</p><a class="btn" href="#workspace">Create a Project Brief</a></section>
-<h2 class="section-title">Explore Creative Departments</h2>
-<section class="grid">
-<article class="card"><div class="symbol">✦</div><div class="tag">01 / VISUAL DESIGN</div><h3>Graphic Design</h3><p>Posters, brand identity, thumbnails, banners and digital graphics.</p></article>
-<article class="card"><div class="symbol">▶</div><div class="tag">02 / MOTION</div><h3>Video Editing</h3><p>Short videos, reels, explainers, storytelling and editing concepts.</p></article>
-<article class="card"><div class="symbol">◇</div><div class="tag">03 / 3D WORLD</div><h3>3D & Animation</h3><p>3D scenes, character concepts, motion graphics and visual worlds.</p></article>
-<article class="card"><div class="symbol">◎</div><div class="tag">04 / DIGITAL MEDIA</div><h3>Social Media Studio</h3><p>Content calendars, creative campaigns and platform-ready ideas.</p></article>
-<article class="card"><div class="symbol">✧</div><div class="tag">05 / AI CREATIVITY</div><h3>AI Creative Concepts</h3><p>Explore AI-assisted ideas for visuals, scripts and creative workflows.</p></article>
-<article class="card"><div class="symbol">▣</div><div class="tag">06 / DIGITAL PRODUCT</div><h3>Web & UI Design</h3><p>Website layouts, app screens, dashboards and user experiences.</p></article>
-</section>
-<section class="workspace" id="workspace">
-<div class="eyebrow">PROJECT PLANNER</div><h2>Build Your Creative Brief</h2>
-<label>Project name</label><input id="name" placeholder="e.g. Brand identity project">
-<label>Creative department</label><select id="type"><option>Graphic Design</option><option>Video Editing</option><option>3D & Animation</option><option>Social Media</option><option>AI Creative</option><option>Web & UI Design</option></select>
-<label>Describe your idea</label><textarea id="idea" placeholder="What do you want to create?"></textarea>
-<button class="btn" onclick="makeBrief()">Generate Brief</button>
-<button class="btn" onclick="copyBrief()" style="background:#14284c">Copy Brief</button>
-<div id="output"></div>
-</section>
-</main>
-<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
-<script>
-function makeBrief(){let n=document.getElementById('name').value.trim(),t=document.getElementById('type').value,i=document.getElementById('idea').value.trim();if(!n||!i){alert('Please enter project name and idea.');return}document.getElementById('output').textContent='KRAIZEN CREATIVE PROJECT BRIEF\n\nProject: '+n+'\nDepartment: '+t+'\n\nProject Idea:\n'+i+'\n\nSuggested next steps:\n1. Define the audience.\n2. Prepare a creative direction.\n3. Create a first draft.\n4. Review and improve.\n5. Prepare the final deliverable.'}
-function copyBrief(){let t=document.getElementById('output').textContent;if(!t){alert('Generate your brief first.');return}if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Brief copied!')).catch(()=>alert('Copy is not available on this browser.'))}else{alert('Clipboard is not available on this browser.')}}
-</script>
-</body>
-</html>
+:root{--bg:#07132d;--panel:#122448;--blue:#287bff;--cyan:#42e8ff;--gold:#d9b76e;--text:#f4f7ff;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:var(--text);font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}.links a:hover{color:var(--cyan)}main{max-width:1100px;margin:auto;padding:55px 5%}.hero{padding:45px 0}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);margin:15px 0;background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{padding:24px;border:1px solid #398aff55;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934)}.card h3{color:white}.card b{color:var(--gold)}.btn{background:linear-gradient(110deg,#1764e9,#24b9ef);color:white;padding:12px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}input,textarea{width:100%;padding:13px;margin:8px 0;background:#08172f;border:1px solid #398aff66;border-radius:8px;color:white}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
+</style></head><body>
+<header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
+<main><section class="hero"><div class="eyebrow">KRAIZEN CREATIONS · CREATIVE STUDIO</div><h1>Ideas into Impact.</h1><p>A creative space for visual design, video storytelling, digital experiences and original concepts.</p></section>
+<h2>Creative Divisions</h2><div class="grid">
+<div class="card"><h3>✧ Graphic Design</h3><p>Brand identity, posters, banners and visual communication.</p><b>Design Studio</b></div>
+<div class="card"><h3>▶ Video Production</h3><p>Short videos, explainers, educational content and editing concepts.</p><b>Video Studio</b></div>
+<div class="card"><h3>◇ 3D & Motion</h3><p>3D concepts, motion graphics and animated storytelling.</p><b>Motion Studio</b></div>
+<div class="card"><h3>▣ UI / UX Design</h3><p>Website layouts, app concepts and user experience planning.</p><b>Digital Studio</b></div>
+<div class="card"><h3>◎ Social Media</h3><p>Content planning, creative campaigns and social visuals.</p><b>Content Studio</b></div>
+<div class="card"><h3>✦ Brand Identity</h3><p>Logo direction, brand language and creative guidelines.</p><b>Identity Studio</b></div>
+</div>
+<h2>Creative Project Brief</h2><p>यह एक local draft planner है। यह project brief तुम्हारे device पर download नहीं करता और किसी server पर नहीं भेजता।</p>
+<form onsubmit="event.preventDefault();document.getElementById('result').textContent='Project: '+project.value+' | Type: '+type.value+' | Details: '+details.value; ">
+<input id="project" placeholder="Project name" required><input id="type" placeholder="Project type: Logo / Video / Website" required><textarea id="details" placeholder="Describe your idea" rows="4" required></textarea><button class="btn">Generate Brief</button></form><p id="result"></p>
+</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="technologies.html">Technologies</a> <a href="research-agent.html">Research</a></footer></body></html>
