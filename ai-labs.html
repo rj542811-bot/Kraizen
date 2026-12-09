@@ -3,287 +3,226 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061126">
-<title>KRAIZEN AI Labs | Command Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071329">
+<title>KRAIZEN AI Labs | Create • Innovate • Inspire</title>
 <style>
-:root{--bg:#061126;--panel:#0d2040;--panel2:#122b52;--blue:#287bff;--cyan:#42e8ff;--gold:#d9b76a;--text:#eff6ff;--muted:#9db2d3;--line:#29456d}
+:root{
+--bg:#061126;--panel:#0c1c38;--panel2:#10264a;
+--blue:#2878ff;--cyan:#36e4ff;--gold:#d9b66d;
+--text:#f2f7ff;--muted:#a7b8d2;--line:rgba(105,164,255,.2);
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top left,#12366d 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#07152c;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--cyan)}
-nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--muted);font-size:13px;text-decoration:none}
-.wrap{width:min(1150px,92%);margin:auto}
-.hero{text-align:center;padding:55px 0 30px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#14366b 0%,transparent 32%),linear-gradient(140deg,#040b19,#081a36 55%,#071329);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:10;background:rgba(5,15,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));background-clip:text;color:transparent}
+.nav small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+.navlinks{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.wrap{max-width:1200px;margin:auto;padding:25px 20px 70px}
+.hero{padding:55px 28px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(120deg,rgba(22,63,126,.8),rgba(8,22,47,.92));box-shadow:0 20px 70px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#2b85ff30;filter:blur(50px);right:-60px;top:-90px}
 .eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(36px,7vw,65px);margin:16px 0;background:linear-gradient(90deg,#fff,#59baff,#43eaff);background-clip:text;color:transparent}
-p{color:var(--muted);line-height:1.7}
-.notice{padding:14px;border:1px solid #8d7445;background:#d9b76a10;border-radius:12px;color:#ead6a8;font-size:13px;line-height:1.7;margin:20px 0}
-section{padding:25px 0;scroll-margin-top:85px}
-h2{font-size:25px;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card,.workspace,.stat{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:19px}
-.card h3{margin:10px 0}.card p{font-size:13px}
-.icon{font-size:27px}.tag{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat{text-align:center}.stat strong{display:block;color:var(--cyan);font-size:25px}
-input,textarea,select{width:100%;padding:12px;background:#07162e;color:white;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font:inherit}
-textarea{min-height:110px;resize:vertical}
-label{font-size:13px;color:#c9dcf5}
-button,.btn{padding:11px 15px;background:linear-gradient(110deg,#1763d9,#078cad);border:1px solid #48c8ff;border-radius:10px;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 3px 4px 0}
-button.secondary{background:transparent;color:var(--gold);border-color:var(--gold)}
-.output{background:#061329;border:1px solid var(--line);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#d5e8ff;font-size:13px;min-height:55px;margin-top:12px}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.pills a{border:1px solid var(--line);padding:9px 12px;border-radius:30px;color:#c9e7ff;font-size:12px;text-decoration:none}
-.small{font-size:11px;color:var(--muted)}
-footer{text-align:center;padding:30px;border-top:1px solid var(--line);margin-top:35px;color:var(--muted)}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.row{display:block}header{position:relative}}
+h1{font-size:clamp(35px,7vw,68px);line-height:1.03;margin:16px 0}
+.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#7ba6ff);background-clip:text;color:transparent}
+.hero p{max-width:720px;color:#c1d2e9;line-height:1.7}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(100deg,#1764e9,#20c9ee);color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.btn.gold{background:linear-gradient(100deg,#a9823c,#e5cf91);color:#101b2c}
+.btn.ghost{background:#142b4d;border:1px solid var(--line)}
+.section{margin-top:38px;scroll-margin-top:85px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:17px}
+h2{font-size:25px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,rgba(17,40,76,.95),rgba(8,23,47,.96));border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #0002}
+.card h3{margin:9px 0;font-size:17px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6}
+.ico{font-size:26px}
+.tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;border:1px solid #36e4ff55;padding:5px 8px;border-radius:20px}
+.tool{margin-top:15px}
+label{display:block;color:#c6d8f1;font-size:12px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #35527d;border-radius:9px;background:#07162e;color:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+.output{white-space:pre-wrap;background:#061329;border:1px solid #29466d;border-radius:12px;padding:15px;min-height:70px;color:#dceaff;font-size:13px;line-height:1.7;margin-top:12px;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.notice{padding:14px;border-left:3px solid var(--gold);background:#d9b66d12;color:#d7e1ef;border-radius:8px;font-size:12px;line-height:1.7}
+.pill{padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px}
+footer{margin-top:45px;border-top:1px solid var(--line);padding:25px 10px;text-align:center;color:var(--muted);font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column}.hero{padding:35px 20px}.wrap{padding-left:14px;padding-right:14px}.navlinks{gap:10px}}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="index.html">KRAIZEN<span>.</span></a>
-<nav>
-<a href="index.html">Home</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="agency.html">Agency</a>
-<a href="creations.html">Creations</a>
+<div class="nav">
+<div><div class="logo">KRAIZEN</div><small>AI LABS • CREATE BEYOND LIMITS</small></div>
+<nav class="navlinks">
+<a href="#tools">Tools</a><a href="#prompts">Prompts</a><a href="#documentary">Documentary</a><a href="#creative">Creative</a><a href="#research">Research</a><a href="#master">Master AI</a>
 </nav>
+</div>
 </header>
+
 <main class="wrap">
-<div class="hero">
-<div class="eyebrow">CREATE • INNOVATE • INSPIRE</div>
-<h1>KRAIZEN AI LABS</h1>
-<h2>Advanced AI & Documentary Command Center</h2>
-<p>One creative workspace for AI ideas, video production, documentary planning, research, coding and automation.</p>
+<section class="hero">
+<div class="eyebrow">KRAIZEN INTELLIGENCE & CREATIVE DIVISION</div>
+<h1>Build the <span class="gradient">Future with AI.</span></h1>
+<p>One creative workspace for AI planning, prompts, documentaries, video concepts, coding, automation, research and digital innovation.</p>
 <a class="btn" href="#documentary">Open Documentary Studio</a>
-<a class="btn secondary" href="#workspace">Open AI Workspace</a>
-</div>
-<div class="notice"><b>Important:</b> This is a frontend workspace. Its planners generate text locally in your browser. Real AI chat, image generation, video rendering, cloud storage and automation require secure backend services.</div>
-<div class="stats">
-<div class="stat"><strong>10 sec</strong><span class="small">Minimum video plan</span></div>
-<div class="stat"><strong>10 hours</strong><span class="small">Maximum documentary plan</span></div>
-<div class="stat"><strong>4K</strong><span class="small">Production target</span></div>
-</div>
-<div class="pills">
-<a href="#workspace">AI Chat</a><a href="#tools">AI Tools</a><a href="#prompts">Prompts</a><a href="#image">Image Studio</a><a href="#video">Video Studio</a><a href="#documentary">Documentary</a><a href="#coding">Coding</a><a href="#automation">Automation</a><a href="#research">Research</a><a href="#master">Master AI</a>
-</div>
-
-<section id="workspace">
-<h2>01 / AI Chat Workspace</h2><p>Prepare a request for an AI assistant.</p>
-<div class="workspace">
-<label>Your message</label>
-<textarea id="chat" placeholder="Ask your question or describe your project..."></textarea>
-<button onclick="chatPlan()">Prepare Request</button>
-<button class="secondary" onclick="copy('chatOut')">Copy</button>
-<div class="output" id="chatOut">Your request will appear here.</div>
+<a class="btn gold" href="#tools">Explore AI Labs</a>
+<div class="actions" style="margin-top:18px">
+<span class="pill">AI Creative Studio</span><span class="pill">Research Workspace</span><span class="pill">Production Planner</span><span class="pill">Future Technology</span>
 </div>
 </section>
 
-<section id="tools">
-<h2>02 / AI Tools Directory</h2><p>Explore AI and creative platforms.</p>
-<input id="search" oninput="filterTools()" placeholder="Search tools...">
-<div class="grid" id="toolsGrid">
-<div class="card tool" data-name="gemini google assistant"><div class="icon">✦</div><h3>Google Gemini</h3><p>AI assistance and learning.</p><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Explore</a></div>
-<div class="card tool" data-name="canva design graphics"><div class="icon">◈</div><h3>Canva</h3><p>Graphics and presentations.</p><a class="btn" href="https://canva.com/" target="_blank" rel="noopener">Explore</a></div>
-<div class="card tool" data-name="github coding"><div class="icon">⌘</div><h3>GitHub</h3><p>Code and project collaboration.</p><a class="btn" href="https://github.com/" target="_blank" rel="noopener">Explore</a></div>
-<div class="card tool" data-name="adobe creative"><div class="icon">▣</div><h3>Adobe</h3><p>Creative production tools.</p><a class="btn" href="https://adobe.com/" target="_blank" rel="noopener">Explore</a></div>
-<div class="card tool" data-name="hugging face machine learning"><div class="icon">🤗</div><h3>Hugging Face</h3><p>Explore machine learning projects.</p><a class="btn" href="https://huggingface.co/" target="_blank" rel="noopener">Explore</a></div>
-<div class="card tool" data-name="openai research"><div class="icon">◎</div><h3>OpenAI</h3><p>AI research and products.</p><a class="btn" href="https://openai.com/" target="_blank" rel="noopener">Explore</a></div>
-</div>
-</section>
-
-<section id="prompts">
-<h2>03 / Prompt Engineering Studio</h2>
-<div class="workspace">
-<label>AI Role</label><input id="role" placeholder="Example: Documentary scriptwriter">
-<label>Task</label><input id="task" placeholder="Example: Create a science documentary script">
-<label>Extra details</label><textarea id="details" placeholder="Audience, language, tone, format..."></textarea>
-<button onclick="promptPlan()">Build Prompt</button><button class="secondary" onclick="copy('promptOut')">Copy</button>
-<div class="output" id="promptOut">Your prompt will appear here.</div>
-</div>
-</section>
-
-<section id="image">
-<h2>04 / AI Image Studio</h2><p>Prepare detailed image prompts.</p>
-<div class="workspace">
-<label>Image subject</label><input id="imageSubject" placeholder="Describe the image">
-<div class="row">
-<select id="imageStyle"><option>Cinematic realistic</option><option>3D cartoon</option><option>Documentary photography</option><option>Futuristic concept art</option><option>Minimal premium</option></select>
-<select id="imageRatio"><option>16:9 landscape</option><option>9:16 portrait</option><option>1:1 square</option><option>4:3 landscape</option></select>
-</div>
-<button onclick="imagePlan()">Build Image Prompt</button><button class="secondary" onclick="copy('imageOut')">Copy</button>
-<div class="output" id="imageOut">Your image prompt will appear here.</div>
-<p class="small">Prompt builder only. Does not render images.</p>
-</div>
-</section>
-
-<section id="video">
-<h2>05 / AI Video Studio</h2><p>Plan videos from 10 seconds to 10 hours.</p>
-<div class="workspace">
-<label>Video topic</label><input id="videoTopic" placeholder="Enter video topic">
-<div class="row">
-<div><label>Duration</label><select id="duration"><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option><option value="7200">2 hours</option><option value="18000">5 hours</option><option value="36000">10 hours</option></select></div>
-<div><label>Format</label><select id="videoFormat"><option>YouTube video</option><option>Shorts / Reels</option><option>Educational lesson</option><option>Documentary</option><option>Presentation</option></select></div>
-</div>
-<label>Visual style</label><select id="videoVisual"><option>Cinematic 3D</option><option>Realistic documentary</option><option>Animated explainer</option><option>Professional studio</option></select>
-<button onclick="videoPlan()">Create Video Plan</button><button class="secondary" onclick="copy('videoOut')">Copy</button>
-<div class="output" id="videoOut">Your video plan will appear here.</div>
-</div>
-</section>
-
-<section id="documentary">
-<h2>06 / KRAIZEN Documentary Studio</h2>
-<p>Plan short documentaries and long-form productions with chapters, narration and scenes.</p>
-<div class="workspace">
-<label>Documentary title / subject</label><input id="docTitle" placeholder="Example: The History of Artificial Intelligence">
-<div class="row">
-<div><label>Duration</label><select id="docDuration">
-<option value="10">10 seconds</option>
-<option value="60">1 minute</option>
-<option value="600">10 minutes</option>
-<option value="1800">30 minutes</option>
-<option value="3600">1 hour</option>
-<option value="7200">2 hours</option>
-<option value="18000">5 hours</option>
-<option value="36000">10 hours</option>
-</select></div>
-<div><label>Category</label><select id="docCategory">
-<option>History</option><option>Science & Technology</option><option>Nature & Wildlife</option><option>Business & Economy</option><option>Education</option><option>Biography</option><option>Space & Universe</option><option>Culture & Society</option>
-</select></div>
-</div>
-<label>Language</label><select id="docLanguage"><option>Hindi</option><option>English</option><option>Hinglish</option><option>Hindi + English</option></select>
-<label>Production style</label><select id="docStyle"><option>Cinematic documentary</option><option>3D animated documentary</option><option>Educational documentary</option><option>Historical storytelling</option><option>Investigative explainer</option></select>
-<label>Audience and special instructions</label><textarea id="docDetails" placeholder="Who will watch it? What should it explain?"></textarea>
-<button onclick="documentaryPlan()">Generate Documentary Blueprint</button>
-<button class="secondary" onclick="copy('docOut')">Copy Blueprint</button>
-<div class="output" id="docOut">Your documentary blueprint will appear here.</div>
-</div>
-<div class="grid" style="margin-top:15px">
-<div class="card"><div class="icon">📚</div><h3>Chapter Planner</h3><p>Divide a long documentary into manageable chapters.</p></div>
-<div class="card"><div class="icon">🎙️</div><h3>Narration Planner</h3><p>Plan voiceover, dialogue and subtitles.</p></div>
-<div class="card"><div class="icon">🎬</div><h3>Scene Planner</h3><p>Organize visuals, transitions and scene timings.</p></div>
-</div>
-</section>
-
-<section id="coding">
-<h2>07 / Coding Lab</h2>
-<div class="workspace">
-<label>Project idea</label><input id="codeIdea" placeholder="Example: Build a student learning website">
-<label>Skill level</label><select id="codeLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-<button onclick="codingPlan()">Create Coding Brief</button><button class="secondary" onclick="copy('codeOut')">Copy</button>
-<div class="output" id="codeOut">Your coding brief will appear here.</div>
-</div>
-</section>
-
-<section id="automation">
-<h2>08 / Automation Lab</h2>
-<div class="workspace">
-<label>Automation goal</label><input id="autoGoal" placeholder="What should be automated?">
-<label>Trigger</label><input id="autoTrigger" placeholder="Example: New enquiry received">
-<label>Expected result</label><input id="autoResult" placeholder="Example: Save enquiry in a list">
-<button onclick="automationPlan()">Build Workflow</button><button class="secondary" onclick="copy('autoOut')">Copy</button>
-<div class="output" id="autoOut">Your workflow will appear here.</div>
-</div>
-</section>
-
-<section id="research">
-<h2>09 / Research Lab</h2>
-<div class="workspace">
-<label>Research topic</label><input id="researchTopic" placeholder="Enter topic">
-<label>Research question</label><textarea id="researchQuestion" placeholder="What do you want to investigate?"></textarea>
-<button onclick="researchPlan()">Create Research Brief</button><button class="secondary" onclick="copy('researchOut')">Copy</button>
-<div class="output" id="researchOut">Your research brief will appear here.</div>
-</div>
-</section>
-
-<section id="master">
-<h2>10 / KRAIZEN Master AI</h2>
+<section class="section" id="tools">
+<div class="sectionhead"><div><h2>AI Tools Directory</h2><div class="sub">Useful external platforms. Availability and age requirements vary.</div></div><span class="tag">TOOLS HUB</span></div>
 <div class="grid">
-<div class="card"><div class="icon">🧠</div><h3>Intelligence Hub</h3><p>One planned hub for connected AI services.</p></div>
-<div class="card"><div class="icon">🔐</div><h3>Permission Center</h3><p>Important actions require approval.</p></div>
-<div class="card"><div class="icon">📊</div><h3>Project Control</h3><p>Organize tasks, projects and reports.</p></div>
+<div class="card"><div class="ico">✨</div><h3>Gemini</h3><p>AI assistant and idea exploration.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://gemini.google.com/">Open platform ↗</a></div>
+<div class="card"><div class="ico">🎨</div><h3>Canva</h3><p>Graphic design, presentations and visual content.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.canva.com/">Open platform ↗</a></div>
+<div class="card"><div class="ico">💻</div><h3>GitHub</h3><p>Code hosting and project collaboration.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/">Open platform ↗</a></div>
+<div class="card"><div class="ico">🤗</div><h3>Hugging Face</h3><p>Explore AI models and machine learning projects.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://huggingface.co/">Open platform ↗</a></div>
+<div class="card"><div class="ico">🧠</div><h3>OpenAI</h3><p>AI products and developer information.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://openai.com/">Open platform ↗</a></div>
+<div class="card"><div class="ico">🖌️</div><h3>Adobe</h3><p>Creative software and digital production.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.adobe.com/">Open platform ↗</a></div>
 </div>
-<div class="notice">Master AI is currently a design concept. Live AI, user accounts, file storage, media rendering and autonomous actions require secure backend development.</div>
 </section>
-</main>
+
+<section class="section" id="prompts">
+<div class="sectionhead"><div><h2>Prompt Engineering Studio</h2><div class="sub">Create structured prompts for your creative projects.</div></div><span class="tag">PROMPT LAB</span></div>
+<div class="card">
+<label>What do you want to create?</label><input id="promptGoal" placeholder="Example: Create a documentary about space exploration">
+<label>Style / tone</label><select id="promptStyle"><option>Professional and cinematic</option><option>Educational and beginner-friendly</option><option>Futuristic and premium</option><option>Documentary and factual</option><option>Creative and storytelling</option></select>
+<label>Language</label><select id="promptLang"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
+<label>Extra instructions</label><textarea id="promptExtra" placeholder="Audience, format, details, restrictions..."></textarea>
+<button class="btn" onclick="makePrompt()">Build My Prompt</button><div class="output" id="promptOut">Your generated prompt will appear here.</div>
+<button class="btn ghost" onclick="copyBox('promptOut')">Copy Prompt</button>
+</div>
+</section>
+
+<section class="section" id="documentary">
+<div class="sectionhead"><div><h2>Professional Documentary Production Studio</h2><div class="sub">Plan documentaries from short explainers to long-form productions.</div></div><span class="tag">PRO STUDIO</span></div>
+<div class="card">
+<div class="notice">This studio creates a production blueprint and planning templates in your browser. It does not independently research facts, write a complete 10-hour script, generate video, or render media.</div>
+<label>Documentary title</label><input id="docTitle" placeholder="Enter documentary title">
+<label>Category</label><select id="docCategory"><option>Science & Technology</option><option>History & Civilisation</option><option>Nature & Environment</option><option>Business & Economy</option><option>Education</option><option>Culture & Society</option><option>Space & Universe</option><option>Biography</option><option>Original Fiction</option></select>
+<label>Duration</label><select id="docDuration">
+<option value="10 seconds">10 Seconds</option><option value="30 seconds">30 Seconds</option><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes">5 Minutes</option><option value="10 minutes">10 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="45 minutes">45 Minutes</option><option value="1 hour">1 Hour</option><option value="2 hours">2 Hours</option><option value="5 hours">5 Hours</option><option value="8 hours">8 Hours</option><option value="10 hours">10 Hours</option></select>
+<label>Language</label><select id="docLanguage"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
+<label>Audience</label><input id="docAudience" placeholder="Example: Students, general audience">
+<label>Production style</label><select id="docStyle"><option>Cinematic documentary</option><option>3D animated documentary</option><option>Educational explainer</option><option>Investigative documentary</option><option>Nature documentary</option><option>Historical storytelling</option><option>News-style factual presentation</option></select>
+<label>Core topic and key points</label><textarea id="docTopic" placeholder="Describe the subject, key questions and facts to investigate..."></textarea>
+<div class="actions"><button class="btn" onclick="generateDoc()">Generate Production Blueprint</button><button class="btn ghost" onclick="copyBox('docOut')">Copy Blueprint</button></div>
+<div class="output" id="docOut">Your documentary production plan will appear here.</div>
+</div>
+
+<div class="grid tool">
+<div class="card"><div class="ico">📝</div><h3>Script & Narration Planner</h3><p>Build opening, chapter narration and closing templates.</p>
+<label>Chapter topic</label><input id="scriptTopic" placeholder="Enter chapter topic">
+<label>Key facts to include</label><textarea id="scriptFacts" placeholder="Add verified facts and source notes..."></textarea>
+<button class="btn" onclick="makeScript()">Create Script Template</button><div class="output" id="scriptOut">Script template will appear here.</div><button class="btn ghost" onclick="copyBox('scriptOut')">Copy</button></div>
+
+<div class="card"><div class="ico">🎞️</div><h3>Scene-by-Scene Planner</h3><p>Organise visuals, narration and transitions.</p>
+<label>Scene subject</label><input id="sceneTopic" placeholder="Example: Ancient city at sunrise">
+<label>Visual direction</label><textarea id="sceneVisual" placeholder="Describe the scene and camera mood..."></textarea>
+<button class="btn" onclick="makeScene()">Create Scene Plan</button><div class="output" id="sceneOut">Scene plan will appear here.</div><button class="btn ghost" onclick="copyBox('sceneOut')">Copy</button></div>
+
+<div class="card"><div class="ico">🎙️</div><h3>Voiceover & Subtitle Planner</h3><p>Plan narration delivery and subtitle requirements.</p>
+<label>Voiceover text</label><textarea id="voiceText" placeholder="Paste your narration text..."></textarea>
+<label>Delivery style</label><select id="voiceStyle"><option>Calm and informative</option><option>Energetic and engaging</option><option>Serious documentary narration</option><option>Warm educational narration</option></select>
+<button class="btn" onclick="makeVoice()">Prepare Voiceover Plan</button><div class="output" id="voiceOut">Voiceover plan will appear here.</div><button class="btn ghost" onclick="copyBox('voiceOut')">Copy</button></div>
+
+<div class="card"><div class="ico">🔎</div><h3>Research & Fact Checklist</h3><p>Keep sources, evidence and fact checks organised.</p>
+<label>Research question</label><textarea id="researchQuestion" placeholder="What do you need to verify?"></textarea>
+<button class="btn" onclick="makeResearch()">Create Research Checklist</button><div class="output" id="researchOut">Research checklist will appear here.</div><button class="btn ghost" onclick="copyBox('researchOut')">Copy</button></div>
+</div>
+</section>
+
+<section class="section" id="creative">
+<div class="sectionhead"><div><h2>Creative Production Labs</h2><div class="sub">Image, video, coding and workflow planning tools.</div></div><span class="tag">CREATIVE SUITE</span></div>
+<div class="grid">
+<div class="card"><div class="ico">🖼️</div><h3>AI Image Studio</h3><p>Prepare detailed image-generation prompts.</p>
+<label>Image concept</label><textarea id="imageIdea" placeholder="Describe subject, environment, lighting and composition..."></textarea>
+<button class="btn" onclick="imagePrompt()">Build Image Prompt</button><div class="output" id="imageOut">Image prompt will appear here.</div><button class="btn ghost" onclick="copyBox('imageOut')">Copy</button></div>
+
+<div class="card"><div class="ico">🎬</div><h3>AI Video Studio</h3><p>Plan short videos, explainers and long-form productions.</p>
+<label>Video idea</label><input id="videoIdea" placeholder="Enter video concept">
+<label>Duration</label><select id="videoDuration"><option>10 seconds</option><option>30 seconds</option><option>1 minute</option><option>5 minutes</option><option>10 minutes</option><option>15 minutes</option><option>30 minutes</option><option>1 hour</option><option>2 hours</option><option>5 hours</option><option>10 hours</option></select>
+<label>Format</label><select id="videoFormat"><option>16:9 Landscape</option><option>9:16 Vertical</option><option>1:1 Square</option></select>
+<button class="btn" onclick="videoPlan()">Create Video Plan</button><div class="output" id="videoOut">Video plan will appear here.</div><button class="btn ghost" onclick="copyBox('videoOut')">Copy</button></div>
+
+<div class="card"><div class="ico">💻</div><h3>Coding Lab</h3><p>Turn an idea into a development brief.</p>
+<label>Project idea</label><textarea id="codeIdea" placeholder="Example: Student learning website with quizzes"></textarea>
+<label>Technology</label><select id="codeTech"><option>HTML, CSS and JavaScript</option><option>Python</option><option>Java</option><option>React</option><option>Node.js</option></select>
+<button class="btn" onclick="codingPlan()">Build Coding Brief</button><div class="output" id="codeOut">Coding brief will appear here.</div><button class="btn ghost" onclick="copyBox('codeOut')">Copy</button></div>
+
+<div class="card"><div class="ico">⚙️</div><h3>Automation Lab</h3><p>Map a workflow before implementing it in an automation platform.</p>
+<label>Workflow goal</label><textarea id="autoIdea" placeholder="Example: Organise new customer enquiries"></textarea>
+<button class="btn" onclick="automationPlan()">Create Workflow Plan</button><div class="output" id="autoOut">Workflow plan will appear here.</div><button class="btn ghost" onclick="copyBox('autoOut')">Copy</button></div>
+</div>
+</section>
+
+<section class="section" id="research">
+<div class="sectionhead"><div><h2>Research & Knowledge Lab</h2><div class="sub">Organise research questions and learning projects.</div></div><span class="tag">KNOWLEDGE LAB</span></div>
+<div class="card">
+<label>Research subject</label><input id="generalResearch" placeholder="Enter subject">
+<label>Research purpose</label><select id="generalPurpose"><option>Educational project</option><option>Business research</option><option>Technology research</option><option>Documentary research</option><option>Career exploration</option></select>
+<button class="btn" onclick="generalResearchPlan()">Create Research Framework</button>
+<div class="output" id="generalResearchOut">Your research framework will appear here.</div><button class="btn ghost" onclick="copyBox('generalResearchOut')">Copy</button>
+</div>
+</section>
+
+<section class="section" id="master">
+<div class="sectionhead"><div><h2>KRAIZEN Master AI</h2><div class="sub">Central project brief and command workspace.</div></div><span class="tag">MASTER COMMAND</span></div>
+<div class="card">
+<div class="notice">Master AI is currently a local planning interface, not a connected AI agent. It does not send commands to external services or perform actions automatically.</div>
+<label>Write your project command</label><textarea id="masterCommand" placeholder="Example: Plan a complete educational video series about financial literacy..."></textarea>
+<label>Project type</label><select id="masterType"><option>Education</option><option>Documentary</option><option>AI Creative Project</option><option>Business Planning</option><option>Website Development</option><option>Research</option><option>Technology</option></select>
+<div class="actions"><button class="btn" onclick="masterPlan()">Prepare Master Project Brief</button><button class="btn ghost" onclick="copyBox('masterOut')">Copy Brief</button></div>
+<div class="output" id="masterOut">Your master project brief will appear here.</div>
+</div>
+</section>
+
+<section class="section">
+<div class="sectionhead"><div><h2>Production Quality Checklist</h2><div class="sub">Use before publishing a documentary or video.</div></div><span class="tag">FINAL REVIEW</span></div>
+<div class="card" id="checklist">
+<div class="notice">Check each item after completing it. This checklist is stored only in the current page session.</div>
+<div id="checks"></div>
+<p class="sub" id="progress">0 of 10 completed</p>
+</div>
+</section>
+
 <footer>
-<div class="logo">KRAIZEN<span>.</span></div>
+<div class="logo">KRAIZEN</div>
 <p>Create • Innovate • Inspire</p>
 <p>India to the World</p>
-<p>© 2026 KRAIZEN</p>
+<p>AI Labs Creative Workspace · Frontend planning edition</p>
 </footer>
+</main>
 
 <script>
-function v(id){return document.getElementById(id).value.trim()}
-function out(id,s){document.getElementById(id).textContent=s}
-function copy(id){
- let s=document.getElementById(id).textContent;
- if(!s||s.startsWith("Your "))return alert("Create content first.");
- if(navigator.clipboard&&window.isSecureContext){
- navigator.clipboard.writeText(s).then(()=>alert("Copied!")).catch(()=>fallback(s));
- }else fallback(s);
+const $=id=>document.getElementById(id);
+const val=id=>($(id)?.value||"").trim();
+const put=(id,text)=>{if($(id))$(id).textContent=text};
+const safe=(v,fallback="Not provided")=>v||fallback;
+
+function copyBox(id){
+const text=$(id)?.textContent||"";
+if(!text||text.includes("will appear here")){alert("First generate the content.");return}
+if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text))}
+else fallbackCopy(text);
 }
-function fallback(s){
- let t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();
- try{document.execCommand("copy");alert("Copied!")}catch(e){alert("Select and copy the text manually.")}
- t.remove();
+function fallbackCopy(text){
+const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+try{document.execCommand("copy");alert("Copied!")}catch(e){alert("Please select and copy the text manually.")}
+t.remove();
 }
-function chatPlan(){
- if(!v("chat"))return alert("Enter a message.");
- out("chatOut","KRAIZEN AI REQUEST\n\n"+v("chat")+"\n\nStatus: Prepared locally. Not sent to a live AI model.");
+function makePrompt(){
+const goal=safe(val("promptGoal"));const style=val("promptStyle");const lang=val("promptLang");const extra=val("promptExtra");
+put("promptOut",`You are a professional ${style.toLowerCase()} creative assistant.\n\nTASK:\n${goal}\n\nLANGUAGE:\n${lang}\n\nINSTRUCTIONS:\n- Understand the objective and intended audience.\n- Organise the response into clear sections.\n- Keep claims accurate and identify anything that needs verification.\n- Make the result practical and original.\n\nEXTRA REQUIREMENTS:\n${safe(extra)}`);
 }
-function filterTools(){
- let q=v("search").toLowerCase();
- document.querySelectorAll(".tool").forEach(x=>x.style.display=x.dataset.name.includes(q)?"block":"none");
-}
-function promptPlan(){
- if(!v("role")||!v("task"))return alert("Enter role and task.");
- out("promptOut","Act as: "+v("role")+"\nTask: "+v("task")+"\nDetails: "+v("details")+"\n\nBe accurate, structured, clear and practical. State uncertainty and do not invent facts.");
-}
-function imagePlan(){
- if(!v("imageSubject"))return alert("Enter image subject.");
- out("imageOut","Create an image of: "+v("imageSubject")+"\nStyle: "+v("imageStyle")+"\nAspect ratio: "+v("imageRatio")+"\n\nUse professional composition, coherent lighting and detailed visuals.");
-}
-function videoPlan(){
- if(!v("videoTopic"))return alert("Enter video topic.");
- let sec=Number(v("duration"));
- out("videoOut","VIDEO PRODUCTION PLAN\nTopic: "+v("videoTopic")+"\nDuration: "+sec+" seconds\nFormat: "+v("videoFormat")+"\nVisual style: "+v("videoVisual")+"\n\n1. Opening hook\n2. Main subject introduction\n3. Main scenes and explanations\n4. Supporting examples and visuals\n5. Conclusion and credits\n\nBreak long productions into chapters and render scenes separately.");
-}
-function documentaryPlan(){
- let title=v("docTitle");if(!title)return alert("Enter documentary title.");
- let seconds=Number(v("docDuration"));
- let chapters=Math.max(1,Math.ceil(seconds/600));
- let per=seconds/chapters;
- let fmt=n=>n<60?n+" seconds":n<3600?(n/60).toFixed(1)+" minutes":(n/3600).toFixed(2)+" hours";
- let names=["Introduction and central question","Historical background and context","Main discoveries and developments","Evidence, examples and expert perspectives","Challenges, debates and different viewpoints","Impact, future and conclusion"];
- let text="KRAIZEN DOCUMENTARY BLUEPRINT\n";
- text+="Title: "+title+"\nCategory: "+v("docCategory")+"\nDuration: "+fmt(seconds)+"\nLanguage: "+v("docLanguage")+"\nStyle: "+v("docStyle")+"\nAudience: "+v("docDetails")+"\n\n";
- text+="PRODUCTION STRUCTURE\nTotal planned chapters: "+chapters+"\nApproximate duration per chapter: "+fmt(per)+"\n\n";
- for(let i=0;i<chapters;i++){
- text+="CHAPTER "+(i+1)+": "+names[i%names.length]+"\n";
- text+="Duration: "+fmt(per)+"\n";
- text+="Scenes: Opening visual, main explanation, supporting visuals, narration and chapter transition.\n\n";
- }
- text+="SCRIPT REQUIREMENTS\n- Start with a compelling question.\n- Explain facts in the selected language.\n- Separate verified facts from opinions.\n- Add source references for historical and factual claims.\n- Plan narration, captions, music and transitions.\n\n";
- text+="PRODUCTION WORKFLOW\n1. Research and verify sources.\n2. Write chapter scripts.\n3. Create scene-by-scene shot lists.\n4. Record or generate narration.\n5. Create visuals and edit each chapter.\n6. Review accuracy, sound and subtitles.\n7. Combine chapters and export the final film.\n\n";
- text+="NOTE: This is a planning blueprint, not a generated video or finished script. Long-form production requires separate scene creation and editing.";
- out("docOut",text);
-}
-function codingPlan(){
- if(!v("codeIdea"))return alert("Enter project idea.");
- out("codeOut","PROJECT: "+v("codeIdea")+"\nLevel: "+v("codeLevel")+"\n\n1. Define requirements.\n2. Design page structure.\n3. Select suitable technologies.\n4. Build small features.\n5. Test mobile and desktop.\n6. Review accessibility and security.");
-}
-function automationPlan(){
- if(!v("autoGoal")||!v("autoTrigger")||!v("autoResult"))return alert("Fill all fields.");
- out("autoOut","AUTOMATION PLAN\nGoal: "+v("autoGoal")+"\nTrigger: "+v("autoTrigger")+"\n\n1. Receive event.\n2. Validate information.\n3. Request approval for sensitive actions.\n4. Perform approved processing.\n5. Save result securely.\n\nExpected result: "+v("autoResult")+"\n\nPlanning only. No automation has been executed.");
-}
-function researchPlan(){
- if(!v("researchTopic")||!v("researchQuestion"))return alert("Enter topic and question.");
- out("researchOut","RESEARCH BRIEF\nTopic: "+v("researchTopic")+"\nQuestion: "+v("researchQuestion")+"\n\n1. Define research scope.\n2. Find reliable sources.\n3. Compare evidence.\n4. Check publication dates.\n5. Separate facts and opinions.\n6. Record citations and limitations.\n7. Prepare findings.\n\nThis planner does not fetch live research.");
-}
-</script>
-</body>
-</html>
+function generateDoc(){
+const title=safe(val("docTitle"),"Untitled Documentary"),cat=val("docCategory"),duration=val("docDuration"),lang=val
