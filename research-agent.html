@@ -1,52 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b20">
-<title>KRAIZEN Research Agent | Research Workspace</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07132d"><title>KRAIZEN Research Agent</title>
 <style>
-:root{--bg:#050b20;--cyan:#38dcff;--gold:#d8b65c;--white:#f4f7ff;--muted:#aab8d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123477,transparent 40%),var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d8b65c55;background:#050b20ed;position:sticky;top:0}.logo{font-size:23px;font-weight:900;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
-main{max-width:1050px;margin:auto;padding:60px 22px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.8;max-width:680px;font-size:17px}.panel{margin-top:30px;padding:25px;background:#0a1733;border:1px solid #d8b65c66;border-radius:17px}.panel input,.panel textarea,.panel select{width:100%;padding:13px;margin:8px 0 14px;background:#071127;border:1px solid #34517f;border-radius:8px;color:white}.panel textarea{min-height:115px}.panel label{font-size:13px;color:var(--muted)}.btn{padding:13px 19px;border:1px solid #65dfff66;border-radius:9px;background:linear-gradient(100deg,#245dff,#13bde9);color:white;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}.secondary{background:#14284c}#result{white-space:pre-wrap;color:var(--cyan);line-height:1.75;margin-top:18px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}.card{padding:20px;border-radius:15px;background:linear-gradient(145deg,#11244b,#09142d);border:1px solid #3b80ff55}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.notice{margin-top:22px;padding:16px;border:1px solid #d8b65c55;border-radius:12px;color:var(--muted);line-height:1.7;font-size:13px}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #d8b65c44;margin-top:50px}
-</style>
-</head>
-<body>
-<header><a class="logo" href="index.html">KRAIZEN<span>.</span></a><nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="ai-labs.html">AI Labs</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">KRAIZEN RESEARCH AGENT / KNOWLEDGE WORKSPACE</div><h1>Think Deeper. <span>Research Better.</span></h1><p>Organize research questions, create structured research prompts and prepare project proposals with a simple planning workspace.</p></section>
-<section class="grid">
-<article class="card"><div class="tag">01 / DISCOVER</div><h3>Research Planning</h3><p>Define the question, scope, audience and information you need.</p></article>
-<article class="card"><div class="tag">02 / ANALYZE</div><h3>Compare & Evaluate</h3><p>Organize evidence, compare viewpoints and identify information gaps.</p></article>
-<article class="card"><div class="tag">03 / CREATE</div><h3>Proposal Builder</h3><p>Turn a research topic into a structured project proposal draft.</p></article>
-</section>
-<section class="panel">
-<div class="eyebrow">RESEARCH PROMPT BUILDER</div><h2>Create a Research Brief</h2>
-<label>Research topic</label><input id="topic" placeholder="e.g. How AI can support education">
-<label>Research purpose</label><select id="purpose"><option>Educational research</option><option>Technology analysis</option><option>Business research</option><option>Career exploration</option><option>Market overview</option><option>Science and innovation</option></select>
-<label>Key question or objective</label><textarea id="question" placeholder="What do you want to understand or investigate?"></textarea>
-<label>Preferred output</label><select id="format"><option>Detailed report</option><option>Short summary</option><option>Comparison table</option><option>Step-by-step guide</option><option>Presentation outline</option></select>
-<button class="btn" onclick="buildBrief()">Generate Research Prompt</button>
-<button class="btn secondary" onclick="copyResult()">Copy Prompt</button>
-<div id="result"></div>
-</section>
-<section class="panel">
-<div class="eyebrow">PROPOSAL WORKSPACE</div><h2>Prepare a Project Proposal</h2>
-<label>Project name</label><input id="project" placeholder="Enter project name">
-<label>Problem to investigate</label><textarea id="problem" placeholder="Describe the problem you want to explore"></textarea>
-<button class="btn" onclick="proposal()">Generate Proposal Draft</button>
-<button class="btn secondary" onclick="copyProposal()">Copy Proposal</button>
-<div id="proposalResult"></div>
-</section>
-<div class="notice"><strong style="color:var(--gold)">Important:</strong> This page generates text templates in your browser. It does not perform live internet research, verify sources or connect to an AI model. Verify facts using reliable sources, record citations and never submit generated text as verified research without checking it.</div>
-</main>
-<footer>KRAIZEN — Create • Innovate • Inspire | India to the World</footer>
+:root{--bg:#07132d;--cyan:#42e8ff;--gold:#d9b76e;--muted:#a9bad7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 80% 0%,#123c79,transparent 45%),var(--bg);color:#f4f7ff;font-family:Arial}header{padding:16px 5%;border-bottom:1px solid #d9b76e66;background:#07132dee;position:sticky;top:0}nav,.links{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:white;text-decoration:none}.logo span{color:var(--cyan)}.links a{color:var(--muted);text-decoration:none;font-size:12px}main{max-width:1000px;margin:auto;padding:55px 5%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,7vw,65px);background:linear-gradient(90deg,#fff,var(--cyan));background-clip:text;color:transparent}p{color:var(--muted);line-height:1.8}.panel{padding:24px;border:1px solid #398aff66;border-radius:16px;background:linear-gradient(145deg,#14274b,#0b1934);margin:22px 0}input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#08172f;border:1px solid #398aff66;border-radius:8px;color:white}.btn{padding:12px 18px;background:linear-gradient(110deg,#1764e9,#24b9ef);color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}#result{white-space:pre-wrap;color:#e4f5ff;line-height:1.8}footer{text-align:center;padding:25px;border-top:1px solid #d9b76e55;color:var(--muted)}footer a{color:var(--cyan);margin:6px;text-decoration:none}
+</style></head><body><header><nav><a class="logo" href="index.html">KRAIZEN<span>.</span></a><div class="links"><a href="index.html">Home</a><a href="dashboard.html">University</a><a href="ai-labs.html">AI Labs</a><a href="agency.html">Agency</a><a href="creations.html">Creations</a><a href="technologies.html">Technologies</a><a href="global.html">Global</a><a href="commerce.html">Market</a><a href="community.html">Community</a><a href="careers.html">Careers</a><a href="research-agent.html">Research</a></div></nav></header>
+<main><div class="eyebrow">KRAIZEN RESEARCH AGENT · THINK DEEPER</div><h1>Turn Questions Into Research.</h1><p>Organise a research topic, define useful questions and create a structured research brief.</p>
+<div class="panel"><h2>Research Brief Builder</h2><form onsubmit="event.preventDefault();makeBrief()">
+<input id="topic" placeholder="Enter your research topic" required>
+<select id="purpose"><option>Learning and education</option><option>Business research</option><option>Technology research</option><option>Creative project</option><option>Career exploration</option></select>
+<textarea id="question" rows="4" placeholder="What do you want to understand?" required></textarea>
+<button class="btn">Generate Research Brief</button></form></div>
+<div class="panel"><h2>Your Research Brief</h2><p id="result">Your generated brief will appear here.</p><button class="btn" onclick="copyBrief()">Copy Brief</button></div>
+<p>Important: this page creates a local structured draft. It does not perform live internet research or connect to an AI model. Verify facts with reliable sources.</p>
+</main><footer>KRAIZEN · Create • Innovate • Inspire<br><a href="index.html">Home</a> <a href="ai-labs.html">AI Labs</a> <a href="global.html">Global</a></footer>
 <script>
-function buildBrief(){let t=document.getElementById('topic').value.trim(),p=document.getElementById('purpose').value,q=document.getElementById('question').value.trim(),f=document.getElementById('format').value;if(!t||!q){alert('Enter a topic and research question.');return}document.getElementById('result').textContent='KRAIZEN RESEARCH PROMPT\n\nAct as a careful research assistant.\n\nTOPIC: '+t+'\nPURPOSE: '+p+'\nRESEARCH QUESTION: '+q+'\nOUTPUT FORMAT: '+f+'\n\nINSTRUCTIONS:\n1. Explain the topic in clear language.\n2. Identify key concepts and relevant context.\n3. Separate verified facts from opinions and assumptions.\n4. Present different viewpoints fairly.\n5. Identify limitations and unanswered questions.\n6. Suggest reliable sources to verify independently.\n7. Do not invent statistics, quotations or citations.\n8. End with a concise summary and further questions.'}
-function proposal(){let n=document.getElementById('project').value.trim(),p=document.getElementById('problem').value.trim();if(!n||!p){alert('Enter a project name and problem.');return}document.getElementById('proposalResult').textContent='PROJECT PROPOSAL DRAFT\n\nProject: '+n+'\n\nProblem Statement:\n'+p+'\n\n1. OBJECTIVE\nState what the project aims to understand or achieve.\n\n2. SCOPE\nDefine what is included and excluded.\n\n3. METHOD\nDescribe how information will be collected and evaluated.\n\n4. RESOURCES\nList the tools, time and support required.\n\n5. EXPECTED OUTCOME\nDescribe the possible result without guaranteeing it.\n\n6. REVIEW\nCheck accuracy, sources, privacy and limitations.'}
-function copyResult(){copy('result')}
-function copyProposal(){copy('proposalResult')}
-function copy(id){let t=document.getElementById(id).textContent;if(!t){alert('Generate the content first.');return}if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Copy unavailable in this browser.'))}else{alert('Clipboard unavailable in this browser.')}}
-</script>
-</body>
-</html>
+function makeBrief(){let t=document.getElementById('topic').value;let p=document.getElementById('purpose').value;let q=document.getElementById('question').value;document.getElementById('result').textContent='RESEARCH TOPIC: '+t+'\nPURPOSE: '+p+'\nMAIN QUESTION: '+q+'\n\nRESEARCH STEPS:\n1. Define the scope and key terms.\n2. Find reliable and relevant sources.\n3. Compare evidence from multiple sources.\n4. Record findings and source links.\n5. Summarise conclusions and limitations.'}
+function copyBrief(){let s=document.getElementById('result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>alert('Brief copied.')).catch(()=>alert('Please select and copy the brief manually.'))}else{alert('Please select and copy the brief manually.')}}
+</script></body></html>
