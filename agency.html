@@ -3,243 +3,297 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRAIZEN AI Agency</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05091b">
+<title>KRAIZEN Agency | Digital Innovation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b16;--panel:#11182b;--line:#26314c;--text:#f4f6ff;--muted:#9ba8c3;--gold:#e7c77b;--blue:#668dff;--green:#5bd6a1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:22px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#111;font-weight:bold}
-button.secondary{background:#202c48;color:white;border:1px solid var(--line)}
-main{max-width:1200px;margin:auto;padding:25px 5% 60px}
-.hero{padding:30px 0}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0}
-.gold{color:var(--gold)}
-p{color:var(--muted);line-height:1.6}
-.section{margin-top:35px}
-.section h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
-.card h3{margin:10px 0 5px}
-.card p{font-size:13px}
-.icon{font-size:27px}
-.tag{display:inline-block;background:#202c48;color:var(--gold);padding:6px 9px;border-radius:20px;font-size:11px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#0b1120;color:white;border:1px solid var(--line);border-radius:8px}
-label{font-size:13px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.status{font-size:12px;color:var(--green)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-th{color:var(--gold)}
-.tablewrap{overflow-x:auto}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
-#notice{color:var(--green);font-size:13px;margin-top:10px}
+:root{
+--bg:#05091b;--panel:#0c1b3a;--blue:#2864ff;
+--cyan:#45e4ff;--gold:#d7b65d;--gold2:#f4dfa0;
+--white:#f5f8ff;--muted:#a4b1ce;--line:rgba(120,165,255,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 85% 5%,rgba(40,100,255,.2),transparent 35%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(5,9,27,.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(215,182,93,.25)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:800 22px 'Space Grotesk';letter-spacing:2px}
+.brand span{color:var(--gold2)}
+.navlinks{display:flex;gap:23px;font-size:12px;color:#c5d0e8}
+.navlinks a:hover{color:var(--cyan)}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:9px;border-radius:8px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800}
+.blue{background:linear-gradient(100deg,#fff,#7ebaff,#45e4ff);background-clip:text;color:transparent}
+.hero{text-align:center;padding:85px 0 60px}
+.hero h1{font:700 clamp(42px,7vw,73px)/1.1 'Space Grotesk';letter-spacing:-3px;margin:20px auto;max-width:850px}
+.hero p{color:var(--muted);line-height:1.9;max-width:680px;margin:auto;font-size:14px}
+.btn{display:inline-block;padding:13px 19px;border:0;border-radius:9px;background:linear-gradient(110deg,#f4dfa0,#d5ad4e);color:#071128;font-size:12px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-blue{background:rgba(40,100,255,.15);border:1px solid rgba(69,228,255,.4);color:#e4f0ff}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:55px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:13px;background:rgba(12,27,58,.7)}
+.stat strong{font:700 22px 'Space Grotesk';color:var(--gold2)}
+.stat p{font-size:10px;color:var(--muted);margin-top:6px;letter-spacing:1px}
+section{padding:65px 0}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font:700 clamp(28px,5vw,42px) 'Space Grotesk';margin:12px 0}
+.heading p{font-size:13px;color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{padding:24px;border-radius:16px;background:linear-gradient(145deg,#11254c,#08142e);border:1px solid var(--line);transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(40,100,255,.17);border:1px solid rgba(69,228,255,.3);font-size:21px;margin-bottom:17px}
+.card h3{font:600 18px 'Space Grotesk';margin-bottom:9px}
+.card p{font-size:12px;color:var(--muted);line-height:1.8}
+.card small{display:block;color:var(--gold2);font-size:10px;margin-top:17px;font-weight:800}
+.workspace{padding:28px;border-radius:20px;background:linear-gradient(145deg,#10234a,#07132d);border:1px solid rgba(215,182,93,.3)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#d9e7ff;font-weight:700}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#07132d;color:white;outline:none;font-size:13px}
+textarea{min-height:105px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.project-list{margin-top:25px;display:grid;gap:12px}
+.project{padding:16px;border-radius:11px;background:#07132d;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.project h4{font-size:13px}
+.project p{font-size:11px;color:var(--muted);margin-top:5px}
+.status{font-size:10px;color:var(--gold2);border:1px solid rgba(215,182,93,.4);padding:6px 9px;border-radius:30px}
+.notice{margin-top:18px;color:var(--muted);font-size:11px;line-height:1.8;padding:14px;border:1px solid var(--line);border-radius:10px}
+.cta{text-align:center;padding:75px 0}
+.cta h2{font:700 clamp(30px,5vw,48px) 'Space Grotesk';margin:14px}
+.cta p{font-size:13px;color:var(--muted);margin:0 auto 23px;max-width:550px;line-height:1.8}
+footer{padding:28px 0;border-top:1px solid rgba(215,182,93,.25);background:#030716;color:var(--muted);font-size:11px}
+.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:750px){
+.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#07132d;padding:20px;flex-direction:column}
+.navlinks.open{display:flex}.menu{display:block}
+.grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+.hero{padding:65px 0 40px}.stats{gap:7px}
+.stat{padding:13px 5px}.stat strong{font-size:16px}
+.stat p{font-size:8px}.grid{grid-template-columns:1fr}
+.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.workspace{padding:17px}
+}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">KRAIZEN<small>CREATE • INNOVATE • INSPIRE</small></div>
- <div class="actions">
-  <button class="secondary" onclick="location.href='index.html'">Home</button>
-  <button onclick="document.getElementById('projects').scrollIntoView()">Projects</button>
- </div>
+<div class="container nav">
+<a href="index.html" class="brand">KRAI<span>ZEN</span></a>
+<button class="menu" id="menu">☰</button>
+<nav class="navlinks" id="links">
+<a href="index.html">Home</a>
+<a href="dashboard.html">University</a>
+<a href="ai-labs.html">AI Labs</a>
+<a href="#services">Services</a>
+<a href="#planner">Project Planner</a>
+</nav>
+</div>
 </header>
 
 <main>
 <section class="hero">
- <span class="tag">AI-POWERED GLOBAL AGENCY</span>
- <h1>Welcome to <span class="gold">KRAIZEN</span></h1>
- <p>One platform. Multiple services. AI-assisted workflows. You remain the Owner and approve important actions.</p>
- <div class="actions">
-  <button onclick="document.getElementById('agents').scrollIntoView()">Explore AI Team</button>
-  <button class="secondary" onclick="document.getElementById('newproject').scrollIntoView()">Create Project</button>
- </div>
+<div class="container">
+<div class="eyebrow">KRAIZEN DIGITAL INNOVATION DIVISION</div>
+<h1>Build Bold Ideas.<br><span class="blue">Create Digital Impact.</span></h1>
+<p>KRAIZEN Agency explores creative, technological and AI-powered digital solutions — bringing ideas into structured projects and meaningful experiences.</p>
+<div class="actions">
+<a class="btn" href="#services">Explore Services ↗</a>
+<a class="btn btn-blue" href="#planner">Create Project Brief ↓</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>DESIGN</strong><p>CREATIVE EXPERIENCES</p></div>
+<div class="stat"><strong>DEVELOP</strong><p>DIGITAL SOLUTIONS</p></div>
+<div class="stat"><strong>INNOVATE</strong><p>SMARTER WORKFLOWS</p></div>
+</div>
+</div>
 </section>
 
-<section class="section">
- <h2>Agency Overview</h2>
- <div class="grid">
-  <div class="card"><span class="icon">🤖</span><h3>10</h3><p>Planned AI Departments</p></div>
-  <div class="card"><span class="icon">📁</span><h3 id="projectCount">0</h3><p>Saved Projects on this device</p></div>
-  <div class="card"><span class="icon">👥</span><h3 id="clientCount">0</h3><p>Saved Client Records</p></div>
-  <div class="card"><span class="icon">🛡️</span><h3 id="approvalCount">0</h3><p>Pending Approvals</p></div>
- </div>
+<section id="services">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">WHAT WE EXPLORE</div>
+<h2>Our <span class="blue">Digital Services.</span></h2>
+<p>Explore the service areas and the kinds of projects they can support.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">⌘</div><h3>Website Development</h3><p>Responsive websites, landing pages, portfolios and digital platforms.</p><small>WEB EXPERIENCES ↗</small></div>
+<div class="card"><div class="icon">▣</div><h3>App Concepts</h3><p>Mobile app planning, user journeys and interface concepts.</p><small>MOBILE INNOVATION ↗</small></div>
+<div class="card"><div class="icon">✧</div><h3>Graphic Design</h3><p>Brand identities, social media creatives and visual communication.</p><small>VISUAL DESIGN ↗</small></div>
+<div class="card"><div class="icon">▶</div><h3>Video & Editing</h3><p>Video concepts, editing plans, motion graphics and storytelling.</p><small>CREATIVE MEDIA ↗</small></div>
+<div class="card"><div class="icon">✦</div><h3>AI Solutions</h3><p>AI workflow planning, prompt systems and practical AI applications.</p><small>INTELLIGENT TOOLS ↗</small></div>
+<div class="card"><div class="icon">⟳</div><h3>Automation</h3><p>Workflow mapping, process improvement and automation concepts.</p><small>SMART WORKFLOWS ↗</small></div>
+<div class="card"><div class="icon">◇</div><h3>Digital Strategy</h3><p>Project planning, content strategy and digital growth research.</p><small>STRATEGIC THINKING ↗</small></div>
+<div class="card"><div class="icon">◎</div><h3>Research & Analysis</h3><p>Organize research questions, market observations and project insights.</p><small>DISCOVERY ↗</small></div>
+<div class="card"><div class="icon">⬡</div><h3>Technology Consulting</h3><p>Explore technology choices, requirements and development roadmaps.</p><small>TECHNOLOGY PLANNING ↗</small></div>
+</div>
+</div>
 </section>
 
-<section class="section" id="services">
- <h2>Our Services</h2>
- <div class="grid" id="serviceGrid"></div>
+<section id="planner">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">PROJECT WORKSPACE</div>
+<h2>Turn Ideas Into <span class="blue">Project Briefs.</span></h2>
+<p>Prepare a project outline and keep a local demo record on this device.</p>
+</div>
+<div class="workspace">
+<div class="formgrid">
+<div class="field">
+<label for="projectName">Project name</label>
+<input id="projectName" placeholder="Example: Business website">
+</div>
+<div class="field">
+<label for="category">Service category</label>
+<select id="category">
+<option>Website Development</option>
+<option>App Concepts</option>
+<option>Graphic Design</option>
+<option>Video & Editing</option>
+<option>AI Solutions</option>
+<option>Automation</option>
+<option>Digital Strategy</option>
+<option>Research & Analysis</option>
+</select>
+</div>
+<div class="field full">
+<label for="description">Project description</label>
+<textarea id="description" placeholder="Describe the idea, goal and expected result..."></textarea>
+</div>
+<div class="field">
+<label for="priority">Priority</label>
+<select id="priority"><option>Normal</option><option>High</option><option>Exploration</option></select>
+</div>
+<div class="field">
+<label for="stage">Initial stage</label>
+<select id="stage"><option>Idea</option><option>Planning</option><option>Awaiting Review</option></select>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn" id="saveProject">Save Project Brief</button>
+<button class="btn btn-blue" id="exportProjects">Export Project Data</button>
+</div>
+<div class="project-list" id="projectList"></div>
+<div class="notice">
+<strong style="color:var(--gold2)">Demo limitation:</strong>
+Project briefs are stored only in this browser on this device. This is not a real client database, login system or multi-user approval service. Never enter private client information here.
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="agents">
- <h2>KRAIZEN AI Team</h2>
- <p>These are planned agent roles. They are not connected to live AI services yet.</p>
- <div class="grid" id="agentGrid"></div>
+<section>
+<div class="container">
+<div class="heading">
+<div class="eyebrow">OUR WORK PRINCIPLES</div>
+<h2>Built Around <span class="blue">Trust & Clarity.</span></h2>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">01</div><h3>Understand</h3><p>Clarify the actual problem, audience and project requirements before building.</p></div>
+<div class="card"><div class="icon">02</div><h3>Plan</h3><p>Define the scope, milestones, responsibilities and review process.</p></div>
+<div class="card"><div class="icon">03</div><h3>Improve</h3><p>Test, review and improve the work before considering a launch.</p></div>
+</div>
+</div>
 </section>
 
-<section class="section" id="newproject">
- <h2>Create New Project</h2>
- <div class="card">
-  <label>Project Name</label>
-  <input id="projectName" placeholder="Example: Business Website">
-  <label>Service</label>
-  <select id="projectService">
-   <option>Website Development</option>
-   <option>AI Automation</option>
-   <option>Graphic Design</option>
-   <option>Video Editing</option>
-   <option>Digital Marketing</option>
-   <option>E-commerce</option>
-  </select>
-  <label>Project Details</label>
-  <textarea id="projectDetails" rows="3" placeholder="Describe the project..."></textarea>
-  <button onclick="addProject()">Save Project</button>
-  <p id="notice"></p>
- </div>
-</section>
-
-<section class="section" id="projects">
- <h2>Project Manager</h2>
- <div class="card tablewrap">
-  <table>
-   <thead><tr><th>Project</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
-   <tbody id="projectRows"><tr><td colspan="4">No projects yet.</td></tr></tbody>
-  </table>
- </div>
-</section>
-
-<section class="section" id="clients">
- <h2>Client Records</h2>
- <div class="card">
-  <label>Client / Business Name</label>
-  <input id="clientName" placeholder="Business name">
-  <label>Contact details (optional)</label>
-  <input id="clientContact" placeholder="Business email or public contact">
-  <button onclick="addClient()">Save Client</button>
-  <div id="clientRows"></div>
- </div>
-</section>
-
-<section class="section" id="approvals">
- <h2>Owner Approval Center</h2>
- <p>Review project actions here. This demo does not send messages, accept contracts or make payments.</p>
- <div class="card" id="approvalRows">No pending approvals.</div>
-</section>
-
-<section class="section">
- <h2>Owner Control</h2>
- <div class="card">
-  <p>Owner: KRAIZEN Administrator</p>
-  <p class="status">Approval mode: ON</p>
-  <p>Important external actions require your review and permission.</p>
-  <button class="secondary" onclick="exportData()">Export Dashboard Data</button>
- </div>
+<section class="cta">
+<div class="container">
+<div class="eyebrow">KRAIZEN AGENCY</div>
+<h2>Ideas Deserve <span class="blue">Great Execution.</span></h2>
+<p>Explore the KRAIZEN ecosystem and discover new ways to learn, create and innovate.</p>
+<a href="index.html" class="btn">Back to Main Website ↗</a>
+</div>
 </section>
 </main>
 
 <footer>
- KRAIZEN • CREATE • INNOVATE • INSPIRE<br>
- <small>India to the World</small>
+<div class="container footerrow">
+<span>© <span id="year"></span> KRAIZEN Agency</span>
+<span>CREATE • INNOVATE • INSPIRE — INDIA TO THE WORLD</span>
+</div>
 </footer>
 
 <script>
-const services=[
- ["🌐","Website Development","Business websites and landing pages."],
- ["🤖","AI Automation","Chatbots and business workflows."],
- ["🎨","Graphic Design","Logos, posters and brand visuals."],
- ["🎬","Video Editing","Short videos and promotional edits."],
- ["📢","Digital Marketing","Content and campaign planning."],
- ["🛒","E-commerce","Online store planning and setup."]
-];
-const agents=[
- ["🔎","Research Agent","Research public business information."],
- ["💬","Sales Assistant","Prepare client communication drafts."],
- ["💻","Website Agent","Assist with website creation."],
- ["🎨","Design Agent","Prepare design concepts."],
- ["🎬","Video Agent","Help plan and edit video content."],
- ["📣","Marketing Agent","Create marketing strategies."],
- ["⚙️","Automation Agent","Plan repetitive workflows."],
- ["🛍️","E-commerce Agent","Research products and store ideas."],
- ["🔍","Quality Agent","Review project quality."],
- ["🧠","Manager Agent","Organise tasks and reports."]
-];
+const menu=document.getElementById("menu");
+const links=document.getElementById("links");
+menu.addEventListener("click",()=>{
+links.classList.toggle("open");
+});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
 
-const KEY="kraizen_agency_v1";
-let data={projects:[],clients:[],approvals:[]};
+const KEY="kraizen_agency_demo_projects_v1";
+function getProjects(){
+try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}
+}
+function renderProjects(){
+const list=document.getElementById("projectList");
+const projects=getProjects();
+list.innerHTML="";
+if(!projects.length){
+list.innerHTML='<p style="font-size:12px;color:#a4b1ce">No project briefs saved yet.</p>';
+return;
+}
+projects.forEach((p,index)=>{
+const item=document.createElement("div");
+item.className="project";
+const details=document.createElement("div");
+const title=document.createElement("h4");
+title.textContent=p.name;
+const desc=document.createElement("p");
+desc.textContent=p.category+" · "+p.priority+" priority · "+p.stage;
+details.append(title,desc);
+const status=document.createElement("span");
+status.className="status";
+status.textContent="DEMO PROJECT";
+item.append(details,status);
+list.append(item);
+});
+}
+document.getElementById("saveProject").addEventListener("click",()=>{
+const name=document.getElementById("projectName").value.trim();
+const description=document.getElementById("description").value.trim();
+if(!name||!description){
+alert("Please enter a project name and description.");
+return;
+}
+const projects=getProjects();
+projects.unshift({
+name,
+description,
+category:document.getElementById("category").value,
+priority:document.getElementById("priority").value,
+stage:document.getElementById("stage").value,
+createdAt:new Date().toISOString()
+});
 try{
- const saved=localStorage.getItem(KEY);
- if(saved)data={...data,...JSON.parse(saved)};
-}catch(e){}
-
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify(data));}
- catch(e){alert("Browser storage unavailable. Export your data regularly.");}
- render();
+localStorage.setItem(KEY,JSON.stringify(projects));
+document.getElementById("projectName").value="";
+document.getElementById("description").value="";
+renderProjects();
+alert("Project brief saved on this device.");
+}catch(e){
+alert("Could not save. Browser storage may be unavailable.");
 }
-function render(){
- document.getElementById("serviceGrid").innerHTML=services.map(s=>
- `<div class="card"><div class="icon">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
- document.getElementById("agentGrid").innerHTML=agents.map(a=>
- `<div class="card"><div class="icon">${a[0]}</div><h3>${a[1]}</h3><p>${a[2]}</p><span class="tag">Planned</span></div>`).join("");
- document.getElementById("projectCount").textContent=data.projects.length;
- document.getElementById("clientCount").textContent=data.clients.length;
- document.getElementById("approvalCount").textContent=data.approvals.length;
- document.getElementById("projectRows").innerHTML=data.projects.length?
- data.projects.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${esc(p.service)}</td><td>${esc(p.status)}</td><td><button class="secondary" onclick="requestApproval(${i})">Request approval</button></td></tr>`).join("") :
- `<tr><td colspan="4">No projects yet.</td></tr>`;
- document.getElementById("clientRows").innerHTML=data.clients.map(c=>
- `<p>👤 ${esc(c.name)} — ${esc(c.contact||"No contact added")}</p>`).join("");
- document.getElementById("approvalRows").innerHTML=data.approvals.length?
- data.approvals.map((a,i)=>`<div class="card"><p>${esc(a.title)}</p><span class="tag">${esc(a.status)}</span> <button onclick="approve(${i})">Approve demo</button> <button class="secondary" onclick="reject(${i})">Reject</button></div>`).join(""):"No pending approvals.";
-}
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function addProject(){
- const name=document.getElementById("projectName").value.trim();
- if(!name){alert("Enter a project name.");return;}
- data.projects.push({
- name,service:document.getElementById("projectService").value,
- details:document.getElementById("projectDetails").value.trim(),
- status:"Planning"
- });
- document.getElementById("projectName").value="";
- document.getElementById("projectDetails").value="";
- document.getElementById("notice").textContent="Project saved on this device.";
- save();
-}
-function addClient(){
- const name=document.getElementById("clientName").value.trim();
- if(!name){alert("Enter a client name.");return;}
- data.clients.push({name,contact:document.getElementById("clientContact").value.trim()});
- document.getElementById("clientName").value="";
- document.getElementById("clientContact").value="";
- save();
-}
-function requestApproval(i){
- data.approvals.push({title:"Review project: "+data.projects[i].name,status:"Pending"});
- save();
-}
-function approve(i){
- data.approvals[i].status="Approved in demo";
- save();
-}
-function reject(i){
- data.approvals[i].status="Rejected in demo";
- save();
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="kraizen-agency-data.json";a.click();
- URL.revokeObjectURL(url);
-}
-render();
+});
+document.getElementById("exportProjects").addEventListener("click",()=>{
+const data=JSON.stringify(getProjects(),null,2);
+const blob=new Blob([data],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="kraizen-agency-projects.json";
+a.click();
+URL.revokeObjectURL(url);
+});
+renderProjects();
 </script>
 </body>
 </html>
