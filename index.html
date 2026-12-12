@@ -1,252 +1,539 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>KRAIZEN | सीखो • कमाओ • आज़ाद बनो</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="KRAIZEN: फ्री स्किल रास्ते, कमाई के मौके, AI एजेंसी और रोज़ के टूल्स, सब एक जगह।">
-<meta name="theme-color" content="#07142d">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050914">
+<title>KRAIZEN | Create • Innovate • Inspire</title>
 <style>
-:root{--bg:#07142d;--card:#0F2247;--line:#1E3566;--ink:#EAF0FF;--muted:#A5B4D6;--gold:#FFC857;--green:#25D366}
+:root{
+ --bg:#050914;--navy:#0b1730;--gold:#e8bd63;
+ --gold2:#fff0bd;--blue:#167bd5;--red:#a62d42;
+ --text:#f5f6fb;--muted:#b9c3d5;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.6}
-h1,h2,h3,.logo{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;line-height:1.15;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:5;background:rgba(7,20,45,.96);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:760px;margin:0 auto}
-.logo{font-size:24px;font-weight:800;color:var(--gold);text-decoration:none}
-nav{display:flex;gap:4px;overflow-x:auto;flex:1}
-nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
-nav a.on{background:var(--gold);color:#07142d;font-weight:600}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-section{display:none;padding-bottom:50px}
-section.on{display:block}
-.hero{padding:40px 0 10px}
-.hero h1{font-size:clamp(36px,10vw,62px);font-weight:800;letter-spacing:-1px}
-.hero p{color:var(--muted);font-size:18px;max-width:38ch;margin:14px 0 22px}
-h2{font-size:28px;margin:30px 0 6px}
-.lead{color:var(--muted);margin:0 0 16px}
-.btn{display:inline-block;background:var(--gold);color:#07142d;border:0;border-radius:12px;padding:12px 22px;font:800 16px "Baloo 2",sans-serif;text-decoration:none;cursor:pointer}
-.btn.wa{background:var(--green);color:#052b14}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.grid{display:grid;gap:12px}
-@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card h3{font-size:20px;margin-bottom:4px}
-.card p{margin:0 0 8px;color:var(--muted);font-size:15px}
-.price{color:var(--gold);font:800 19px "Baloo 2",sans-serif}
-a.card{color:inherit;text-decoration:none;display:block}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}
-.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:10px}
-summary{cursor:pointer;padding:12px 0;font:700 18px "Baloo 2",sans-serif;display:flex;justify-content:space-between;gap:10px}
-summary small{color:var(--green);font-weight:600;font-family:"Noto Sans Devanagari",sans-serif}
-.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.step input{width:20px;height:20px;margin-top:3px;accent-color:#25D366;flex:none}
-.step.d span{color:var(--muted);text-decoration:line-through}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tab{background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font:700 15px "Baloo 2",sans-serif;cursor:pointer;flex:none}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.panel[hidden]{display:none}
-.time{font:800 clamp(60px,20vw,100px) "Baloo 2",sans-serif;text-align:center;margin:6px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.c{justify-content:center}
-input[type=text],textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:16px "Noto Sans Devanagari",sans-serif;flex:1}
-textarea{min-height:180px}
-ul.l{list-style:none;padding:0;margin:12px 0 0}
-ul.l li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-ul.l li label{flex:1}
-ul.l li.d label{color:var(--muted);text-decoration:line-through}
-ul.l input{width:20px;height:20px;accent-color:#25D366}
-.x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
-.msg{min-height:24px;color:var(--green);font-weight:600;margin-top:8px}
-.note{border:1.5px dashed var(--gold);border-radius:16px;padding:16px;margin-top:22px;color:var(--muted);font-size:15px}
-.ideas li{margin-bottom:8px}
-footer{border-top:1px solid var(--line);padding:26px 18px;text-align:center;color:var(--muted);font-size:14px}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;
+ background:#050914ed;border-bottom:1px solid #a9874555;
+ backdrop-filter:blur(16px)}
+.nav{max-width:1500px;margin:auto;padding:12px 3%;
+ display:flex;align-items:center;gap:20px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);
+ font-size:26px;font-weight:900;letter-spacing:3px}
+.logo-mark{font-size:40px;text-shadow:0 0 18px #d6a84d}
+.logo small{display:block;font-size:9px;color:#fff;letter-spacing:1px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav button,.navbtn{background:transparent;color:white;border:1px solid transparent;
+ padding:10px 13px;border-radius:22px}
+nav button:hover,.navbtn:hover{border-color:var(--gold);color:var(--gold)}
+.goldbtn{background:linear-gradient(120deg,#fff0bd,#d8a63f,#fff0bd);
+ color:#160f04;border:0;border-radius:30px;padding:13px 22px;
+ font-weight:800;box-shadow:0 0 18px #e6b64b55}
+.search{background:#101b30;border:1px solid #b58a45;border-radius:25px;
+ color:white;padding:12px 16px;width:190px;outline:none}
+.hero{max-width:1500px;margin:auto;min-height:340px;padding:45px 3%;
+ display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;
+ background:
+ radial-gradient(circle at 72% 48%,#1688e866,transparent 17%),
+ radial-gradient(circle at 72% 48%,#f6c45c55,transparent 29%),
+ radial-gradient(ellipse at 75% 100%,#153f79aa,transparent 48%),
+ linear-gradient(100deg,#050914 5%,#07162d 52%,#050914 100%)}
+.hero:after{content:"";position:absolute;width:340px;height:340px;
+ border-radius:50%;right:10%;top:5px;
+ background:radial-gradient(circle at 35% 30%,#e8f4ff,#4c9be4 18%,#123e78 48%,#020817 72%);
+ box-shadow:0 0 50px #268dff88,0 0 100px #dba84944;
+ border:2px solid #d8b96b88}
+.orbit{position:absolute;right:2%;top:25px;width:510px;height:270px;
+ border:2px solid #e8bd6388;border-radius:50%;transform:rotate(-18deg);
+ z-index:1;box-shadow:0 0 20px #d9a84955}
+.orbit.two{right:0;top:55px;width:540px;height:210px;
+ transform:rotate(15deg);border-color:#58a8ff77}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(36px,5vw,65px);line-height:1.02;margin:16px 0}
+.hero h1 span{color:var(--gold);text-shadow:0 0 20px #d8a94b55}
+.hero p{color:#d2d9e7;line-height:1.6;max-width:540px}
+section{max-width:1500px;margin:auto;padding:18px 3% 28px}
+.section-title{display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:12px 0 18px}
+.section-title h2{font-size:23px;margin:0;border-left:4px solid var(--gold);
+ padding-left:12px}
+.section-title small{color:var(--gold)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category{min-height:120px;padding:20px;border:1px solid #e6bd66;
+ border-radius:20px;display:flex;align-items:center;gap:15px;
+ position:relative;overflow:hidden;cursor:pointer;
+ background:linear-gradient(115deg,#0b2d58,#07152a 70%);
+ box-shadow:0 5px 22px #0008,inset 0 0 20px #ffffff08;
+ transition:.25s}
+.category:hover,.feature:hover{transform:translateY(-4px);
+ box-shadow:0 0 25px #d9ad5655}
+.category.red{background:linear-gradient(115deg,#60101e,#170b18)}
+.category.gold{background:linear-gradient(115deg,#594019,#10192b)}
+.category.cyan{background:linear-gradient(115deg,#064b68,#09172c)}
+.cat-icon{font-size:38px;color:var(--gold)}
+.category h3{margin:0 0 7px;font-size:20px}
+.category p{margin:0;color:#c4cede;font-size:13px}
+.arrow{margin-left:auto;color:var(--gold);font-size:24px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{border:1px solid #c6a35f;border-radius:20px;min-height:145px;
+ padding:22px;display:flex;align-items:center;gap:16px;
+ background:linear-gradient(120deg,#102c50,#071020);
+ transition:.25s;cursor:pointer}
+.feature:nth-child(3){background:linear-gradient(120deg,#59151e,#180d17)}
+.feature .big{font-size:42px}
+.feature h3{color:var(--gold);margin:0 0 8px}
+.feature p{font-size:13px;color:#d0d8e5;line-height:1.5;margin:0}
+.feature button{margin-top:12px}
+.stats{border-top:1px solid #c39b4c;border-bottom:1px solid #c39b4c;
+ display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;
+ padding:20px 3%;background:#030711}
+.stat strong{display:block;color:var(--gold);font-size:22px}
+.stat span{color:#c3ccdc;font-size:12px}
+footer{text-align:center;padding:28px;color:#aab4c6;
+ border-top:1px solid #9c783d55}
+footer strong{color:var(--gold)}
+#catalog{display:none;min-height:65vh}
+.catalog-head{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.back{border:1px solid var(--gold);background:#111d32;color:var(--gold);
+ border-radius:22px;padding:10px 18px}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.course{background:linear-gradient(140deg,#102442,#080f1e);
+ border:1px solid #b58a4566;border-radius:15px;padding:18px;cursor:pointer}
+.course:hover{border-color:var(--gold);background:#142c4b}
+.course h3{margin:0 0 8px;color:var(--gold)}
+.course p{color:#bac6d8;font-size:13px;line-height:1.5}
+#homePage{display:block}
+.notice{color:#aebbd0;font-size:12px;text-align:center;padding:12px}
+.breadcrumb{color:#aebbd0;font-size:12px;margin-top:5px}
+@media(max-width:850px){
+ .nav{flex-wrap:wrap}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .search{width:145px}.categories{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}.hero{min-height:370px}
+ .hero:after{right:-100px;opacity:.55}.orbit{right:-180px}
+ .course-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ .logo{font-size:21px}.logo-mark{font-size:32px}
+ .search{width:120px}.hero{padding-top:38px}
+ .hero h1{font-size:39px}.categories{gap:10px}
+ .category{padding:14px;min-height:115px;gap:8px}
+ .cat-icon{font-size:29px}.category h3{font-size:16px}
+ .category p{font-size:11px}.course-grid{grid-template-columns:1fr}
+ .section-title h2{font-size:19px}
+}
 </style>
 </head>
 <body>
-<header><div class="top"><a class="logo" href="#home">KRAIZEN</a>
-<nav id="nav"><a href="#home">Home</a><a href="#universe">Universe</a><a href="#learn">Learn</a><a href="#earn">Earn</a><a href="#agency">Agency</a><a href="#tools">Tools</a></nav></div></header>
 
-<main class="wrap">
+<header>
+ <div class="nav">
+  <div class="logo"><span class="logo-mark">K</span>
+   <div>KRAIZEN<small>CREATE • INNOVATE • INSPIRE</small></div>
+  </div>
+  <nav>
+   <button onclick="goHome()">⌂ Home</button>
+   <button onclick="openCategory('All Categories')">▦ Categories</button>
+   <button onclick="openCategory('AI Tools')">▣ AI Tools</button>
+   <button onclick="openCategory('Agency')">🚀 Agency</button>
+   <button onclick="openCategory('Earn')">₹ Earn</button>
+   <button onclick="openCategory('More')">More⌄</button>
+  </nav>
+  <input class="search" id="search" placeholder="Search anything..." oninput="searchCourses()">
+  <button class="goldbtn" onclick="alert('Login and account services will be connected after secure backend setup.')">Login</button>
+ </div>
+</header>
 
-<section id="home">
-<div class="hero"><h1>सीखो। कमाओ।<br>आज़ाद बनो।</h1>
-<p>नौकरी वाली रटाई नहीं, असली स्किल। फ्री रास्ते, कमाई के मौके और रोज़ के टूल्स, सब एक जगह।</p>
-<a class="btn" href="#learn">सीखना शुरू करो</a> <a class="btn ghost" href="#earn">कमाई देखो</a> <a class="btn ghost" href="dashboard.html">Dashboard</a> <a class="btn ghost" href="master-ai.html">Master AI</a></div>
-<h2>यहाँ क्या मिलेगा</h2>
-<div class="grid g2">
-<a class="card" href="#universe"><h3>🌌 KRAIZEN Universe</h3><p>तुम्हारे सारे पुराने पेज: University, AI Labs, Master AI, Creations और बाकी, सब यहाँ से खुलेंगे।</p></a>
-<a class="card" href="#learn"><h3>🎓 Learn</h3><p>8 स्किल का सही क्रम, फ्री रिसोर्स के साथ। टिक करो, प्रोग्रेस देखो।</p></a>
-<a class="card" href="#earn"><h3>💰 Earn</h3><p>स्किल सीखकर पहली कमाई कैसे करें, कदम-दर-कदम।</p></a>
-<a class="card" href="#agency"><h3>🤖 Agency</h3><p>बिज़नेस के लिए AI एजेंट, बॉट, पोस्टर और वेबसाइट।</p></a>
-<a class="card" href="#tools"><h3>⚡ Tools</h3><p>फोकस टाइमर, आदतें, नोट्स और रोज़ का लक्ष्य।</p></a>
-</div>
-<div class="note">KRAIZEN का नाम "काइज़न" से आया है: हर दिन थोड़ा बेहतर होना। बड़े बदलाव छोटे रोज़ के कदमों से आते हैं।</div>
-</section>
+<main id="homePage">
+ <div class="hero">
+  <div class="orbit"></div><div class="orbit two"></div>
+  <div class="hero-content">
+   <div class="eyebrow">★ NEXUS 2030 &nbsp; | &nbsp; INDIA TO THE WORLD</div>
+   <h1>YOUR FUTURE.<br><span>ONE ECOSYSTEM.</span></h1>
+   <p>Education, Competitive Exams, AI, Business, Creativity and Global Opportunities — all together in KRAIZEN.</p>
+   <button class="goldbtn" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">Explore Categories →</button>
+  </div>
+ </div>
 
-<section id="universe">
-<h2>Explore the KRAIZEN Universe</h2>
-<p class="lead">One ecosystem. Multiple possibilities.</p>
-<div class="grid g2">
-<a class="card" href="master-ai.html"><h3>✦ KRAIZEN Master AI</h3><p>Central AI workspace, project planning and approval-based workflow concepts.</p></a>
-<a class="card" href="University.html"><h3>🎓 Kraizen University</h3><p>School learning, commerce, science, arts, degrees and skill pathways.</p></a>
-<a class="card" href="ai-labs.html"><h3>🤖 Kraizen AI Labs</h3><p>AI tools, research ideas, creative experiments and automation concepts.</p></a>
-<a class="card" href="agency.html"><h3>🌐 Kraizen Agency</h3><p>Digital services, business solutions and creative project concepts.</p></a>
-<a class="card" href="creations.html"><h3>🎬 Kraizen Creations</h3><p>Documentaries, video concepts, graphics, branding and storytelling.</p></a>
-<a class="card" href="technologies.html"><h3>⚡ Kraizen Technologies</h3><p>Web, apps, software, cloud, data and technology project ideas.</p></a>
-<a class="card" href="research-agent.html"><h3>🔎 Research Agent</h3><p>Organise research questions, evidence, sources and report plans.</p></a>
-<a class="card" href="commerce.html"><h3>🛍️ Kraizen Commerce</h3><p>Marketplace concepts, product categories and seller planning.</p></a>
-<a class="card" href="careers.html"><h3>🚀 Kraizen Careers</h3><p>Career exploration, professional pathways and future skills.</p></a>
-<a class="card" href="community.html"><h3>🤝 Kraizen Community</h3><p>Ideas, collaboration, learning communities and shared projects.</p></a>
-<a class="card" href="global.html"><h3>🌍 Kraizen Global</h3><p>Global vision, international opportunities and ecosystem overview.</p></a>
-<a class="card" href="dashboard.html"><h3>📊 Dashboard</h3><p>तुम्हारा पुराना डैशबोर्ड पेज।</p></a>
-</div>
-<div class="note">ये सब लिंक तुम्हारी repo की पुरानी फ़ाइलों पर जाते हैं। उन्हें डिलीट मत करना, वे जैसी हैं वैसी ही रहेंगी।</div>
-</section>
+ <section id="explore">
+  <div class="section-title"><h2>Explore All Categories</h2><small>CHOOSE YOUR GOAL →</small></div>
+  <div class="categories">
+   <div class="category" onclick="openCategory('School')"><div class="cat-icon">▤</div><div><h3>School</h3><p>Nursery – 12th</p></div><span class="arrow">➜</span></div>
+   <div class="category red" onclick="openCategory('Competitive')"><div class="cat-icon">🏆</div><div><h3>Competitive</h3><p>JEE, NEET, UPSC</p></div><span class="arrow">➜</span></div>
+   <div class="category gold" onclick="openCategory('Commerce')"><div class="cat-icon">⚖</div><div><h3>Commerce</h3><p>CA, CS, ACCA</p></div><span class="arrow">➜</span></div>
+   <div class="category cyan" onclick="openCategory('Skills & AI')"><div class="cat-icon">▣</div><div><h3>Skills & AI</h3><p>Coding, AI, Design</p></div><span class="arrow">➜</span></div>
+  </div>
+ </section>
 
-<section id="learn">
-<h2>Learn: स्किल रास्ते</h2>
-<p class="lead">एक समय पर सिर्फ एक स्किल पकड़ो। हर स्टेप पूरा होने पर टिक करो।</p>
-<div class="bar"><i id="allbar"></i></div>
-<div id="skills"></div>
-<div class="note">सारे रिसोर्स फ्री हैं। नाम को YouTube या Google पर खोज लो। अगर कोई चीज़ बदल गई हो, तो उसी जैसी दूसरी फ्री चीज़ चुन लो।</div>
-</section>
+ <section>
+  <div class="section-title"><h2>KRAIZEN Ecosystem</h2><small>LEARN • BUILD • GROW</small></div>
+  <div class="features">
+   <div class="feature" onclick="openCategory('KRAIZEN Academy')"><div class="big">🎓</div><div><h3>KRAIZEN Academy</h3><p>School, college, live learning plans, recorded lessons, notes and tests.</p><button class="goldbtn">Explore →</button></div></div>
+   <div class="feature" onclick="openCategory('KRAIZEN Master AI')"><div class="big">🤖</div><div><h3>KRAIZEN Master AI</h3><p>AI tools, creative studio, agents and automation.</p><button class="goldbtn">Explore →</button></div></div>
+   <div class="feature" onclick="openCategory('KRAIZEN Agency')"><div class="big">🚀</div><div><h3>KRAIZEN Agency</h3><p>Build your own digital agency and learn to earn.</p><button class="goldbtn">Explore →</button></div></div>
+  </div>
+ </section>
 
-<section id="earn">
-<h2>Earn: पहली कमाई का रास्ता</h2>
-<p class="lead">कमाई स्किल के बाद आती है, इसलिए यह क्रम पकड़ो।</p>
-<ol class="ideas">
-<li><b>स्किल चुनो:</b> वीडियो एडिटिंग, ग्राफ़िक डिज़ाइन या वेबसाइट। एक ही।</li>
-<li><b>3 सैंपल बनाओ:</b> अपने आसपास की दुकानों के नाम से पोस्टर, रील या पेज बनाओ। यही तुम्हारा पोर्टफोलियो है।</li>
-<li><b>पहले 3 दुकानदार ढूँढो:</b> उन्हें सैंपल दिखाओ। पहला काम सस्ते में या फ्री करो, बदले में रिव्यू लो।</li>
-<li><b>रेट तय करो:</b> पोस्टर ₹100 से 300, रील ₹300 से 800, छोटी वेबसाइट ₹3,000 से।</li>
-<li><b>रिपीट क्लाइंट बनाओ:</b> महीने का पैकेज दो, ताकि कमाई हर महीने आए।</li>
-</ol>
-<h2>कमाई के और तरीके</h2>
-<ul class="ideas"><li>Fiverr या Upwork जैसी साइट पर फ्रीलांस काम (18 से कम हो तो माता-पिता के नाम से अकाउंट)</li>
-<li>YouTube या Instagram पर सिखाने वाला कंटेंट</li>
-<li>Canva टेम्पलेट या नोट्स बनाकर बेचना</li>
-<li>Affiliate लिंक, जब तुम्हारे फॉलोअर बन जाएँ</li></ul>
-<div class="note">पैसे और बैंक वाली चीज़ें माता-पिता या किसी बड़े के साथ करो। और याद रखो, पहले 3 से 6 महीने भरोसा बनाने में लगते हैं।</div>
-</section>
-
-<section id="agency">
-<h2>Agency: AI एजेंट और सर्विस</h2>
-<p class="lead">दुकान, सैलून, कोचिंग, रेस्टोरेंट, किसी भी छोटे बिज़नेस के लिए।</p>
-<div class="grid">
-<div class="card"><h3>WhatsApp AI बॉट</h3><p>ग्राहकों के सवालों के जवाब, रेट और ऑर्डर, 24 घंटे।</p><div class="price">₹3,999 से</div></div>
-<div class="card"><h3>पोस्टर और रील पैक</h3><p>महीने भर के सोशल मीडिया पोस्ट और छोटी वीडियो।</p><div class="price">₹1,999 से</div></div>
-<div class="card"><h3>बिज़नेस वेबसाइट</h3><p>मोबाइल पर बढ़िया चलने वाली साइट।</p><div class="price">₹4,999 से</div></div>
-<div class="card"><h3>ऑटोमेशन</h3><p>बिल, रिमाइंडर और फॉलो-अप जैसे बार-बार वाले काम अपने आप।</p><div class="price">₹2,999 से</div></div>
-</div>
-<p style="margin-top:18px"><a class="btn wa wa-link" href="#">WhatsApp पर बात करें</a></p>
-<div class="note">Kraizen में सीखने वाले बच्चे इन प्रोजेक्ट पर काम करके कमाएँगे, और कमाई का बड़ा हिस्सा उन्हीं को मिलेगा।</div>
-</section>
-
-<section id="tools">
-<h2>Tools</h2>
-<div class="tabs" role="tablist">
-<button class="tab" role="tab" aria-selected="true" data-p="p1">टाइमर</button>
-<button class="tab" role="tab" aria-selected="false" data-p="p2">आदतें</button>
-<button class="tab" role="tab" aria-selected="false" data-p="p3">नोट्स</button>
-<button class="tab" role="tab" aria-selected="false" data-p="p4">आज का लक्ष्य</button></div>
-
-<div class="card panel" id="p1"><h3>फोकस टाइमर</h3><p>25 मिनट ध्यान, फिर 5 मिनट ब्रेक।</p>
-<div class="time" id="clock">25:00</div>
-<div class="row c"><button class="btn" id="go">शुरू</button><button class="btn ghost" id="rs">रीसेट</button><button class="btn ghost" id="bk">ब्रेक</button></div>
-<div class="msg" id="tm" role="status"></div></div>
-
-<div class="card panel" id="p2" hidden><h3>आदतें</h3><p>रोज़ टिक करो, स्ट्रीक बनाओ।</p>
-<div class="row"><input type="text" id="hin" placeholder="नई आदत" aria-label="नई आदत"><button class="btn" id="hadd">जोड़ो</button></div><ul class="l" id="hl"></ul></div>
-
-<div class="card panel" id="p3" hidden><h3>नोट्स</h3><p>अपने आप इसी फ़ोन में सेव होता है।</p>
-<textarea id="nt" aria-label="नोट्स" placeholder="यहाँ लिखो..."></textarea><div class="msg" id="nm" role="status"></div></div>
-
-<div class="card panel" id="p4" hidden><h3>आज का लक्ष्य</h3><p>आज के 3 सबसे ज़रूरी काम।</p>
-<div class="row"><input type="text" id="gin" placeholder="आज क्या पूरा करना है?" aria-label="आज का काम"><button class="btn" id="gadd">जोड़ो</button></div><ul class="l" id="gl"></ul><div class="msg" id="gm" role="status"></div></div>
-</section>
-
+ <section>
+  <div class="features">
+   <div class="feature" onclick="openCategory('Entertainment')"><div class="big">🎬</div><div><h3>Entertainment</h3><p>Original animation, stories, videos and creative media.</p></div></div>
+   <div class="feature" onclick="openCategory('Business Guide')"><div class="big">💼</div><div><h3>Business Guide</h3><p>Business learning, entrepreneurship and career skills.</p></div></div>
+   <div class="feature" onclick="openCategory('Global Community')"><div class="big">🌐</div><div><h3>Global Community</h3><p>Connect, collaborate and learn together.</p></div></div>
+  </div>
+ </section>
+ <div class="stats">
+  <div class="stat"><strong>Learn</strong><span>Knowledge for everyone</span></div>
+  <div class="stat"><strong>Build</strong><span>Skills for the future</span></div>
+  <div class="stat"><strong>Grow</strong><span>Opportunities worldwide</span></div>
+  <div class="stat"><strong>KRAIZEN</strong><span>India to the World</span></div>
+ </div>
 </main>
-<footer>KRAIZEN · Create • Innovate • Inspire<br>India to the World · © 2026 KRAIZEN</footer>
+
+<section id="catalog">
+ <div class="catalog-head">
+  <button class="back" onclick="goBack()">← Back</button>
+  <div>
+   <div class="eyebrow">KRAIZEN • LEARN • BUILD • GROW</div>
+   <h2 id="catalogTitle">Categories</h2>
+   <div class="breadcrumb" id="breadcrumb">KRAIZEN / Categories</div>
+  </div>
+ </div>
+ <p id="catalogDesc" style="color:#b9c3d5">Explore learning paths and courses.</p>
+ <div class="course-grid" id="courseGrid"></div>
+ <p class="notice">Catalogue and navigation preview. Real lessons, AI tools, live classes, login and certificates require connected services and a secure backend.</p>
+</section>
+
+<footer><strong>KRAIZEN</strong><br>Create • Innovate • Inspire<br><small>India to the World © 2026</small></footer>
 
 <script>
-var NUMBER="91XXXXXXXXXX"; // अपना WhatsApp नंबर 91 के साथ, बिना + के
-document.querySelectorAll('.wa-link').forEach(function(a){a.href="https://wa.me/"+NUMBER+"?text="+encodeURIComponent("नमस्ते KRAIZEN, मुझे अपने बिज़नेस के लिए AI एजेंट के बारे में जानना है।")});
-var $=function(i){return document.getElementById(i)};
-function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var td=function(){return new Date().toISOString().slice(0,10)};
+const catalogue={
+"School":{
+"Nursery":["Early Learning","Numbers","Letters","Colours","Shapes"],
+"LKG":["English Basics","Hindi Basics","Numbers","Drawing"],
+"UKG":["Reading Basics","Writing Basics","Mathematics","EVS"],
+"Class 1":["English","Hindi","Mathematics","EVS","Computer"],
+"Class 2":["English","Hindi","Mathematics","EVS","Computer"],
+"Class 3":["English","Hindi","Mathematics","EVS","Computer"],
+"Class 4":["English","Hindi","Mathematics","EVS","Computer"],
+"Class 5":["English","Hindi","Mathematics","EVS","Computer"],
+"Class 6":["English","Hindi","Mathematics","Science","Social Science","Computer"],
+"Class 7":["English","Hindi","Mathematics","Science","Social Science","Computer"],
+"Class 8":["English","Hindi","Mathematics","Science","Social Science","Computer"],
+"Class 9":["English","Hindi","Mathematics","Science","Social Science","IT"],
+"Class 10":["English","Hindi","Mathematics","Science","Social Science","IT"],
+"Class 11 Commerce":["Accountancy","Business Studies","Economics","English","Hindi","Informatics Practices"],
+"Class 11 Science":["Physics","Chemistry","Mathematics","Biology","English"],
+"Class 11 Arts":["History","Geography","Political Science","Sociology","English"],
+"Class 12 Commerce":["Accountancy","Business Studies","Economics","English","Hindi","Informatics Practices"],
+"Class 12 Science":["Physics","Chemistry","Mathematics","Biology","English"],
+"Class 12 Arts":["History","Geography","Political Science","Sociology","English"],
+"Boards":["RBSE Board","CBSE Board","ICSE Board","Other State Boards"]
+},
+"Competitive":{
+"Engineering":["JEE Main","JEE Advanced"],
+"Medical":["NEET"],
+"University Entrance":["CUET"],
+"Government Exams":["UPSC","RAS","SSC","Railway Exams","Banking Exams","State Government Exams"],
+"Other Exams":["GATE","Defence Exams","Teaching Exams"]
+},
+"Commerce":{
+"School Commerce":["Accountancy","Business Studies","Economics","Business Mathematics"],
+"Professional Courses":["CA Foundation","CA Intermediate","CS Executive","CMA Foundation","ACCA Preparation"],
+"College":["B.Com","BBA","M.Com","MBA","Finance"],
+"Practical Skills":["Tally Prime","GST & Taxation","Bookkeeping","Financial Literacy"]
+},
+"College & Degrees":{
+"Undergraduate":["B.Com","BBA","BCA","BA","B.Sc","B.Tech"],
+"Postgraduate":["M.Com","MBA","MCA","MA","M.Sc"],
+"Study Skills":["Research Skills","Communication","Career Planning"]
+},
+"Skills & AI":{
+"Coding":["HTML","CSS","JavaScript","Python","Java","C Programming"],
+"Technology":["Web Development","App Development","Computer Basics","Cyber Safety"],
+"Office Skills":["MS Word","Excel","PowerPoint","Google Workspace"],
+"Design & Media":["Graphic Design","Canva Design","Video Editing","3D Animation","Photography"],
+"Communication":["Spoken English","Public Speaking","Writing Skills"]
+},
+"AI Tools":{
+"AI Fundamentals":["Introduction to AI","Prompt Engineering","AI Productivity"],
+"AI Creation":["AI Image Creation","AI Video Creation","AI Voice & Narration","AI Writing"],
+"AI Agents":["Agent Builder","Research Agent","Content Agent","Business Agent","Multi-Agent Workflows"],
+"Automation":["Workflow Automation","No-Code Automation","Business Automation","AI Website Assistant"],
+"AI Tool Library":["Writing Tools","Image Tools","Video Tools","Audio Tools","Coding Tools"]
+},
+"Agency":{
+"Start an Agency":["Choose a Service","Define Your Offer","Build a Portfolio","Create Sample Projects"],
+"Find Clients":["Business Research","Potential Client List","Client Communication","Proposal Writing"],
+"Services":["Website Services","Video Editing Services","Graphic Design Services","AI Automation Services","Content Services"],
+"Agency Operations":["Project Management","Quality Checks","Client Feedback","Service Delivery"]
+},
+"Earn":{
+"Freelancing":["Freelancing Basics","Portfolio Building","Client Communication","Project Management"],
+"Digital Products":["eBook Creation","Digital Notes","Templates","Online Publishing"],
+"Online Business":["E-commerce Basics","Print-on-Demand","Dropshipping Fundamentals"],
+"Career Skills":["Resume Writing","Interview Skills","Remote Work Basics"]
+},
+"KRAIZEN Academy":{
+"School Learning":["All Boards","All Classes","Classroom Learning","Subject Lessons"],
+"College Learning":["Degree Pathways","Commerce Courses","Science Courses","Arts Courses"],
+"Learning Tools":["Recorded Lessons","Short Notes","Daily Practice","Doubt Support"],
+"Tests":["Chapter Tests","Weekly Mega Tests","Mock Tests","Progress Reports"],
+"Career Guidance":["Career Discovery","Course Guidance","Study Planning"]
+},
+"KRAIZEN Master AI":{
+"AI Assistant":["AI Chat Assistant","Research Assistant","Study Assistant"],
+"Agent Builder":["Research Agent","Client Research Agent","Content Agent","Business Analyst Agent","Quality Agent","Workflow Manager Agent"],
+"Automation Studio":["Workflow Builder","No-Code Automation","Website Automation","Business Automation"],
+"Creative Studio":["AI Image Studio","AI Video Studio","Voiceover Studio","Subtitle Studio","Thumbnail Studio"]
+},
+"KRAIZEN Agency":{
+"Digital Services":["Website Design","Graphic Design","Video Editing","Social Media Content"],
+"AI Services":["AI Research","AI Workflow Setup","Chatbot Concepts","Business Automation"],
+"Client Projects":["Project Briefs","Portfolio Projects","Quality Review","Project Delivery"]
+},
+"Entertainment":{
+"Watch & Explore":["Original Cartoons","Animation","Documentaries","Educational Shows"],
+"Creative Production":["Story Development","Character Design","Video Creation","Voiceover","Video Editing"],
+"Publishing":["Thumbnails","Content Planning","Creator Basics"]
+},
+"Business Guide":{
+"Business Basics":["Business Ideas","Business Planning","Market Research","Customer Service"],
+"Money Skills":["Budgeting","Bookkeeping","Business Finance","Pricing Basics"],
+"Entrepreneurship":["Startup Basics","Case Studies","Business Communication"],
+"Online Business":["E-commerce","Digital Products","Print-on-Demand","Dropshipping Fundamentals"]
+},
+"Global Community":{
+"Community":["Student Community","Creator Community","Discussion Groups"],
+"Projects":["Student Projects","Portfolio Showcase","Team Challenges"],
+"Global":["Global Learning","Collaboration","International Opportunities"]
+},
+"Technologies":{
+"Coding":["HTML & CSS","JavaScript","Python","Java"],
+"Development":["Website Development","App Development","Software Basics"],
+"Digital Skills":["Cloud Basics","Data Skills","Cyber Safety"]
+},
+"Creations":{
+"Video":["Script Writing","Storyboarding","Video Editing","Subtitles"],
+"Design":["Graphic Design","Thumbnails","Brand Identity"],
+"Animation":["2D Animation","3D Animation","Character Design"],
+"Audio":["Voiceover","Podcast Basics","Original Music"]
+},
+"More":{
+"Explore Departments":["College & Degrees","Skills & AI","AI Tools","Technologies","Creations"],
+"Explore Opportunities":["Agency","Earn","Business Guide","Global Community","Entertainment"]
+},
+"All Categories":{
+"Education":["School","Competitive","Commerce","College & Degrees","KRAIZEN Academy"],
+"Technology & AI":["Skills & AI","AI Tools","Technologies","KRAIZEN Master AI"],
+"Business & Careers":["Agency","Earn","Business Guide","KRAIZEN Agency"],
+"Creative & Global":["Creations","Entertainment","Global Community"]
+}
+};
 
-// routing
-var pages=['home','universe','learn','earn','agency','tools'];
-function route(){var h=(location.hash||'#home').slice(1);if(pages.indexOf(h)<0)h='home';
- pages.forEach(function(p){$(p).classList.toggle('on',p===h)});
- document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);route();
+const icons={
+"School":"▤","Competitive":"🏆","Commerce":"⚖","Skills & AI":"▣",
+"AI Tools":"🤖","Agency":"🚀","Earn":"₹","College & Degrees":"🎓",
+"KRAIZEN Academy":"🎓","KRAIZEN Master AI":"🤖","KRAIZEN Agency":"🚀",
+"Entertainment":"🎬","Business Guide":"💼","Global Community":"🌐",
+"Technologies":"💻","Creations":"🎨","More":"✦"
+};
+const colours=["","red","gold","cyan"];
+let historyStack=[];
+let currentItems=[];
 
-// skills
-var S=[
-['🐍 Python (कोडिंग की शुरुआत)',['Python बेसिक्स: variables, loops, functions (freeCodeCamp या CodeWithHarry हिंदी)','10 छोटे प्रोग्राम खुद लिखो (calculator, quiz)','फ़ाइलें और API का इस्तेमाल सीखो','एक असली प्रोजेक्ट: WhatsApp या टेलीग्राम बॉट','अपना कोड GitHub पर डालो']],
-['🌐 Web: HTML, CSS, JavaScript',['HTML से पहला पेज बनाओ','CSS से डिज़ाइन और मोबाइल लेआउट','JavaScript बेसिक्स और बटन/फ़ॉर्म','एक दुकान की वेबसाइट बनाओ','GitHub Pages पर फ्री पब्लिश करो']],
-['🎬 वीडियो एडिटिंग',['CapCut या DaVinci Resolve (दोनों फ्री) डाउनलोड करो','कटिंग, ट्रांज़िशन, सबटाइटल सीखो','रील की कहानी और हुक लिखना','3 रील बनाओ और पोर्टफोलियो में रखो','पहले क्लाइंट को सैंपल भेजो']],
-['🎨 ग्राफ़िक डिज़ाइन',['Canva (फ्री) से शुरुआत','रंग, फ़ॉन्ट और लेआउट के नियम','10 पोस्टर बनाओ','लोगो और विज़िटिंग कार्ड बनाओ','दुकानदारों को सैंपल दिखाओ']],
-['🗣️ इंग्लिश स्पीकिंग',['रोज़ के 100 वाक्य रटो और बोलो','रोज़ 10 मिनट खुद से इंग्लिश में बात करो','हफ्ते में एक छोटी वीडियो इंग्लिश में रिकॉर्ड करो','AI चैटबॉट से रोज़ बातचीत की प्रैक्टिस करो','इंटरव्यू और क्लाइंट से बात की प्रैक्टिस']],
-['🤖 AI एजेंट बनाना',['ChatGPT, Claude, Gemini जैसे टूल अच्छे से इस्तेमाल करना सीखो','अच्छे प्रॉम्प्ट लिखना','n8n या Make (फ्री प्लान) से ऑटोमेशन बनाओ','एक दुकान के लिए FAQ बॉट बनाओ','पहला क्लाइंट ढूँढो']],
-['🛡️ साइबर सिक्योरिटी (एथिकल)',['नेटवर्क, इंटरनेट और Linux की बेसिक्स','पासवर्ड, फ़िशिंग और स्कैम से बचना','TryHackMe या Hack The Box के फ्री बेसिक रूम','सिर्फ अपनी या अनुमति वाली चीज़ों पर प्रैक्टिस करो','बग बाउंटी की बेसिक्स समझो']],
-['📈 स्टॉक मार्केट की समझ',['Zerodha Varsity (फ्री) के बेसिक चैप्टर पढ़ो','निवेश और ट्रेडिंग का फ़र्क','रिस्क और पोर्टफोलियो का बँटवारा','पेपर ट्रेडिंग (नकली पैसे) से प्रैक्टिस','असली पैसे तभी लगाओ जब बड़ों से सलाह ले ली हो']]
-];
-var prog=ld('kz_prog',{});
-function pct(){var t=0,d=0;S.forEach(function(s,i){s[1].forEach(function(_,j){t++;if(prog[i+'-'+j])d++})});return t?Math.round(d/t*100):0}
-function renderS(){var root=$('skills'),open={};root.querySelectorAll('details').forEach(function(d,i){open[i]=d.open});root.innerHTML='';
- S.forEach(function(s,i){var done=s[1].filter(function(_,j){return prog[i+'-'+j]}).length;
-  var d=document.createElement('details');d.open=!!open[i];
-  d.innerHTML='<summary><span></span><small>'+done+'/'+s[1].length+'</small></summary>';d.querySelector('span').textContent=s[0];
-  s[1].forEach(function(t,j){var k=i+'-'+j,r=document.createElement('label');r.className='step'+(prog[k]?' d':'');
-   r.innerHTML='<input type="checkbox"'+(prog[k]?' checked':'')+'><span></span>';r.querySelector('span').textContent=t;
-   r.querySelector('input').onchange=function(e){if(e.target.checked)prog[k]=1;else delete prog[k];sv('kz_prog',prog);renderS()};d.appendChild(r)});
-  root.appendChild(d)});
- $('allbar').style.width=pct()+'%'}
-renderS();
+function homeCard(name,desc,index){
+ const card=document.createElement("div");
+ card.className="category "+colours[index%4];
+ const icon=document.createElement("div");
+ icon.className="cat-icon";icon.textContent=icons[name]||"✦";
+ const body=document.createElement("div");
+ const h=document.createElement("h3");h.textContent=name;
+ const p=document.createElement("p");p.textContent=desc;
+ body.append(h,p);
+ const arrow=document.createElement("span");arrow.className="arrow";arrow.textContent="➜";
+ card.append(icon,body,arrow);
+ card.onclick=()=>openCategory(name);
+ return card;
+}
 
-// tools tabs
-document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b})}});
+function buildHome(){
+ const grid=document.querySelector(".categories");
+ const names=["School","Competitive","Commerce","Skills & AI"];
+ grid.innerHTML="";
+ names.forEach((name,i)=>{
+  const descriptions={
+   "School":"Nursery – 12th",
+   "Competitive":"JEE, NEET, UPSC",
+   "Commerce":"CA, CS, ACCA",
+   "Skills & AI":"Coding, AI, Design"
+  };
+  grid.appendChild(homeCard(name,descriptions[name],i));
+ });
+}
 
-// timer
-var secs=1500,tot=1500,iv=null;
-function dr(){$('clock').textContent=('0'+Math.floor(secs/60)).slice(-2)+':'+('0'+secs%60).slice(-2)}
-function st(){clearInterval(iv);iv=null;$('go').textContent='शुरू'}
-function setT(n){st();secs=tot=n;dr();$('tm').textContent=''}
-$('go').onclick=function(){if(iv){st();return}$('go').textContent='रुको';iv=setInterval(function(){secs--;dr();if(secs<=0){st();$('tm').textContent='शाबाश! सेशन पूरा हुआ।';secs=tot;dr()}},1000)};
-$('rs').onclick=function(){setT(1500)};$('bk').onclick=function(){setT(300)};dr();
+function openCategory(name, remember=true){
+ if(remember &&
+ document.getElementById("catalog").style.display!=="block"){
+  historyStack=[];
+ }
+ if(remember)historyStack.push(name);
 
-// habits
-var H=ld('kz_h',[]);
-function rh(){var ul=$('hl');ul.innerHTML='';if(!H.length){ul.innerHTML='<li>अभी कोई आदत नहीं। पहली जोड़ो।</li>';return}
- H.forEach(function(h,i){var dn=h.d.indexOf(td())>=0,s=0,x=new Date();if(!dn)x.setDate(x.getDate()-1);
-  while(h.d.indexOf(x.toISOString().slice(0,10))>=0){s++;x.setDate(x.getDate()-1)}
-  var li=document.createElement('li');if(dn)li.className='d';
-  li.innerHTML='<input type="checkbox" id="h'+i+'"'+(dn?' checked':'')+'><label for="h'+i+'"></label><small>'+(s?s+' दिन':'')+'</small><button class="x" aria-label="हटाओ">×</button>';
-  li.querySelector('label').textContent=h.n;
-  li.querySelector('input').onchange=function(e){h.d=e.target.checked?h.d.concat(td()):h.d.filter(function(z){return z!==td()});sv('kz_h',H);rh()};
-  li.querySelector('.x').onclick=function(){H.splice(i,1);sv('kz_h',H);rh()};ul.appendChild(li)})}
-$('hadd').onclick=function(){var v=$('hin').value.trim();if(!v)return;H.push({n:v,d:[]});$('hin').value='';sv('kz_h',H);rh()};rh();
+ const groups=catalogue[name];
+ if(!groups){
+  showDetail(name);
+  return;
+ }
 
-// notes
-$('nt').value=ld('kz_n','');var nt;$('nt').oninput=function(){clearTimeout(nt);nt=setTimeout(function(){sv('kz_n',$('nt').value);$('nm').textContent='सेव हो गया';setTimeout(function(){$('nm').textContent=''},1500)},400)};
+ const items=Object.entries(groups).map(([group,children])=>({
+  title:group,
+  desc:children.length+" topics and learning paths",
+  action:()=>openGroup(name,group,children)
+ }));
 
-// goals
-var G=ld('kz_g',{d:td(),i:[]});if(G.d!==td())G={d:td(),i:[]};
-function rg(){var ul=$('gl');ul.innerHTML='';G.i.forEach(function(g,i){var li=document.createElement('li');if(g.k)li.className='d';
-  li.innerHTML='<input type="checkbox" id="g'+i+'"'+(g.k?' checked':'')+'><label for="g'+i+'"></label><button class="x" aria-label="हटाओ">×</button>';
-  li.querySelector('label').textContent=g.t;
-  li.querySelector('input').onchange=function(e){g.k=e.target.checked;sv('kz_g',G);rg()};
-  li.querySelector('.x').onclick=function(){G.i.splice(i,1);sv('kz_g',G);rg()};ul.appendChild(li)});
- var n=G.i.length,d=G.i.filter(function(x){return x.k}).length;$('gm').textContent=n&&n===d?'सारे काम पूरे। आज का दिन सफल!':(n?d+' / '+n+' पूरे':'')}
-$('gadd').onclick=function(){var v=$('gin').value.trim();if(!v)return;if(G.i.length>=3){$('gm').textContent='आज के लिए 3 काम काफ़ी हैं।';return}G.i.push({t:v,k:false});$('gin').value='';sv('kz_g',G);rg()};rg();
+ showCatalog(name,"Explore "+name+" learning paths, skills and courses.",items);
+}
+
+function openGroup(parent,group,children){
+ historyStack.push(group);
+
+ const items=children.map(child=>({
+  title:child,
+  desc:"Explore "+child+" learning resources.",
+  action:()=>openDetail(child)
+ }));
+
+ showCatalog(group,"KRAIZEN / "+parent+" / "+group,items);
+}
+
+function openDetail(title){
+ historyStack.push(title);
+
+ const parts=["Course Overview","Lessons & Learning","Notes & Practice","Tests & Progress","Resources"];
+
+ const items=parts.map(part=>({
+  title:part,
+  desc:part+" for "+title+".",
+  action:()=>openLesson(title,part)
+ }));
+
+ showCatalog(title,"Explore the "+title+" learning pathway.",items);
+}
+
+function openLesson(title,part){
+ historyStack.push(part);
+
+ const items=[
+  {title:"Introduction",desc:"Introduction and learning objectives.",action:()=>{}},
+  {title:"Learning Resources",desc:"Learning material will be added here.",action:()=>{}},
+  {title:"Practice Activities",desc:"Practice activities will be added here.",action:()=>{}}
+ ];
+
+ showCatalog(part,title+" — "+part+".",items);
+}
+
+function showDetail(name){
+ historyStack.push(name);
+
+ showCatalog(name,"Explore "+name+" in the KRAIZEN ecosystem.",[
+  {title:"Overview",desc:"Introduction and information.",action:()=>openLesson(name,"Overview")},
+  {title:"Resources",desc:"Explore available resources.",action:()=>openLesson(name,"Resources")},
+  {title:"Projects",desc:"Explore project ideas and practice.",action:()=>openLesson(name,"Projects")}
+ ]);
+}
+
+function showCatalog(title,description,items){
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("catalog").style.display="block";
+
+ document.getElementById("catalogTitle").textContent=title;
+ document.getElementById("catalogDesc").textContent=description;
+ document.getElementById("breadcrumb").textContent="KRAIZEN / "+historyStack.join(" / ");
+
+ const grid=document.getElementById("courseGrid");
+ grid.innerHTML="";
+ currentItems=items;
+
+ items.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="course";
+
+  const h=document.createElement("h3");
+  h.textContent=item.title;
+
+  const p=document.createElement("p");
+  p.textContent=item.desc;
+
+  card.append(h,p);
+  card.onclick=item.action;
+  grid.append(card);
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goBack(){
+ if(historyStack.length>1){
+  historyStack.pop();
+  const previous=historyStack.pop();
+  openCategory(previous);
+ }else goHome();
+}
+
+function goHome(){
+ historyStack=[];
+
+ document.getElementById("catalog").style.display="none";
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("search").value="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function searchCourses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ if(!q)return;
+
+ const results=[];
+
+ Object.entries(catalogue).forEach(([category,groups])=>{
+  if(category.toLowerCase().includes(q)){
+   results.push({
+    title:category,
+    desc:"Open "+category,
+    action:()=>openCategory(category)
+   });
+  }
+
+  Object.entries(groups).forEach(([group,children])=>{
+   if(group.toLowerCase().includes(q)){
+    results.push({
+     title:group,
+     desc:"In "+category,
+     action:()=>openGroup(category,group,children)
+    });
+   }
+
+   children.forEach(child=>{
+    if(child.toLowerCase().includes(q)){
+     results.push({
+      title:child,
+      desc:"In "+category+" / "+group,
+      action:()=>openDetail(child)
+     });
+    }
+   });
+  });
+ });
+
+ historyStack=[];
+ showCatalog("Search Results",results.length+" matching results found.",results);
+}
+
+buildHome();
 </script>
 </body>
 </html>
